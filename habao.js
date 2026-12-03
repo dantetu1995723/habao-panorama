@@ -1756,7 +1756,7 @@
     walk: { code: "WalkView", note: "大标题 + 44 回首页（dismiss cover，不压栈）。地图主卡底浮层：60 圆钮记录 + 60 主胶囊（横向弹性撑满）。三态：开始运动 / 返回运动 / 保存并打卡。点「开始运动」、以及首页「进入运动，开始散步」，都先按出院诊断比对绝对禁忌症；未命中直接进入散步会话，命中则打开通用「运动安全提示（绝对禁忌症）」界面，不再弹出确认弹窗；返回运动不再问。保存归属：计划入口完成原任务，自由入口按开始时刻新建「自主散步」，不猜测也不占用存量计划。" },
     "walk-contra": { code: "AbsoluteContraindicationView", note: "通用绝对运动禁忌症提示界面（散步/运动前风险提示/家属代提醒共用）：顶部警示盾牌徽标 + 高对比度「检测到绝对运动禁忌症」标题与场景副标题 +「命中的禁忌指征」白卡（红底胶囊列出病历命中项）+「安全建议与说明」白卡（3 条清晰建议）+ 底部「我知道了，暂不运动」主按钮。" },
     "walk-session": { code: "OutdoorWalkSessionView", note: "全屏地图 + 可提拉毛玻璃 sheet。展开：音源菜单+AI+封面曲名+三键播放；读数 38+单位在上；圆钮返回/暂停/120。暂停：已暂停横排 + 长按条 + 继续/结束/120。点击返回弹出「是否停止当前运动？」确认弹窗，确认停止则结束本次运动。" },
-    "walk-records": { code: "WalkRecordsSheet", note: "按天双列瀑布流。卡顶距离+步数/时段，路径区宽高比 0.88，底部分享/删除胶囊。分享出路径海报（图钉胶囊 + 完整日期 + 白卡路径 + 距离/时长/步数），删除先确认；右上「筛选」开贴底自然月滚轮面板选择年月，列表顶出月份胶囊可一键清除。" },
+    "walk-records": { code: "WalkRecordsSheet", note: "按天双列瀑布流（日期分组标题展示完整年月日）。卡顶距离+步数/时段，路径区宽高比 0.88，底部分享/删除胶囊。分享出路径海报（图钉胶囊 + 完整日期 + 白卡路径 + 距离/时长/步数），删除先确认；右上「筛选」开贴底自然月滚轮面板选择年月（可在筛选面板内一键清除）。" },
     stamps: { code: "TodayStampShareView", note: "标题旁 36 进度环 + 右 44 日历。DayPeriod 6 段。底栏返回 + 一键分享。V0.1 + VIP 且采纳过方案时，标题下方多一张「方案章卡」：7 个日格（🌸 满日 / ◐ 部分 / ○ 空或未到 / 休 = 当天没排方案计划，算满日；今天蓝描边，点日格换日）、右上「本期已集 X/Y 章」、鼓励语（再集满 N 天拿金章 / 银章，只奖不罚）与「本期计划 ›」展开清单（调整 / 新增 / 保留 + 医嘱标）。其它状态：待采纳「📮 去采纳」、本期结束待交反馈（七格定格 + 期章 + 蓝色「交反馈」开期末反馈弹窗）、已交反馈下一期待采纳（「下一期方案已送达 去看看 ›」）。章卡下一行「我的期章」横排期章（金 ≥6 满日 / 银 4–5 / 铜 ≤3 且打过卡），点开看该期小结。海报日期下加「第 N 期康复方案 · 第 D 天 · 满日 X/7」（已结束带期章）。只有方案里的计划计入章卡，家属代打卡同样点亮，海报不带操作人。V0.0 / V0.2 / 未开通 VIP 只显示日章。" },
     consult: { code: "SmartConsultChatView", note: "纯粹的 AI 问诊对话界面（所有入口始终可点击进入）：顶部导航左「返回」、居中「哈宝医生」；中间消息区在未发消息时展示问候卡（你好，这里是哈宝医生 / 有不适或用药疑问，都可以问我）；VIP 用户发送消息后以左右纯文本/图片气泡进行问答交流，免费用户（未开通 VIP）进入即展示「成为 VIP 才能使用哈宝医生」提示气泡，气泡内提供「成为 VIP 会员 ›」按钮点击直接跳转 VIP 付费界面（已购买 VIP 后自动转为哈宝医生打招呼气泡以便正式聊天问诊）；底部主输入框默认为「长按说话」按钮（按住说话、上滑取消、松开发送），左侧为键盘切换按钮（点击切换为文字输入框），右侧为「+」号功能面板（仅保留拍照、相册，已移除 AI 电话）。" },
     profile: { code: "ServiceView", note: "V10.341：个人中心适老极简重构。顶部蓝卡移除重复手机号胶囊（保持清爽的性别+我）；下方拆分为上下两张白卡——上卡承载 5 项核心照护功能（硬件管理 / 操作记录 / 添加家属 / 家属管理 / 打卡通知），下卡以极简单行展示 4 项低频设置（更换手机号右侧展示 138****5678 ›、联系客服 ›、隐私管理 ›、关于我们右侧展示 V0.1.0 ›），底部去除重复版本号小字。" },
@@ -1809,6 +1809,19 @@
   ];
 
   const CHANGELOG = [
+    {
+      ver: "V10.507",
+      date: "2026-12-03",
+      time: "09:19",
+      title: "「散步记录」日期分组标题改为完整年月日并移除列表顶部蓝色月份条",
+      screens: [
+        { id: "walk-records", label: "散步记录" },
+      ],
+      items: [
+        "散步记录列表中每个日期分组标题由「今天 / 昨天 / M月d日」统一改为完整年月日形式（如「2026年9月11日」）。",
+        "移除列表顶部淡蓝色已筛选月份条，保持界面简洁；如需切换月份或清除筛选，点击右上角「筛选」在滚轮面板内操作即可。",
+      ],
+    },
     {
       ver: "V10.506",
       date: "2026-12-03",
@@ -18125,15 +18138,18 @@
       <div class="page">
         ${navBar(cap(I.chevL, "返回"), "散步记录", `<button class="cap" data-act="openWalkFilter" type="button">筛选</button>`)}
         <div class="scroll px20" style="padding-top:14px;padding-bottom:28px">
-          ${f ? `<div class="range-bar">${I.cal}${f.year}年${f.month}月<button data-act="clearWalkFilter" type="button">${I.x}</button></div>` : ""}
-          ${days.length ? days.map((d) => `
+          ${days.length ? days.map((d) => {
+            const parts = String(d.ymd || "").split("-");
+            const dayLabel = parts.length === 3 ? `${Number(parts[0])}年${Number(parts[1])}月${Number(parts[2])}日` : d.label;
+            return `
             <div class="walk-day">
               <div class="walk-day-h">
-                <div class="s22 fb t">${d.label}</div>
+                <div class="s22 fb t">${dayLabel}</div>
                 <div class="walk-km day"><b>${d.items.reduce((s, it) => s + Number(it.card[0]), 0).toFixed(2)}</b><small>km</small></div>
               </div>
               <div class="walk-fall">${d.items.map((it) => walkRecordCard(it.card)).join("")}</div>
-            </div>`).join("")
+            </div>`;
+          }).join("")
             : `<div class="island-card ta-c" style="padding:40px 20px">
                  <div class="s16 fb t-sec">${f ? "这个月还没有散步记录" : "还没有散步记录"}</div>
                  <div class="s13 t-sec mt8">${f ? "换个月份，或清除筛选看全部" : "出门走一段，这里会留下路径"}</div>
