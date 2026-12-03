@@ -1753,10 +1753,10 @@
     report: { code: "FollowUpModuleView", note: "V10.270：综合结论 + 三等分入口（基础报告 / 复查报告 / 问卷随访）。资料增删与问卷提交后展示「AI 正在解析生成解读中…」更新中间态。" },
     "report-sub": { code: "BodyReportSubReportView", note: "V10.453：基础报告 / 复查报告主界面专注展示 AI 解读，移除卡顶双 Tab 栏，将「资料合集」移至导航栏右上角胶囊（有新上传资料时带红点）进入独立「资料合集」界面；底栏保留「新增报告资料」大主按钮，拍完提交后自动触发 AI 解读刷新并回到本页。" },
     "report-archive": { code: "BodyReportArchiveView", note: "V10.453：基础报告 / 复查报告的独立「资料合集」界面。默认只读浏览（缩略图无 × 删除按钮，防误删）；点击导航栏右上角「编辑」进入编辑态（左上变为「取消」、右上变为蓝色「保存」），可点击照片右上角 × 暂存删除单页；点击「保存」提交变更、触发对应子报告及综合结论 AI 报告刷新，并自动回到之前的 AI 解析界面。" },
-    walk: { code: "WalkView", note: "大标题 + 44 回首页（dismiss cover，不压栈）。地图主卡底浮层：60 圆钮记录 + 60 主胶囊（横向弹性撑满）。三态：开始运动 / 返回运动 / 保存并打卡。点「开始运动」、以及首页「进入运动，开始散步」，都先按出院诊断比对绝对禁忌症；未命中直接进入散步会话，命中则打开通用「运动安全提示（绝对禁忌症）」界面，不再弹出确认弹窗；返回运动不再问。保存归属：计划入口完成原任务，自由入口按开始时刻新建「自主散步」，不猜测也不占用存量计划。" },
+    walk: { code: "WalkView", note: "大标题 + 44 回首页（dismiss cover，不压栈）。地图主卡底浮层：60 圆钮记录 + 60 主胶囊（横向弹性撑满）。开始运动 / 返回运动态保留底栏；长按「结束」或运动中点「返回」确认停止后，切为贴底悬浮「保存并打卡」收尾卡片：顶部展示完成状态与关联计划标签（关联原计划或将新建自主散步）、中段展示散步距离 / 步数 / 用时三栏冻结读数、底部双按钮分别为蓝底「保存并打卡」主按钮与浅珊瑚红「取消本次运动，不做记录」次按钮（点击先弹窗二次确认，确认后放弃本次数据与轨迹、回到地图预备态且不落记录不打卡）。点「开始运动」、以及首页「进入运动，开始散步」，都先按出院诊断比对绝对禁忌症；未命中直接进入散步会话，命中则打开通用「运动安全提示（绝对禁忌症）」界面。保存归属：计划入口完成原任务，自由入口按开始时刻新建单日「自主散步」，不猜测也不占用存量计划。" },
     "walk-contra": { code: "AbsoluteContraindicationView", note: "通用绝对运动禁忌症提示界面（散步/运动前风险提示/家属代提醒共用）：顶部警示盾牌徽标 + 高对比度「检测到绝对运动禁忌症」标题与场景副标题 +「命中的禁忌指征」白卡（红底胶囊列出病历命中项）+「安全建议与说明」白卡（3 条清晰建议）+ 底部「我知道了，暂不运动」主按钮。" },
     "walk-session": { code: "OutdoorWalkSessionView", note: "全屏地图 + 可提拉毛玻璃 sheet。展开：音源菜单+AI+封面曲名+三键播放；读数 38+单位在上；圆钮返回/暂停/120。暂停：已暂停横排 + 长按条 + 继续/结束/120。点击返回弹出「是否停止当前运动？」确认弹窗，确认停止则结束本次运动。" },
-    "walk-records": { code: "WalkRecordsSheet", note: "按天双列瀑布流（日期分组标题展示完整年月日）。卡顶距离+步数/时段，路径区宽高比 0.88，底部分享/删除胶囊。分享出路径海报（图钉胶囊 + 完整日期 + 白卡路径 + 距离/时长/步数），删除先确认；右上「筛选」开贴底自然月滚轮面板选择年月（可在筛选面板内一键清除）。" },
+    "walk-records": { code: "WalkRecordsSheet", note: "按天双列瀑布流（日期分组标题展示完整年月日）。卡顶距离+步数/时段，路径区宽高比 0.88，底部分享/删除胶囊。分享出路径海报（图钉胶囊 + 完整日期 + 白卡路径 + 距离/时长/步数）；点击「删除」先弹出确认弹窗告知将同步删除关联的运动计划，确认后同时删除该记录与当日关联计划（单日/自主散步彻底删除，循环计划跳过当日并清除当日打卡）；右上「筛选」开贴底自然月滚轮面板选择年月（可在筛选面板内一键清除）。" },
     stamps: { code: "TodayStampShareView", note: "标题旁 36 进度环 + 右 44 日历。DayPeriod 6 段。底栏返回 + 一键分享。V0.1 + VIP 且采纳过方案时，标题下方多一张「方案章卡」：7 个日格（🌸 满日 / ◐ 部分 / ○ 空或未到 / 休 = 当天没排方案计划，算满日；今天蓝描边，点日格换日）、右上「本期已集 X/Y 章」、鼓励语（再集满 N 天拿金章 / 银章，只奖不罚）与「本期计划 ›」展开清单（调整 / 新增 / 保留 + 医嘱标）。其它状态：待采纳「📮 去采纳」、本期结束待交反馈（七格定格 + 期章 + 蓝色「交反馈」开期末反馈弹窗）、已交反馈下一期待采纳（「下一期方案已送达 去看看 ›」）。章卡下一行「我的期章」横排期章（金 ≥6 满日 / 银 4–5 / 铜 ≤3 且打过卡），点开看该期小结。海报日期下加「第 N 期康复方案 · 第 D 天 · 满日 X/7」（已结束带期章）。只有方案里的计划计入章卡，家属代打卡同样点亮，海报不带操作人。V0.0 / V0.2 / 未开通 VIP 只显示日章。" },
     consult: { code: "SmartConsultChatView", note: "纯粹的 AI 问诊对话界面（所有入口始终可点击进入）：顶部导航左「返回」、居中「哈宝医生」；中间消息区在未发消息时展示问候卡（你好，这里是哈宝医生 / 有不适或用药疑问，都可以问我）；VIP 用户发送消息后以左右纯文本/图片气泡进行问答交流，免费用户（未开通 VIP）进入即展示「成为 VIP 才能使用哈宝医生」提示气泡，气泡内提供「成为 VIP 会员 ›」按钮点击直接跳转 VIP 付费界面（已购买 VIP 后自动转为哈宝医生打招呼气泡以便正式聊天问诊）；底部主输入框默认为「长按说话」按钮（按住说话、上滑取消、松开发送），左侧为键盘切换按钮（点击切换为文字输入框），右侧为「+」号功能面板（仅保留拍照、相册，已移除 AI 电话）。" },
     profile: { code: "ServiceView", note: "V10.341：个人中心适老极简重构。顶部蓝卡移除重复手机号胶囊（保持清爽的性别+我）；下方拆分为上下两张白卡——上卡承载 5 项核心照护功能（硬件管理 / 操作记录 / 添加家属 / 家属管理 / 打卡通知），下卡以极简单行展示 4 项低频设置（更换手机号右侧展示 138****5678 ›、联系客服 ›、隐私管理 ›、关于我们右侧展示 V0.1.0 ›），底部去除重复版本号小字。" },
@@ -1809,6 +1809,21 @@
   ];
 
   const CHANGELOG = [
+    {
+      ver: "V10.508",
+      date: "2026-12-03",
+      time: "09:55",
+      title: "「散步记录」删除联动对应运动计划并强化确认弹窗，「保存并打卡」界面整体重设计并新增取消本次运动按钮",
+      screens: [
+        { id: "walk", label: "散散步，散散心" },
+        { id: "walk-records", label: "散步记录" },
+      ],
+      items: [
+        "散步记录点击「删除」先弹出确认弹窗，明确告知将同步删除关联的运动计划；确认后同时删除该记录与当日关联运动计划（单日/自主散步彻底移除计划，循环计划移除当日该次计划与打卡，不影响后续日期）。",
+        "散步结束回到运动页的「保存并打卡」界面整体优化为贴底悬浮收尾卡片，清晰展示完成状态、关联计划标签以及散步距离 / 步数 / 用时三栏冻结数据。",
+        "收尾卡片底部提供「保存并打卡」主按钮与「取消本次运动，不做记录」次按钮；点击取消会弹出二次确认弹窗，确认后彻底放弃本次数据与轨迹并回到地图预备态（不落记录、不打卡）。",
+      ],
+    },
     {
       ver: "V10.507",
       date: "2026-12-03",
@@ -6055,10 +6070,10 @@
         ],
         walkRecords: [
           { ymd: "2026-09-11", label: "今天", items: [
-            { key: "zgl_0.82|09:32 – 09:56", card: ["0.82", "1180", "09:32 – 09:56", 1] },
+            { key: "zgl_0.82|09:32 – 09:56", taskId: "zgl_t6", card: ["0.82", "1180", "09:32 – 09:56", 1] },
           ] },
           { ymd: "2026-09-10", label: "昨天", items: [
-            { key: "zgl_1.18|16:10 – 16:40", card: ["1.18", "1620", "16:10 – 16:40", 3] },
+            { key: "zgl_1.18|16:10 – 16:40", taskId: "zgl_t9", card: ["1.18", "1620", "16:10 – 16:40", 3] },
           ] },
         ],
         recentWalkText: "0.82 公里 · 24 分钟 · 1180 步",
@@ -6123,10 +6138,10 @@
         ],
         walkRecords: [
           { ymd: "2026-09-11", label: "今天", items: [
-            { key: "wf_2.86|18:32 – 19:04", card: ["2.86", "3820", "18:32 – 19:04", 2] },
+            { key: "wf_2.86|18:32 – 19:04", taskId: "wf_t8", card: ["2.86", "3820", "18:32 – 19:04", 2] },
           ] },
           { ymd: "2026-09-10", label: "昨天", items: [
-            { key: "wf_2.40|18:40 – 19:08", card: ["2.40", "3210", "18:40 – 19:08", 0] },
+            { key: "wf_2.40|18:40 – 19:08", taskId: "wf_t8", card: ["2.40", "3210", "18:40 – 19:08", 0] },
           ] },
         ],
         recentWalkText: "2.86 公里 · 32 分钟 · 3820 步",
@@ -7306,7 +7321,7 @@
   // 计划按时刻排序：首页 lane 与健康计划列表都按数组顺序渲染，新增不排序会落在末尾
   function sortSeed() { SEED.sort((a, b) => a.h - b.h || a.m - b.m); }
   /// 散步打卡归属（真机 WalkView.resolveCheckInTask）：计划入口完成原任务；
-  /// 自由入口按真实开始时刻新建一条「自主散步」，不猜测也不占用存量计划。
+  /// 自由入口按真实开始时刻新建一条单日「自主散步」，不猜测也不占用存量计划。
   function resolveWalkCheckInTask() {
     if (S.walkTaskId && SEED.some((t) => t.id === S.walkTaskId)) return { id: S.walkTaskId, created: false };
     const at = S.walkStartedAt || demoNowHM();
@@ -7317,9 +7332,32 @@
       h: at.h,
       m: at.m,
       note: "自主完成的户外散步",
+      cycle: false,
+      isRecurring: false,
+      rule: "once",
+      onceDate: toYMD(demoDate()),
     };
     SEED.push(task);
     return { id: task.id, created: true };
+  }
+  /// 查找散步记录关联的运动计划（真机 RehabPlanStore.linkedExerciseTask）
+  function resolveWalkRecordTask(taskId, timeRange, ymd) {
+    const isSelf = activePersonName() === (S.currentPersonName || "李建国");
+    const taskList = isSelf ? SEED : (activePersonStore().tasks || []);
+    if (taskId) {
+      const exact = taskList.find((x) => String(x.id) === String(taskId));
+      if (exact) return exact;
+    }
+    const startPart = String(timeRange || "").split("–")[0].trim();
+    const targetMin = parseHour(startPart) * 60 + parseMinute(startPart);
+    const skipped = isSelf && ymd ? skippedOn(ymd) : [];
+    const candidates = taskList.filter((t) => t.cat === "exercise" && !skipped.includes(t.id));
+    if (!candidates.length) return null;
+    return candidates.reduce((best, cur) => {
+      const bestDiff = Math.abs(((best.h ?? 8) * 60 + (best.m ?? 0)) - targetMin);
+      const curDiff = Math.abs(((cur.h ?? 8) * 60 + (cur.m ?? 0)) - targetMin);
+      return curDiff < bestDiff ? cur : best;
+    });
   }
   // ----- V10.312 / V10.314 康复基础日程：整套替换上一版 + 确认计划页新旧四态对比；手建计划不动 -----
   const BASELINE_ORIGIN = "baseline";
@@ -10174,18 +10212,85 @@
         });
       },
       delWalk() {
+        const recKey = el.dataset.key || `${el.dataset.km}|${el.dataset.time}`;
+        const taskId = el.dataset.taskId || "";
+        const ymd = el.dataset.ymd || "";
+        const linked = resolveWalkRecordTask(taskId, el.dataset.time, ymd);
+        let body = "删除后将同时移除关联的当日运动计划，且不可恢复。";
+        if (linked) {
+          const isSingle = linked.cycle === false || linked.isRecurring === false || linked.rule === "once";
+          body = isSingle
+            ? `删除后将同时删除关联的运动计划「${linked.title}」，且不可恢复。`
+            : `删除后将同时删除当日关联的运动计划「${linked.title}」，且不可恢复。`;
+        }
         openOverlay("confirm", {
-          title: "删除这条散步记录？",
-          body: "删除后不可恢复。",
-          ok: "删除", danger: true, action: "doDelWalk",
-          km: el.dataset.km, time: el.dataset.time,
+          title: "删除这条运动记录？",
+          body,
+          cancel: "取消",
+          ok: "确认删除",
+          danger: true,
+          action: "doDelWalk",
+          recKey,
+          taskId: linked ? linked.id : taskId,
+          ymd,
+          km: el.dataset.km,
+          time: el.dataset.time,
         });
       },
       doDelWalk() {
-        const { km, time } = S.overlayData;
+        const { recKey, taskId, ymd, km, time } = S.overlayData;
         S.walkDeleted = S.walkDeleted || {};
-        S.walkDeleted[`${km}|${time}`] = true;
-        logOp("删除了散步", "散步记录", [["散步", `${km} 公里`]]);
+        S.walkDeleted[recKey || `${km}|${time}`] = true;
+        const linked = resolveWalkRecordTask(taskId, time, ymd);
+        if (linked) {
+          const isSelf = activePersonName() === (S.currentPersonName || "李建国");
+          const isSingle = linked.cycle === false || linked.isRecurring === false || linked.rule === "once";
+          const targetYmd = ymd || toYMD(demoDate());
+          if (isSelf) {
+            if (isSingle) {
+              dropTask(linked.id);
+            } else {
+              addSkipped(targetYmd, linked.id);
+              if (targetYmd === toYMD(demoDate())) {
+                delete S.completed[linked.id];
+                delete S.completedBy[linked.id];
+                if (S.centerStage === linked.id) S.centerStage = null;
+              }
+            }
+          } else {
+            const bucket = activePersonStore();
+            if (isSingle && Array.isArray(bucket.tasks)) {
+              bucket.tasks = bucket.tasks.filter((x) => String(x.id) !== String(linked.id));
+            }
+            if (targetYmd === toYMD(demoDate())) {
+              if (bucket.completed) delete bucket.completed[linked.id];
+              if (bucket.completedBy) delete bucket.completedBy[linked.id];
+            }
+          }
+        }
+        const details = [["散步", `${km} 公里`]];
+        if (linked) details.push(["计划", `已删除「${linked.title}」`]);
+        logOp("删除了散步", "散步记录", details);
+        toast(linked ? `已删除记录及运动计划「${linked.title}」` : "已删除散步记录");
+        closeOverlay();
+      },
+      walkDiscard() {
+        openOverlay("confirm", {
+          title: "取消本次运动？",
+          body: "取消后本次散步数据将不会保存，也不会完成运动打卡。",
+          cancel: "再想想",
+          ok: "确认取消",
+          danger: true,
+          action: "confirmWalkDiscard",
+        });
+      },
+      confirmWalkDiscard() {
+        S.walkSaved = false;
+        S.walking = false;
+        S.paused = false;
+        S.walkTaskId = null;
+        S.walkStartedAt = null;
+        toast("已取消本次运动，未保存记录");
         closeOverlay();
       },
       openWalkFilter() {
@@ -18090,6 +18195,8 @@
           </div>
         </div>`;
       }
+      const linkedWalkTask = S.walkTaskId ? SEED.find((t) => String(t.id) === String(S.walkTaskId)) : null;
+      const finishPlanLabel = linkedWalkTask ? `关联：${esc(linkedWalkTask.title)}` : "将新建：自主散步";
       return `
       <div class="page" style="padding-top:0">
         <div class="welcome">
@@ -18104,10 +18211,28 @@
               <button class="walk-contra-opt ${S.walkContraDemo ? "on hit" : ""}" data-act="setWalkContra" data-val="1" type="button">命中</button>
             </div>` : ""}
           ${mapArt({ route: S.walking || S.walkSaved })}
-          <div class="walk-dock">
-            <button class="walk-side" data-go="walk-records" type="button">${I.hist}<span>记录</span></button>
-            <button class="walk-main ${S.walking && !S.walkSaved ? "ghost" : ""}" data-act="${S.walkSaved ? "walkSave" : S.walking ? "walkResume" : "walkStart"}" type="button">${S.walkSaved ? "保存并打卡" : S.walking ? `${I.chevL}返回运动` : `${I.walk}开始运动`}</button>
-          </div>
+          ${S.walkSaved ? `
+            <div class="walk-finish-card">
+              <div class="walk-finish-head">
+                <span class="walk-finish-title">${I.check}本次散步已结束</span>
+                <span class="walk-finish-plan">${finishPlanLabel}</span>
+              </div>
+              <div class="walk-finish-metrics">
+                <div class="walk-finish-metric"><div class="val">0.42<small>km</small></div><div class="lab">散步距离</div></div>
+                <div class="walk-finish-div"></div>
+                <div class="walk-finish-metric"><div class="val">580<small>步</small></div><div class="lab">步数</div></div>
+                <div class="walk-finish-div"></div>
+                <div class="walk-finish-metric"><div class="val">06:18</div><div class="lab">用时</div></div>
+              </div>
+              <div class="walk-finish-acts">
+                <button class="walk-finish-save" data-act="walkSave" type="button">${I.check}保存并打卡</button>
+                <button class="walk-finish-cancel" data-act="walkDiscard" type="button">${I.x}取消本次运动，不做记录</button>
+              </div>
+            </div>` : `
+            <div class="walk-dock">
+              <button class="walk-side" data-go="walk-records" type="button">${I.hist}<span>记录</span></button>
+              <button class="walk-main ${S.walking ? "ghost" : ""}" data-act="${S.walking ? "walkResume" : "walkStart"}" type="button">${S.walking ? `${I.chevL}返回运动` : `${I.walk}开始运动`}</button>
+            </div>`}
         </div>
       </div>`;
     },
@@ -18147,7 +18272,7 @@
                 <div class="s22 fb t">${dayLabel}</div>
                 <div class="walk-km day"><b>${d.items.reduce((s, it) => s + Number(it.card[0]), 0).toFixed(2)}</b><small>km</small></div>
               </div>
-              <div class="walk-fall">${d.items.map((it) => walkRecordCard(it.card)).join("")}</div>
+              <div class="walk-fall">${d.items.map((it) => walkRecordCard(it, d.ymd)).join("")}</div>
             </div>`;
           }).join("")
             : `<div class="island-card ta-c" style="padding:40px 20px">
@@ -22877,16 +23002,20 @@
   /// 散步记录 Demo 数据（按天分组，供删除 / 筛选工作）
   const WALK_RECORDS = [
     { ymd: "2026-09-11", label: "今天", items: [
-      { key: "0.68|15:56 – 16:08", card: ["0.68", "920", "15:56 – 16:08", 0] },
-      { key: "1.24|10:05 – 10:24", card: ["1.24", "1680", "10:05 – 10:24", 1] },
+      { key: "0.68|15:56 – 16:08", taskId: "t12", card: ["0.68", "920", "15:56 – 16:08", 0] },
+      { key: "1.24|10:05 – 10:24", taskId: "t6", card: ["1.24", "1680", "10:05 – 10:24", 1] },
     ] },
     { ymd: "2026-09-10", label: "昨天", items: [
-      { key: "0.51|18:31 – 18:40", card: ["0.51", "700", "18:31 – 18:40", 2] },
-      { key: "1.05|08:58 – 09:15", card: ["1.05", "1420", "08:58 – 09:15", 3] },
+      { key: "0.51|18:31 – 18:40", taskId: "t15", card: ["0.51", "700", "18:31 – 18:40", 2] },
+      { key: "1.05|08:58 – 09:15", taskId: "t6", card: ["1.05", "1420", "08:58 – 09:15", 3] },
     ] },
   ];
 
-  function walkRecordCard([km, steps, time, pathI]) {
+  function walkRecordCard(item, ymd = "") {
+    const card = Array.isArray(item) ? item : item.card;
+    const recKey = Array.isArray(item) ? `${card[0]}|${card[2]}` : (item.key || `${card[0]}|${card[2]}`);
+    const taskId = Array.isArray(item) ? "" : (item.taskId || "");
+    const [km, steps, time, pathI] = card;
     const routes = WALK_ROUTES;
     const r = routes[pathI % 4];
     return `<div class="walk-card">
@@ -22904,7 +23033,7 @@
       </div>
       <div class="walk-acts">
         <button class="walk-act" data-act="shareWalk" data-km="${km}" data-steps="${steps}" data-time="${time}" data-path="${pathI}" type="button">${I.share}分享</button>
-        <button class="walk-act del" data-act="delWalk" data-km="${km}" data-time="${time}" type="button">${I.trash}删除</button>
+        <button class="walk-act del" data-act="delWalk" data-key="${esc(recKey)}" data-task-id="${esc(taskId)}" data-ymd="${esc(ymd)}" data-km="${km}" data-time="${time}" type="button">${I.trash}删除</button>
       </div>
     </div>`;
   }
