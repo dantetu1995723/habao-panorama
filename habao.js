@@ -1756,7 +1756,7 @@
     walk: { code: "WalkView", note: "大标题 + 44 回首页（dismiss cover，不压栈）。地图主卡底浮层：60 圆钮记录 + 60 主胶囊（横向弹性撑满）。三态：开始运动 / 返回运动 / 保存并打卡。点「开始运动」、以及首页「进入运动，开始散步」，都先按出院诊断比对绝对禁忌症；未命中直接进入散步会话，命中则打开通用「运动安全提示（绝对禁忌症）」界面，不再弹出确认弹窗；返回运动不再问。保存归属：计划入口完成原任务，自由入口按开始时刻新建「自主散步」，不猜测也不占用存量计划。" },
     "walk-contra": { code: "AbsoluteContraindicationView", note: "通用绝对运动禁忌症提示界面（散步/运动前风险提示/家属代提醒共用）：顶部警示盾牌徽标 + 高对比度「检测到绝对运动禁忌症」标题与场景副标题 +「命中的禁忌指征」白卡（红底胶囊列出病历命中项）+「安全建议与说明」白卡（3 条清晰建议）+ 底部「我知道了，暂不运动」主按钮。" },
     "walk-session": { code: "OutdoorWalkSessionView", note: "全屏地图 + 可提拉毛玻璃 sheet。展开：音源菜单+AI+封面曲名+三键播放；读数 38+单位在上；圆钮返回/暂停/120。暂停：已暂停横排 + 长按条 + 继续/结束/120。点击返回弹出「是否停止当前运动？」确认弹窗，确认停止则结束本次运动。" },
-    "walk-records": { code: "WalkRecordsSheet", note: "按天双列瀑布流。卡顶距离+步数/时段，路径区宽高比 0.88，底部分享/删除胶囊。分享出路径海报（图钉胶囊 + 完整日期 + 白卡路径 + 距离/时长/步数），删除先确认；右上「筛选」开贴底月历圈选起止日，列表顶出范围胶囊可一键清除。" },
+    "walk-records": { code: "WalkRecordsSheet", note: "按天双列瀑布流。卡顶距离+步数/时段，路径区宽高比 0.88，底部分享/删除胶囊。分享出路径海报（图钉胶囊 + 完整日期 + 白卡路径 + 距离/时长/步数），删除先确认；右上「筛选」开贴底自然月滚轮面板选择年月，列表顶出月份胶囊可一键清除。" },
     stamps: { code: "TodayStampShareView", note: "标题旁 36 进度环 + 右 44 日历。DayPeriod 6 段。底栏返回 + 一键分享。V0.1 + VIP 且采纳过方案时，标题下方多一张「方案章卡」：7 个日格（🌸 满日 / ◐ 部分 / ○ 空或未到 / 休 = 当天没排方案计划，算满日；今天蓝描边，点日格换日）、右上「本期已集 X/Y 章」、鼓励语（再集满 N 天拿金章 / 银章，只奖不罚）与「本期计划 ›」展开清单（调整 / 新增 / 保留 + 医嘱标）。其它状态：待采纳「📮 去采纳」、本期结束待交反馈（七格定格 + 期章 + 蓝色「交反馈」开期末反馈弹窗）、已交反馈下一期待采纳（「下一期方案已送达 去看看 ›」）。章卡下一行「我的期章」横排期章（金 ≥6 满日 / 银 4–5 / 铜 ≤3 且打过卡），点开看该期小结。海报日期下加「第 N 期康复方案 · 第 D 天 · 满日 X/7」（已结束带期章）。只有方案里的计划计入章卡，家属代打卡同样点亮，海报不带操作人。V0.0 / V0.2 / 未开通 VIP 只显示日章。" },
     consult: { code: "SmartConsultChatView", note: "纯粹的 AI 问诊对话界面（所有入口始终可点击进入）：顶部导航左「返回」、居中「哈宝医生」；中间消息区在未发消息时展示问候卡（你好，这里是哈宝医生 / 有不适或用药疑问，都可以问我）；VIP 用户发送消息后以左右纯文本/图片气泡进行问答交流，免费用户（未开通 VIP）进入即展示「成为 VIP 才能使用哈宝医生」提示气泡，气泡内提供「成为 VIP 会员 ›」按钮点击直接跳转 VIP 付费界面（已购买 VIP 后自动转为哈宝医生打招呼气泡以便正式聊天问诊）；底部主输入框默认为「长按说话」按钮（按住说话、上滑取消、松开发送），左侧为键盘切换按钮（点击切换为文字输入框），右侧为「+」号功能面板（仅保留拍照、相册，已移除 AI 电话）。" },
     profile: { code: "ServiceView", note: "V10.341：个人中心适老极简重构。顶部蓝卡移除重复手机号胶囊（保持清爽的性别+我）；下方拆分为上下两张白卡——上卡承载 5 项核心照护功能（硬件管理 / 操作记录 / 添加家属 / 家属管理 / 打卡通知），下卡以极简单行展示 4 项低频设置（更换手机号右侧展示 138****5678 ›、联系客服 ›、隐私管理 ›、关于我们右侧展示 V0.1.0 ›），底部去除重复版本号小字。" },
@@ -1809,6 +1809,19 @@
   ];
 
   const CHANGELOG = [
+    {
+      ver: "V10.506",
+      date: "2026-12-03",
+      time: "09:13",
+      title: "「散步记录」筛选面板改为自然月滚轮选择（年/月双列滚轮），替代原起止日期月历",
+      screens: [
+        { id: "walk-records", label: "散步记录" },
+      ],
+      items: [
+        "散步记录右上角「筛选」贴底面板取消原月历起止日期圈选，升级为年/月双列滚轮选择自然月（上限为当前自然月）。",
+        "确认后列表顶部展示所选月份胶囊（如「2026年9月」），支持一键清除筛选回到全部散步记录。",
+      ],
+    },
     {
       ver: "V10.505",
       date: "2026-12-02",
@@ -9061,6 +9074,7 @@
     bindLoginFocus();
     bindEdgeBack();
     bindWheelCols();
+    bindMonthWheel();
     const draft = document.getElementById("chat-draft");
     if (draft) {
       draft.oninput = () => { S.chatDraft = draft.value; syncConsultSend(); };
@@ -9489,6 +9503,133 @@
         stepTime(col.dataset.unit, e.deltaY < 0 ? 1 : -1);
       };
     });
+  }
+
+  function walkFilterMonth() {
+    const f = S.walkFilter;
+    if (!f || !Number.isInteger(f.year) || !Number.isInteger(f.month)) return null;
+    return f;
+  }
+
+  function bindMonthWheel() {
+    const box = document.getElementById("month-wheel-box");
+    if (!box) return;
+    const ITEM_H = 42;
+    const now = demoDate();
+    const curYear = now.getFullYear();
+    const curMonth = now.getMonth() + 1;
+    const preview = document.getElementById("wf-preview");
+    const yearCol = box.querySelector('.month-wheel-col[data-wheel="year"]');
+    const monthCol = box.querySelector('.month-wheel-col[data-wheel="month"]');
+    if (!yearCol || !monthCol) return;
+
+    const updatePreview = () => {
+      if (preview && S.overlayData) {
+        preview.textContent = `已选：${S.overlayData.year}年${S.overlayData.month}月`;
+      }
+    };
+
+    const syncColActive = (col, val) => {
+      col.querySelectorAll(".month-wheel-item").forEach((el) => {
+        el.classList.toggle("on", Number(el.dataset.val) === val);
+      });
+    };
+
+    const attachItemClicks = (col, kind) => {
+      col.querySelectorAll(".month-wheel-item").forEach((item, idx) => {
+        item.onclick = (e) => {
+          e.stopPropagation();
+          if (col._dragMoved) return;
+          col.scrollTo({ top: idx * ITEM_H, behavior: "smooth" });
+          applyIndex(col, kind, idx);
+        };
+      });
+    };
+
+    const rebuildMonths = (yearVal) => {
+      const maxM = yearVal === curYear ? curMonth : 12;
+      const curM = Math.min(Math.max(Number(S.overlayData.month) || 1, 1), maxM);
+      S.overlayData.month = curM;
+      const prevCount = monthCol.querySelectorAll(".month-wheel-item").length;
+      if (prevCount !== maxM) {
+        monthCol.innerHTML = Array.from({ length: maxM }, (_, i) => {
+          const m = i + 1;
+          return `<div class="month-wheel-item${m === curM ? " on" : ""}" data-val="${m}">${m}月</div>`;
+        }).join("");
+        attachItemClicks(monthCol, "month");
+      }
+      monthCol.scrollTop = (curM - 1) * ITEM_H;
+      syncColActive(monthCol, curM);
+    };
+
+    const applyIndex = (col, kind, idx) => {
+      const items = col.querySelectorAll(".month-wheel-item");
+      if (!items.length || !S.overlayData) return;
+      const clamped = Math.min(Math.max(idx, 0), items.length - 1);
+      const val = Number(items[clamped].dataset.val);
+      const prev = S.overlayData[kind];
+      S.overlayData[kind] = val;
+      syncColActive(col, val);
+      if (kind === "year" && prev !== val) {
+        rebuildMonths(val);
+      }
+      updatePreview();
+    };
+
+    const setupCol = (col, kind) => {
+      const items = Array.from(col.querySelectorAll(".month-wheel-item"));
+      const curVal = Number(S.overlayData?.[kind]);
+      const initIdx = Math.max(0, items.findIndex((el) => Number(el.dataset.val) === curVal));
+      col.scrollTop = initIdx * ITEM_H;
+      syncColActive(col, Number(items[initIdx]?.dataset.val));
+      attachItemClicks(col, kind);
+
+      let snapTimer = null;
+      col.onscroll = () => {
+        const idx = Math.round(col.scrollTop / ITEM_H);
+        applyIndex(col, kind, idx);
+        clearTimeout(snapTimer);
+        snapTimer = setTimeout(() => {
+          const targetIdx = Math.round(col.scrollTop / ITEM_H);
+          const targetTop = targetIdx * ITEM_H;
+          if (Math.abs(col.scrollTop - targetTop) > 1) {
+            col.scrollTo({ top: targetTop, behavior: "smooth" });
+          }
+        }, 90);
+      };
+
+      let dragging = false;
+      let startY = 0;
+      let startScroll = 0;
+      col.onpointerdown = (e) => {
+        dragging = true;
+        col._dragMoved = false;
+        startY = e.clientY;
+        startScroll = col.scrollTop;
+        col.style.scrollSnapType = "none";
+        col.setPointerCapture(e.pointerId);
+      };
+      col.onpointermove = (e) => {
+        if (!dragging) return;
+        const dy = e.clientY - startY;
+        if (Math.abs(dy) > 4) col._dragMoved = true;
+        col.scrollTop = startScroll - dy;
+      };
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        col.style.scrollSnapType = "";
+        const idx = Math.round(col.scrollTop / ITEM_H);
+        col.scrollTo({ top: idx * ITEM_H, behavior: "smooth" });
+        applyIndex(col, kind, idx);
+        setTimeout(() => { col._dragMoved = false; }, 0);
+      };
+      col.onpointerup = endDrag;
+      col.onpointercancel = endDrag;
+    };
+
+    setupCol(yearCol, "year");
+    setupCol(monthCol, "month");
   }
 
   function bindLongPresses() {
@@ -10034,22 +10175,16 @@
         logOp("删除了散步", "散步记录", [["散步", `${km} 公里`]]);
         closeOverlay();
       },
-      openWalkFilter() { openOverlay("walkFilter"); },
+      openWalkFilter() {
+        const cur = walkFilterMonth();
+        const now = demoDate();
+        openOverlay("walkFilter", cur ? { year: cur.year, month: cur.month } : { year: now.getFullYear(), month: now.getMonth() + 1 });
+      },
       clearWalkFilter() { S.walkFilter = null; closeOverlay(); },
-      pickWalkRange() {
-        const { from, to } = S.overlayData;
-        S.walkFilter = from && to ? { from, to } : null;
+      pickWalkMonth() {
+        const { year, month } = S.overlayData || {};
+        S.walkFilter = Number.isInteger(year) && Number.isInteger(month) ? { year, month } : null;
         closeOverlay();
-      },
-      pickWalkFrom() {
-        S.overlayData.from = el.dataset.ymd;
-        if (!S.overlayData.to || S.overlayData.to < S.overlayData.from) S.overlayData.to = S.overlayData.from;
-        render();
-      },
-      pickWalkTo() {
-        S.overlayData.to = el.dataset.ymd;
-        if (!S.overlayData.from || S.overlayData.from > S.overlayData.to) S.overlayData.from = S.overlayData.to;
-        render();
       },
       toggleWalkSheet() { S.walkSheet = !S.walkSheet; render(); },
       // 回正：地图回中并恢复相机跟随（手动拖图后暂停跟随）
@@ -17976,20 +18111,21 @@
     },
 
     "walk-records": () => {
-      const f = S.walkFilter;
+      const f = walkFilterMonth();
+      const ymPrefix = f ? `${f.year}-${String(f.month).padStart(2, "0")}` : null;
       const personWalkRecords = activePersonStore().walkRecords || WALK_RECORDS;
       const days = personWalkRecords
         .map((d) => ({
           ...d,
           items: d.items.filter((it) => !(S.walkDeleted || {})[it.key])
-            .filter((it) => !f || (d.ymd >= f.from && d.ymd <= f.to)),
+            .filter(() => !ymPrefix || d.ymd.startsWith(ymPrefix)),
         }))
         .filter((d) => d.items.length);
       return `
       <div class="page">
         ${navBar(cap(I.chevL, "返回"), "散步记录", `<button class="cap" data-act="openWalkFilter" type="button">筛选</button>`)}
         <div class="scroll px20" style="padding-top:14px;padding-bottom:28px">
-          ${f ? `<div class="range-bar">${I.cal}${parseYMD(f.from).getMonth() + 1}月${parseYMD(f.from).getDate()}日 – ${parseYMD(f.to).getMonth() + 1}月${parseYMD(f.to).getDate()}日<button data-act="clearWalkFilter" type="button">${I.x}</button></div>` : ""}
+          ${f ? `<div class="range-bar">${I.cal}${f.year}年${f.month}月<button data-act="clearWalkFilter" type="button">${I.x}</button></div>` : ""}
           ${days.length ? days.map((d) => `
             <div class="walk-day">
               <div class="walk-day-h">
@@ -17999,8 +18135,8 @@
               <div class="walk-fall">${d.items.map((it) => walkRecordCard(it.card)).join("")}</div>
             </div>`).join("")
             : `<div class="island-card ta-c" style="padding:40px 20px">
-                 <div class="s16 fb t-sec">${f ? "这段时间还没有散步记录" : "还没有散步记录"}</div>
-                 <div class="s13 t-sec mt8">${f ? "换个时间段看看" : "出门走一段，这里会留下路径"}</div>
+                 <div class="s16 fb t-sec">${f ? "这个月还没有散步记录" : "还没有散步记录"}</div>
+                 <div class="s13 t-sec mt8">${f ? "换个月份，或清除筛选看全部" : "出门走一段，这里会留下路径"}</div>
                </div>`}
         </div>
       </div>`;
@@ -24648,42 +24784,40 @@
           <button class="cta mt20" data-act="startTest" type="button">开始测试</button>
         </div>
       </div>`,
-    // 散步记录筛选：月历圈选起止日（真机 WalkRecordsView 贴底月历面板）
+    // 散步记录筛选：自然月双列滚轮（真机 WalkRecordsView 贴底自然月滚轮面板）
     walkFilter: () => {
-      const { from = null, to = null } = S.overlayData || {};
-      const month = new Date(2026, 8, 1);
-      const padN = month.getDay();
-      const last = new Date(2026, 9, 0).getDate();
-      const todayYMD = toYMD(demoDate());
-      const cells = [];
-      for (let i = 0; i < padN; i++) cells.push(`<div class="day-cell"></div>`);
-      for (let day = 1; day <= last; day++) {
-        const ymd = `2026-09-${String(day).padStart(2, "0")}`;
-        const future = ymd > todayYMD;
-        const inRange = from && to && ymd >= from && ymd <= to;
-        const edge = ymd === from || ymd === to;
-        const personWalkRecords = activePersonStore().walkRecords || WALK_RECORDS;
-        const has = personWalkRecords.some((d) => d.ymd === ymd && d.items.some((it) => !(S.walkDeleted || {})[it.key]));
-        cells.push(`<div class="day-cell" ${future ? "" : `data-act="${!from || (from && to) ? "pickWalkFrom" : "pickWalkTo"}" data-ymd="${ymd}"`}>
-          <div class="day-num ${edge ? "on" : inRange ? "range" : ""} ${future ? "dim" : ""}">${day}</div>
-          <div class="day-dot ${has ? "done" : ""}"></div>
-        </div>`);
-      }
+      const now = demoDate();
+      const curYear = now.getFullYear();
+      const curMonth = now.getMonth() + 1;
+      const d = S.overlayData || {};
+      const year = Math.min(Number.isInteger(d.year) ? d.year : curYear, curYear);
+      const maxMonth = year === curYear ? curMonth : 12;
+      const month = Math.min(Math.max(Number.isInteger(d.month) ? d.month : curMonth, 1), maxMonth);
+      d.year = year;
+      d.month = month;
+      const years = Array.from({ length: 6 }, (_, i) => curYear - 5 + i);
+      const months = Array.from({ length: maxMonth }, (_, i) => i + 1);
       return `
       <div class="scrim bottom" data-act="close">
         <div class="sheet" onclick="event.stopPropagation()">
           <div class="grab"></div>
-          <div class="flex between" style="padding:2px 4px 10px">
+          <div class="flex between" style="padding:2px 4px 12px">
             <button class="nav-text" data-act="clearWalkFilter" type="button">清除筛选</button>
-            <h3 class="s17">筛选时间段</h3>
-            <button class="nav-text" data-act="pickWalkRange" type="button">完成</button>
+            <h3 class="s17">筛选月份</h3>
+            <button class="nav-text" data-act="pickWalkMonth" type="button">完成</button>
           </div>
-          <div class="cal-island">
-            <div class="cal-head"><span></span><div class="s17 fb t">2026年9月</div><span></span></div>
-            <div class="weekdays">${"日一二三四五六".split("").map((d) => `<span>${d}</span>`).join("")}</div>
-            <div class="days">${cells.join("")}</div>
+          <div class="month-wheel-box" id="month-wheel-box" data-no-drag-scroll="1">
+            <div class="month-wheel-band"></div>
+            <div class="month-wheel-cols">
+              <div class="month-wheel-col" data-wheel="year">
+                ${years.map((y) => `<div class="month-wheel-item${y === year ? " on" : ""}" data-val="${y}">${y}年</div>`).join("")}
+              </div>
+              <div class="month-wheel-col" data-wheel="month">
+                ${months.map((m) => `<div class="month-wheel-item${m === month ? " on" : ""}" data-val="${m}">${m}月</div>`).join("")}
+              </div>
+            </div>
           </div>
-          <p class="s13 t-sec ta-c mt12">${from && to ? `${parseYMD(from).getMonth() + 1}月${parseYMD(from).getDate()}日 – ${parseYMD(to).getMonth() + 1}月${parseYMD(to).getDate()}日` : from ? "再点一天作为结束日" : "点一天作为开始日"}</p>
+          <p class="s13 t-sec ta-c mt12" id="wf-preview">已选：${year}年${month}月</p>
         </div>
       </div>`;
     },

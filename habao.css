@@ -6376,3 +6376,80 @@ button svg, .cta svg, .fab svg, .cta-ghost svg, .cta-line svg,
   user-select: none !important;
   cursor: grabbing !important;
 }
+
+.month-wheel-box {
+  position: relative;
+  height: 210px;
+  background: rgba(16,84,224,.05);
+  border-radius: 20px;
+  overflow: hidden;
+  user-select: none;
+}
+.month-wheel-box::before,
+.month-wheel-box::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 64px;
+  z-index: 2;
+  pointer-events: none;
+}
+.month-wheel-box::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(244,248,255,.94), rgba(244,248,255,0));
+}
+.month-wheel-box::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(244,248,255,.94), rgba(244,248,255,0));
+}
+.month-wheel-band {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  height: 42px;
+  transform: translateY(-50%);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(16,84,224,.08);
+  pointer-events: none;
+}
+.month-wheel-cols {
+  display: flex;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+.month-wheel-col {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  padding: 84px 0;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  cursor: ns-resize;
+}
+.month-wheel-col::-webkit-scrollbar {
+  display: none;
+}
+.month-wheel-item {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: calc(16px * var(--fs));
+  font-weight: 600;
+  color: rgba(16,84,224,.38);
+  transition: color .14s, font-size .14s;
+  cursor: pointer;
+}
+.month-wheel-item.on {
+  color: var(--blue);
+  font-size: calc(19px * var(--fs));
+  font-weight: 700;
+}
