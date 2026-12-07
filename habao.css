@@ -466,11 +466,25 @@ button svg, .cta svg, .fab svg, .cta-ghost svg, .cta-line svg,
 .scroll { overflow: auto; flex: 1; scrollbar-width: none; }
 .scroll::-webkit-scrollbar { display: none; }
 
-/* Header 首页 */
+/* Header 首页（方案 A：保留品牌眉标 + 紧贴主标题与暖心副标题 + 收紧三入口间距） */
 .home-page { padding-top: 0; overflow: hidden; }
+.home-brand {
+  display: flex; align-items: center; gap: 5px;
+  padding: 64px 24px 0;
+  line-height: 1;
+}
+.home-brand .hb-cross { flex: 0 0 16px; }
+.home-brand .hb-word { font-size: calc(12px * var(--fs)); letter-spacing: 0.01em; }
+.home-brand .hb-heart { font-weight: 600; color: #3699EC; }
+.home-brand .hb-med { font-weight: 800; color: #1A73D8; }
+.home-brand .hb-cn { font-size: calc(11.5px * var(--fs)); font-weight: 600; color: #1A73D8; }
 .welcome {
   display: flex; align-items: center; gap: 12px;
   padding: 78px 28px 0;
+}
+.home-page .welcome {
+  padding: 5px 24px 0;
+  gap: 10px;
 }
 .welcome .titles { flex: 1; min-width: 0; }
 .welcome h2 {
@@ -478,15 +492,19 @@ button svg, .cta svg, .fab svg, .cta-ghost svg, .cta-line svg,
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   letter-spacing: -0.02em;
 }
+.home-page .welcome h2 { font-size: calc(27px * var(--fs)); }
 .welcome p {
   font-size: calc(14px * var(--fs)); font-weight: 500; color: var(--secondary);
   margin-top: 3px;
 }
+.home-page .welcome p { margin-top: 4px; font-size: calc(14px * var(--fs)); }
+.home-page .welcome .circle-btn { width: 42px; height: 42px; }
 
 /* 三入口：图标槽 22 / 间距 6 / 标题 18 Semibold / 圆角 12 */
 .entry-strip {
   display: flex; gap: 8px; padding: 20px 24px 0;
 }
+.home-page .entry-strip { padding: 12px 24px 0; }
 .entry {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
   background: #fff; border-radius: 12px; padding: 12px 6px; cursor: pointer;

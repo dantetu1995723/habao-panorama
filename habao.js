@@ -1810,6 +1810,20 @@
 
   const CHANGELOG = [
     {
+      ver: "V10.510",
+      date: "2026-12-07",
+      time: "11:37",
+      title: "首页顶部按方案 A 收紧占比：保留「HEARTMED 哈瑞特医疗」品牌眉标、强化暖心副标题层级并压缩上下留白",
+      screens: [
+        { id: "home", label: "首页（李建国的一天）" },
+      ],
+      items: [
+        "首页顶部保留「HEARTMED 哈瑞特医疗」品牌标识并压紧为贴近主标题的眉标（紧贴状态栏安全区下方，距主标题 4–6pt），消除大面积悬空留白。",
+        "主标题「{患者名}的一天」微收字号并与下方暖心副标题紧凑成组（间距 4pt），右侧个人中心圆钮调整为 42pt 并与标题+副标题整体垂直居中对齐。",
+        "收紧标题区至三枚功能入口（健康计划 / 血压监测 / 身体报告）及入口至计划卡片区的纵向间距（12pt），将顶部整体占比压至约 20% 屏高，释放更多计划卡片展示空间。",
+      ],
+    },
+    {
       ver: "V10.509",
       date: "2026-12-03",
       time: "10:03",
@@ -16815,6 +16829,13 @@
       const headerTitleHTML = `<h2>${esc(homeHeaderTitle())}</h2>`;
       return `
         <div class="page home-page">
+          <div class="home-brand" aria-label="HEARTMED 哈瑞特医疗">
+            <svg class="hb-cross" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 3.5h6v5.5h5.5v6H15v5.5H9V15H3.5V9H9V3.5Z" stroke="#2D8CEB" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M9 12h6M12 9v6" stroke="#36B5E8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="hb-word"><span class="hb-heart">HEART</span><strong class="hb-med">MED</strong><span class="hb-cn"> 哈瑞特医疗</span></span>
+          </div>
           <div class="welcome">
             <div class="titles" style="min-width:0;flex:1;margin-right:8px">
               ${headerTitleHTML}
