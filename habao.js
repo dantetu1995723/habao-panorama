@@ -11,13 +11,44 @@
       appointment: "assets/task_type_appointment.png",
     },
     stamp: {
-      medication: "assets/stamp_medication.png",
-      exercise: "assets/stamp_exercise.png",
-      monitoring: "assets/stamp_monitor.png",
-      diet: "assets/stamp_diet.png",
-      rest: "assets/stamp_rest.png",
-      appointment: "assets/stamp_appointment.png",
-      bloom: "assets/stamp_bloom.png",
+      medication: "assets/v00/badge-medication.png",
+      exercise: "assets/v00/badge-exercise.png",
+      monitoring: "assets/v00/badge-monitoring.png",
+      diet: "assets/v00/badge-diet.png",
+      rest: "assets/v00/badge-rest.png",
+      appointment: "assets/v00/badge-appointment.png",
+      bloom: "assets/v00/badge-plan.png",
+    },
+    v00: {
+      mascotHead: "assets/v00/habao-mascot-head.png",
+      mascotFull: "assets/v00/habao-mascot-full.png",
+      avatar3d: "assets/v00/avatar-3d.png",
+      vipShield: "assets/v00/vip-shield.png?v=2",
+      bannerPlan: "assets/v00/banner-plan.png",
+      bannerBp: "assets/v00/banner-bp.png",
+      emptyBox: "assets/v00/empty-box.png",
+      artExercise: "assets/v00/card-art-exercise.png?v=2",
+      artMedication: "assets/v00/card-art-medication.png?v=2",
+      artMonitoring: "assets/v00/card-art-monitoring.png",
+      artDiet: "assets/v00/card-art-diet.png",
+      artRest: "assets/v00/card-art-rest.png",
+      artAppointment: "assets/v00/card-art-appointment.png",
+      artCustom: "assets/v00/card-art-custom.png",
+      mapBg: "assets/v00/map-bg.png",
+      appIconHi: "assets/v00/app-icon-hi.png",
+      sneaker: "assets/v00/sneaker.png",
+      trophy3d: "assets/v00/trophy-3d.png",
+      clipboardCheck: "assets/v00/clipboard-check.png",
+      warnRed3d: "assets/v00/warn-red-3d.png",
+      emojis: [
+        "assets/v00/emoji-1.png",
+        "assets/v00/emoji-2.png",
+        "assets/v00/emoji-3.png",
+        "assets/v00/emoji-4.png",
+        "assets/v00/emoji-5.png",
+        "assets/v00/emoji-6.png",
+        "assets/v00/emoji-7.png",
+      ],
     },
   };
 
@@ -109,6 +140,7 @@
     sparkle: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9L21.3 12l-6.9 2.4L12 21.3l-2.4-6.9L2.7 12l6.9-2.4L12 2z"/></svg>`,
     forkKnife: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v8a2 2 0 0 1-2 2v10H3V12a2 2 0 0 1-2-2V2h2v6h1V2h2v6h1V2h2Zm10 0c2.2 0 4 2.2 4 5v7h-3v8h-2V2h1Z"/></svg>`,
     bed: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7a2 2 0 0 1 2 2v3h12v-1a3 3 0 0 1 3 3v5h-2v-2H5v2H3V9a2 2 0 0 1 1-1.7V7Zm4.5 4.2a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Z"/></svg>`,
+    shareNodes: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6" fill="currentColor"/><circle cx="6" cy="12" r="2.6" fill="currentColor"/><circle cx="18" cy="19" r="2.6" fill="currentColor"/><path d="M8.4 10.9 15.6 6.1M8.4 13.1l7.2 4.8"/></svg>`,
   };
   Object.keys(I).forEach((k) => { I[k] = I[k].replace("<svg ", '<svg width="20" height="20" '); });
 
@@ -204,11 +236,14 @@
   const nextTaskId = () => `n${++taskSeq}`;
 
   const TRACKS = [
-    ["晨光漫步", "哈宝 · 康复节奏"],
-    ["云端慢行", "轻律 · 户外"],
-    ["心跳节拍", "舒缓 · 有氧"],
-    ["林间小路", "自然白噪"],
-    ["晚风归途", "放松 · 收工"],
+    ["晨光漫步", "哈宝 · 康复节奏", "linear-gradient(135deg, #1677FF, #1EBED6)"],
+    ["云端慢行", "轻律 · 户外", "linear-gradient(135deg, #3B82F6, #6366F1)"],
+    ["心跳节拍", "舒缓 · 有氧", "linear-gradient(135deg, #0EA5E9, #22C55E)"],
+    ["林间小路", "自然白噪", "linear-gradient(135deg, #10B981, #34D399)"],
+    ["晴日微风", "轻快 · 步频 90", "linear-gradient(135deg, #F59E0B, #FB923C)"],
+    ["湖畔清音", "舒心 · 冥想", "linear-gradient(135deg, #06B6D4, #3B82F6)"],
+    ["晚风归途", "放松 · 收工", "linear-gradient(135deg, #6366F1, #8B5CF6)"],
+    ["星夜归程", "柔和 · 拉伸", "linear-gradient(135deg, #4F46E5, #2563EB)"],
   ];
   const MUSIC = [
     { id: "netease", title: "网易云", icon: "note" },
@@ -1743,10 +1778,10 @@
   const SPEC = {
     "onboard-login": { code: "OnboardingFlowView + FirstLaunchPrivacyConsentPopup", note: "首次进入 App（iOS & Android 通用合规）先弹出居中《用户隐私保护提示》弹窗（列明相机/相册、位置/运动、麦克风/语音、蓝牙设备四项按需动态权限，点「不同意」进入二次温情挽留态，点「同意并继续」落盘记住并自动勾选登录页底部协议框）。短信登录 Demo 不校验，11 位手机 + 6 位验证码后「登录」可点；若手动取消勾选底部《服务协议》和《隐私协议》直接点「登录」，则弹出居中「同意并登录」一键确认框。初登默认免费用户，新建档固定两步（短信登录 → 完善你的信息）；若输入已绑定的家属手机号登录，则后端自动识别家属身份并直接进入患者首页。" },
     "onboard-profile": { code: "PatientProfileFormFields", note: "姓名必填；「进入哈宝」始终可点，空姓名顶部 toast「请填写姓名」。步骤点固定为 2/2。" },
-    privacy: { code: "LegalAgreementDetailSheet(.privacy)", note: "《哈宝隐私保护政策》详情页（iOS / Android 通用合规口径）：涵盖收集与使用范围、系统权限用时方申请原则（相机/定位/麦克风/蓝牙/通知）、全程加密与家属共享规则、查阅/撤回授权/永久注销账号权利、Apple HealthKit 数据保护与不用于广告承诺、未成年人保护及 400-1666-199 隐私联系渠道。首次进入弹窗、登录页协议行与个人中心「隐私管理」共用。" },
-    "service-terms": { code: "LegalAgreementDetailSheet(.service)", note: "《哈宝用户服务协议》详情页：涵盖院外心肺康复管理服务范围、非急诊医疗安全免责声明（剧烈胸痛或危急血压请立即拨打 120）、账号与家庭守护规范、VIP 会员随患者档案生效与到期保留规则、客服与投诉联系方式。首次进入弹窗、登录页协议行与个人中心「关于我们」共用。" },
-    "vip-terms": { code: "LegalAgreementDetailSheet(.vipMembership)", note: "《哈宝 VIP 会员服务协议》详情页：明确 ¥2400/年 按年一次性开通（不做连续订阅、不自动扣费）、五项核心权益范围、家庭共享规则及恢复购买与到期本地数据保留规则。VIP 会员页底部协议勾选与个人中心「关于我们」共用。" },
-    "insurance-claim": { code: "LegalAgreementDetailSheet(.insuranceClaim)", note: "《支架保险理赔须知》详情页：明确中国人民保险承保范围（新植入支架内再狭窄介入自费最高 2 万元/次全年不限次 + 100 元/天住院津贴）、理赔申请材料清单及除外责任提示。VIP 会员页支架保险卡与个人中心「关于我们」共用。" },
+    privacy: { code: "LegalAgreementDetailSheet(.privacy)", note: "《隐私政策》纯文本展示页，后续由后端返回 HTML 内容渲染。" },
+    "service-terms": { code: "LegalAgreementDetailSheet(.service)", note: "《用户服务协议》纯文本展示页，后续由后端返回 HTML 内容渲染。" },
+    "vip-terms": { code: "LegalAgreementDetailSheet(.vipMembership)", note: "《VIP会员服务协议》纯文本展示页，后续由后端返回 HTML 内容渲染。" },
+    "insurance-claim": { code: "LegalAgreementDetailSheet(.insuranceClaim)", note: "《支架保险理赔须知》纯文本展示页，后续由后端返回 HTML 内容渲染。" },
     home: { code: "TodayView + HomeClockSection", note: "唯一一级页。左栏跟手变焦 196–206，焦点卡带转盘；拨转 0.68°/pt 最短弧吸附。每张计划卡展示标题、提醒时间（或已完成）及「开始日期 – 结束日期」起止区间。散步打卡后居中舞台。复查打卡弹三选一：上传资料 / 直接打卡 / 暂不打卡。左栏顶虚框直开当天该时段添加页：默认测血压，服药 / 运动 / 复查置灰禁用。V0.0 / V0.1 都是这套侧边转盘首页；底坞中圆哈宝医生始终常亮可点击进入问诊页（非 VIP 发送消息后在聊天流内弹出 VIP 购买提示对话卡）。打卡不再在卡片上盖家属章；谁打的记在 V0.1 个人中心「操作记录」，V0.0 没有这一页。" },
     schedule: { code: "RehabPanoramaView", note: "选中日驱动整页：周图标题写该周起止区间（周日起始，翻周才变、点选周内某天不动），列表与「未完成 / 已完成」计数随子计划过滤，历史日提示条日期动态、过去日号略淡。计划卡上不再盖家属章。周/月图左右滑翻页。列表操作卡：勾选 + 底栏查看/删除；有补充备注时收进卡内，用药 / 复查与其它类型同一套脚注（空不占行）。副行展示时刻与单日/循环/类别胶囊，下方循环计划展示「开始日期 – 结束日期」起止区间（与首页保持一致），单日计划展示当天日期；循环两钮「仅删本次 / 长期删除」，单日一钮删除。今日之前、以及该日已打卡，不展示删除，操作条只留「查看」。点查看先进查看计划，右上更新才进编辑。未完成与已完成全程统一采用蓝白色系（去绿改蓝白）。" },
     vitals: { code: "HealthMonitorModuleView", note: "固定展示最近7天滚动窗口（每日零点自动顺延，无翻页）。展示整体 AI 评估卡与血压趋势/心率趋势折线图（横坐标为 x日；已移除底栏「进入哈宝医生」按钮）。" },
@@ -1759,20 +1794,18 @@
     "walk-records": { code: "WalkRecordsSheet", note: "按天双列瀑布流（日期分组标题展示完整年月日）。卡顶距离+步数/时段，路径区宽高比 0.88，底部分享/删除胶囊。分享出路径海报（图钉胶囊 + 完整日期 + 白卡路径 + 距离/时长/步数）；点击「删除」先弹出确认弹窗告知将同步删除关联的运动计划及该计划打卡时间（年月日时分），确认后同时删除该记录与当日关联计划（单日/自主散步彻底删除，循环计划跳过当日并清除当日打卡）；右上「筛选」开贴底自然月滚轮面板选择年月（可在筛选面板内一键清除）。" },
     stamps: { code: "TodayStampShareView", note: "标题旁 36 进度环 + 右 44 日历。DayPeriod 6 段。底栏返回 + 一键分享。V0.1 + VIP 且采纳过方案时，标题下方多一张「方案章卡」：7 个日格（🌸 满日 / ◐ 部分 / ○ 空或未到 / 休 = 当天没排方案计划，算满日；今天蓝描边，点日格换日）、右上「本期已集 X/Y 章」、鼓励语（再集满 N 天拿金章 / 银章，只奖不罚）与「本期计划 ›」展开清单（调整 / 新增 / 保留 + 医嘱标）。其它状态：待采纳「📮 去采纳」、本期结束待交反馈（七格定格 + 期章 + 蓝色「交反馈」开期末反馈弹窗）、已交反馈下一期待采纳（「下一期方案已送达 去看看 ›」）。章卡下一行「我的期章」横排期章（金 ≥6 满日 / 银 4–5 / 铜 ≤3 且打过卡），点开看该期小结。海报日期下加「第 N 期康复方案 · 第 D 天 · 满日 X/7」（已结束带期章）。只有方案里的计划计入章卡，家属代打卡同样点亮，海报不带操作人。V0.0 / V0.2 / 未开通 VIP 只显示日章。" },
     consult: { code: "SmartConsultChatView", note: "纯粹的 AI 问诊对话界面（所有入口始终可点击进入）：顶部导航左「返回」、居中「哈宝医生」；中间消息区在未发消息时展示问候卡（你好，这里是哈宝医生 / 有不适或用药疑问，都可以问我）；VIP 用户发送消息后以左右纯文本/图片气泡进行问答交流，免费用户（未开通 VIP）进入即展示「成为 VIP 才能使用哈宝医生」提示气泡，气泡内提供「成为 VIP 会员 ›」按钮点击直接跳转 VIP 付费界面（已购买 VIP 后自动转为哈宝医生打招呼气泡以便正式聊天问诊）；底部主输入框默认为「长按说话」按钮（按住说话、上滑取消、松开发送），左侧为键盘切换按钮（点击切换为文字输入框），右侧为「+」号功能面板（仅保留拍照、相册，已移除 AI 电话）。" },
-    profile: { code: "ServiceView", note: "V10.341：个人中心适老极简重构。顶部蓝卡移除重复手机号胶囊（保持清爽的性别+我）；下方拆分为上下两张白卡——上卡承载 5 项核心照护功能（硬件管理 / 操作记录 / 添加家属 / 家属管理 / 打卡通知），下卡以极简单行展示 4 项低频设置（更换手机号右侧展示 138****5678 ›、联系客服 ›、隐私管理 ›、关于我们右侧展示 V0.1.0 ›），底部去除重复版本号小字。" },
+    profile: { code: "ServiceView", note: "V10.341：个人中心适老极简重构。顶部蓝卡移除重复手机号胶囊（保持清爽的性别+我）；下方拆分为上下两张白卡——上卡承载 4 项核心照护功能（操作记录 / 添加家属 / 家属管理 / 打卡通知），下卡以极简单行展示 4 项低频设置（更换手机号右侧展示 138****5678 ›、联系客服 ›、隐私管理 ›、关于我们右侧展示 V0.1.0 ›），底部去除重复版本号小字。" },
     "change-phone": { code: "ChangePhoneView", note: "V10.341：更换手机号页（极简版）。顶部单行展示「当前绑定 138****5678 · 档案与 VIP 不变」，紧接新手机号与 6 位验证码输入框及「确认更换」按钮，首屏清爽无冗长说明框。" },
     support: { code: "CustomerSupportView", note: "V10.341：联系客服页（首屏免滚版）。顶部压缩为紧凑单横条（400-1666-199 + 客服热线 08:00–20:00 + 右侧「拨打」胶囊），下方首屏完整呈现 4 项问题分类、反馈输入框与「提交反馈」按钮。" },
     "privacy-center": { code: "PrivacyCenterView", note: "V10.341：隐私管理中心（极简单行版）。移除顶部口号说明与冗长副标题，一张白卡展示干净单行列表：系统权限管理、个人信息收集清单、第三方信息共享清单、隐私协议。" },
     permissions: { code: "SystemPermissionsView", note: "V10.462：系统权限管理页。简明展示相机、相册、位置、运动与健身、麦克风与语音、蓝牙、通知提醒 7 项独立权限的用途与系统设置跳转入口（位置与运动权限拆开独立展示与授权）。" },
-    "info-collected": { code: "PersonalInfoListView", note: "V10.341：个人信息收集清单。去掉花哨角标，每项统一采用「标题 + 已收集内容 + 一句话用途」三行清爽结构。" },
-    "third-party": { code: "ThirdPartySDKListView", note: "V10.341：第三方信息共享清单。去掉“SDK”生僻术语，每项统一采用「服务名称 + 信息 + 用途」简明清单结构。" },
+    "info-collected": { code: "PersonalInfoListView", note: "《个人信息收集清单》纯文本展示页，后续由后端返回 HTML 内容渲染。" },
+    "third-party": { code: "ThirdPartySDKListView", note: "《第三方信息共享清单》纯文本展示页，后续由后端返回 HTML 内容渲染。" },
     about: { code: "AboutHabaoView", note: "V10.341：关于我们页（去重极简版）。Logo 下展示「版本 V0.1.0」，下方白卡采用无副标题干净单行列表（用户服务协议、VIP 会员服务协议、支架保险理赔须知、检查新版本 · 已是最新）。" },
     "unregister-verify": { code: "DeleteAccountVerifyView", note: "V10.341：注销账号安全验证页（3 行短词条版）。红框精简为 3 条一目了然的清空影响要点 + 绑定手机号 6 位验证码校验 + 对称双按钮「取消 / 确认注销」。" },
     "family-add": { code: "FamilyAddView", note: "V10.416：VIP 专属「添加家属」独立页：顶部左「返回」+ 居中「添加家属」；下方展示三字段绑定表单（第 1 行 11 位手机号必填、第 2 行关系四选一、第 3 行姓名必填）与底部通栏「点击绑定」按钮；下方已添加家属列表展示待确认/已绑定状态，满 5 位上限时提示「已达 5 位家属上限」。" },
     family: { code: "FamilyManageView", note: "免费开放的「家属管理」独立页（移除「收家属通知」栏目与代操作待接受/撤回步骤）：本人为家属执行的任何代操作立即生效落库；家属进入首页直接收到居中弹窗通知（文字表述刚才家属做了什么事，点击「知道了」确认），并在首页右上角个人中心、家属管理入口及家属切换胶囊上展示舒适通知红点。页面内嵌与「健康计划」同款的整体计划管理（顶部深蓝家属档案头 + 周/月日历选日期 + 未完成/已完成切换 + 全蓝白色调分时段操作卡）。" },
-    vip: { code: "VIPView", note: "V10.349：VIP 会员页（按年一次性购买，不做连续订阅，已开通态不设「取消订阅」按钮）。顶栏右上提供「恢复购买」胶囊按钮；Hero 写哈宝 VIP 与 ¥2400 / 年（已开通展示有效期胶囊）；五项权益中「支架保险理赔服务」内嵌可点击的「查看《理赔须知》 ›」入口；未开通底栏「立即开通」上方配备《VIP 会员服务协议》勾选与协议详情入口；已开通底栏仅保留「查看《VIP 会员服务协议》 ›」入口。" },
-    hardware: { code: "HardwareManageView", note: "仅 V0.1（V0.0 个人中心没有这一行）。两张设备模块卡：未绑定写「未绑定」、右端挂「扫码绑定」浅蓝胶囊；已绑定写绿色「已绑定 · 编号」、右端箭头。点未绑定卡进扫码页，点已绑定卡进设备页。副说明按已绑定的名字拼，两台齐了写「两台都已绑定」。绑定留在本机，切回 V0.0 只藏入口。" },
-    "hardware-scan": { code: "HardwareScanView", note: "V10.128：深蓝黑底全屏扫码页——264pt 取景框 + 青色扫描线，约 1.5 秒识别到对应哈宝设备（血压计 3086 / 手表 1172），四角转绿、白卡上浮，「绑定这台」或「重新扫描」，绑定后回列表。已绑定页显示编号和绑定日，解除要确认、确认后回列表。不调用摄像头，测量不写进血压监测。退出保留，注销清空。" },
+    vip: { code: "VIPView", note: "VIP 会员页：以纯文本形式展示四项核心权益（哈宝医生、支架保险理赔服务、家属管理、操作记录）；支架保险理赔附带「查看理赔须知」链接，底部附带《VIP会员服务协议》入口。" },
     activity: { code: "ActivityLogView", note: "仅 V0.1（V0.0 个人中心没有这一行）。一天一页、左右滑动换日，进入落在最近一条那天，右上角日期按钮开日历跳到任意一天（只到今天、最早到第一条记录那天）。页内遵循 Who / Where / When / What / How 大一统规则字段，并全面适配「互为家属」与「家属管理」协同逻辑：以 When（时刻 + 细分隔线）做块头，人物胶囊内嵌二元身份标签（本人为 [👤 姓名 · 我]，亲属统一为 [👤 姓名 · 家属]，解绑后追加灰签「已解绑」）；仅展示与当前登录人「我」相关的记录（我自己操作的 + 我在家属管理帮家属操作的 + 家属在家属管理帮我操作的）；跨人代打卡、新增/修改/删除计划在接收方点击「接受」生效时同步写入双方账本，发送提醒在发出时写入（撤回时移除），入口统一记为「家属管理」；长按记录仅提供「删除这条记录」（移除单机时代过时的「改归属」）。" },
     "ocr-capture": { code: "IntakeCaptureView", note: "V10.275：首次建日程与新增用药复查统一走「拍照 → 资料详情 → 解析」独立通道流程，进入时从空白拍摄起（不预载资料 BASE 存量）。组轨道：点组卡只选中当前组，不进组资料；＋新建组开类别 sheet（.large）；复查直建「第 N 次复查」。快门写入当前组；快门左侧相册进当前组已拍页。入组须先拍出院记录才能确认；未拍时点右上「确认」出提示并切到出院组。" },
     "ocr-group": { code: "IntakeCaptureView", note: "单组已拍页。左「拍摄」回取景；右「相册」导入写入本组。组轨道点卡不会进这一页。" },
@@ -3979,8 +4012,10 @@
     walkDeleted: {},
     // 确认计划页：计划 / 解析依据分页（默认落计划）
     confirmPane: "plan",
-    // 健康档案：分区展开态 + 全屏预览页
+    // 健康档案：分区展开态 + 只读/编辑草稿 + 全屏预览页
     hrExpanded: { baseline: true, review: true },
+    hrEditing: false,
+    hrDraft: null,
     hrPreview: null,
     // 确认页草稿：首次入组带作息区，已入组重走用药复查只有用药 + 复查
     confirmDrafts: null,
@@ -4065,7 +4100,7 @@
     sysPushBanner: null,
     seededCareNotices: false,
     famRel: "配偶",
-    notifySelf: true,
+    notifySelf: false,
     notifyFamily: false,
     // 计划页「去填写 → 填完自动进打卡通知页」的链路标记（V10.52）
     famFillJump: false,
@@ -4422,17 +4457,6 @@
       { act: "bindFam", label: "（V0.1）家属绑定（最多 5 位）", optional: true },
       { act: "toggleCat", label: "打卡通知分类开关", optional: true },
     ]},
-    { id: "hardware", label: "V0.1 · 扫码绑定硬件", cold: "demo", steps: [
-      { screen: "profile", label: "个人中心" },
-      { screen: "vip", optional: true, label: "未开通时硬件这一行先进 VIP 页" },
-      { act: "activateVip", optional: true, label: "确认开通（演示不扣款）" },
-      { screen: "hardware", label: "开通后进硬件管理：两张设备模块卡" },
-      { act: "openHw", label: "点「血压计」卡进扫码页，自动扫码（约 1.5 秒识别）" },
-      { act: "hwBind", label: "识别到哈宝血压计 3086，「绑定这台」" },
-      { act: "openHw", label: "（可选）再点这张卡，进已绑定页", optional: true },
-      { act: "hwUnbindAsk", label: "（可选）「解除绑定」", optional: true },
-      { act: "hwUnbind", label: "（可选）确认解除，回模块卡列表", optional: true },
-    ]},
     // V10.125：操作记录按天看、可搜；结果行只读，不跳模块
     { id: "activity-day", label: "V0.1 · 操作记录按天看", cold: "demo", steps: [
       { screen: "profile", label: "首页右上「我的」进个人中心" },
@@ -4686,8 +4710,16 @@
   function cap(icon, title, extra = "", actName = "back") {
     return `<button class="cap ${extra}" type="button" data-act="${actName}">${icon}${title}</button>`;
   }
+  function v00Back(actName = "back") {
+    return `<button class="v00-back-btn" type="button" data-act="${actName}" aria-label="返回">${I.chevL}</button>`;
+  }
   function navBar(left, title, right = "") {
-    return `<div class="nav-row rel">${left}<div class="nav-title">${title}</div>${right || `<span style="width:36px"></span>`}</div>`;
+    let normLeft = left;
+    if (typeof left === "string" && left.includes("返回</button>")) {
+      const m = left.match(/data-act="([^"]+)"/);
+      normLeft = v00Back(m ? m[1] : "back");
+    }
+    return `<div class="nav-row rel">${normLeft}<div class="nav-title">${title}</div>${right || `<span style="width:36px"></span>`}</div>`;
   }
   function badge(cat, done, seal, routine) {
     const cls = done ? "done" : routine ? "routine" : cat === "appointment" ? "appt" : "";
@@ -6342,8 +6374,6 @@
     "patient-edit",
     "notify",
     "activity",
-    "hardware",
-    "hardware-scan",
     "vip",
     "privacy",
     "service-terms",
@@ -6369,7 +6399,7 @@
       if ((S.ops && S.ops.length) || S.opCleared) {
         S.personStoreMap[prevKey].ops = (S.ops || []).map((o) => ({ ...o }));
       }
-      S.personStoreMap[prevKey].notifySelf = S.notifySelf !== false;
+      S.personStoreMap[prevKey].notifySelf = !!S.notifySelf;
       S.personStoreMap[prevKey].notifyFamily = !!S.notifyFamily;
       S.personStoreMap[prevKey].cats = { ...(S.cats || {}) };
     }
@@ -6388,7 +6418,7 @@
     const maxStoredRev = (ARCHIVE_DEMO.review.groups || []).reduce((m, g, i) => Math.max(m, g.ord || parseVisitOrd(g.title, i + 1)), 1);
     ARCHIVE_DEMO.review.maxOrd = Math.max(3, bucket.archiveReviewMaxOrd || 3, maxStoredRev);
     S.ops = (bucket.ops || []).map((o) => ({ ...o }));
-    S.notifySelf = bucket.notifySelf !== undefined ? bucket.notifySelf : true;
+    S.notifySelf = bucket.notifySelf !== undefined ? !!bucket.notifySelf : false;
     S.notifyFamily = bucket.notifyFamily !== undefined
       ? bucket.notifyFamily
       : myGuardiansList(targetKey).some((b) => b.confirmed);
@@ -6754,15 +6784,15 @@
     const idAttr = m && m.id ? ` data-id="${esc(m.id)}"` : "";
     const headsetSVG = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5V8a5 5 0 0 1 10 0v1.5"/><rect x="2" y="9" width="2.6" height="4.2" rx="1.2"/><rect x="11.4" y="9" width="2.6" height="4.2" rx="1.2"/></svg>`;
     if (m && m.isTransferredToHuman) {
-      return `<div class="bubble-corner-row"><span class="bubble-human-btn done">✓ 已转人工</span></div>`;
+      return `<div style="text-align:center"><span class="v00-human-pill" style="opacity:.65;cursor:default">✓ 已转人工</span></div>`;
     }
     if (m && m.isHumanDoctorReply) {
-      return `<div class="bubble-corner-row"><span class="bubble-human-btn done">✓ 人工解答</span></div>`;
+      return "";
     }
     if (readOnly) {
-      return `<div class="bubble-corner-row"><span class="bubble-human-btn">${headsetSVG}<span>转人工</span></span></div>`;
+      return `<div style="text-align:center"><span class="v00-human-pill">${headsetSVG}<span>转人工</span></span></div>`;
     }
-    return `<div class="bubble-corner-row"><button type="button" class="bubble-human-btn" data-act="transferBubbleToHuman"${idAttr}>${headsetSVG}<span>转人工</span></button></div>`;
+    return `<div style="text-align:center"><button type="button" class="v00-human-pill" data-act="transferBubbleToHuman"${idAttr}>${headsetSVG}<span>转人工</span></button></div>`;
   }
   function consultDoctorPushCardHTML(m) {
     const c = m.doctorPushCard;
@@ -6775,42 +6805,33 @@
       const items = Array.isArray(c.planItems) && c.planItems.length ? c.planItems : [
         { title: c.planTitle || "晨起测血压", timeLabel: "06:30", recurrence: "daily", note: c.planNote || "按医嘱执行" }
       ];
-      const expandedMap = S.expandedPlanPushItems || {};
-      const repeatSVG = `<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2.5px;color:rgba(16,84,224,.7)"><path d="M11.5 2.5 14 5l-2.5 2.5"/><path d="M2 8.5V7a2 2 0 0 1 2-2h10"/><path d="M4.5 13.5 2 11l2.5-2.5"/><path d="M14 7.5V9a2 2 0 0 1-2 2H2"/></svg>`;
       listRowsHTML = items.map((it, idx) => {
-        const recInfo = planPushRecurrenceInfo(it);
-        const itemKey = `${m.id || "plan"}-${idx}`;
-        const isExpanded = !!expandedMap[itemKey];
         const noteText = String(it.note || "").trim();
         return `
-        <div style="display:flex;flex-direction:column;gap:4px;padding:8px 0;${idx < items.length - 1 ? "border-bottom:1px solid rgba(16,84,224,.08);" : ""}">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
-            <span style="font-size:14px;font-weight:700;color:#1054E0;line-height:1.35;word-break:break-word">${esc(it.title)}</span>
-            <span style="font-size:12.5px;font-weight:700;color:#1054E0;font-variant-numeric:tabular-nums;background:rgba(16,84,224,.10);padding:2px 8px;border-radius:99px;white-space:nowrap;flex-shrink:0">${esc(it.timeLabel)}</span>
+        <div style="padding:10px 0;${idx < items.length - 1 ? "border-bottom:1px solid #F1F5F9;" : ""}">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="width:22px;height:22px;border-radius:6px;background:#1677FF;color:#fff;display:grid;place-items:center;flex-shrink:0">${I.heartSq}</span>
+            <span style="font-size:15px;font-weight:700;color:#111827">${esc(it.title)}</span>
           </div>
-          <div style="display:flex;align-items:flex-start;gap:5px">
-            ${repeatSVG}
-            <span style="font-size:12px;font-weight:500;color:rgba(16,84,224,.84);line-height:1.4;flex:1;min-width:0;word-break:break-word">${esc(isExpanded ? recInfo.full : recInfo.summary)}</span>
-            ${recInfo.isExpandable ? `<button type="button" data-act="toggleDoctorPlanRecurrence" data-key="${esc(itemKey)}" style="border:none;background:rgba(16,84,224,.08);color:#1054E0;font-size:11.5px;font-weight:600;padding:1.5px 6px;border-radius:99px;cursor:pointer;white-space:nowrap;flex-shrink:0">${isExpanded ? "收起 ▴" : "明细 ▾"}</button>` : ""}
-          </div>
-          ${noteText ? `<div style="font-size:12px;font-weight:400;color:#6E7D96;line-height:1.4;word-break:break-word">${esc(noteText)}</div>` : ""}
+          <div style="margin-top:6px;display:flex;align-items:center;gap:6px;font-size:12.5px;color:#EA7A18;font-weight:600">${I.clock}<span>每日 ${esc(it.timeLabel)}</span></div>
+          <div style="margin-top:3px;display:flex;align-items:center;gap:6px;font-size:12px;color:#6B7280">${I.cal}<span>2026年9月13日–2026年10月13日</span></div>
+          ${noteText ? `<div style="margin-top:3px;display:flex;align-items:center;gap:6px;font-size:12px;color:#6B7280">${I.doc}<span>${esc(noteText)}</span></div>` : ""}
         </div>`;
       }).join("");
 
       actionsHTML = c.planDecision === "pending" ? `
-        <div style="display:flex;gap:8px">
-          <button type="button" data-act="rejectDoctorPlan" data-id="${esc(m.id)}" style="flex:1;height:32px;border-radius:99px;border:1px solid rgba(16,84,224,.16);background:rgba(16,84,224,.07);color:#1054E0;font-size:13px;font-weight:700;cursor:pointer">拒绝</button>
-          <button type="button" data-act="acceptDoctorPlan" data-id="${esc(m.id)}" style="flex:1;height:32px;border-radius:99px;border:none;background:#1054E0;color:#fff;font-size:13px;font-weight:700;cursor:pointer">✓ 接受计划</button>
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <button type="button" data-act="rejectDoctorPlan" data-id="${esc(m.id)}" style="flex:1;height:36px;border-radius:99px;border:1px solid #E5E7EB;background:#fff;color:#6B7280;font-size:13.5px;font-weight:600;cursor:pointer">取消</button>
+          <button type="button" data-act="acceptDoctorPlan" data-id="${esc(m.id)}" style="flex:1;height:36px;border-radius:99px;border:none;background:#1677FF;color:#fff;font-size:13.5px;font-weight:600;cursor:pointer">接受计划</button>
         </div>
       ` : c.planDecision === "accepted" ? `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <span style="font-size:13px;font-weight:700;color:#1054E0">✓ 已接受并加入计划</span>
-          <button type="button" data-act="openConsultSchedule" style="height:27px;padding:0 10px;border:none;background:rgba(16,84,224,.09);color:#1054E0;font-size:12.5px;font-weight:700;border-radius:99px;cursor:pointer;flex-shrink:0">查看计划 ›</button>
+        <div style="text-align:center;margin-top:10px">
+          <button type="button" data-act="openConsultSchedule" style="border:none;background:none;color:#1677FF;font-size:13.5px;font-weight:700;cursor:pointer">查看计划</button>
         </div>
       ` : `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <span style="font-size:13px;font-weight:600;color:#6E7D96">已拒绝该计划</span>
-          <button type="button" data-act="acceptDoctorPlan" data-id="${esc(m.id)}" style="height:27px;padding:0 10px;border:none;background:rgba(16,84,224,.09);color:#1054E0;font-size:12.5px;font-weight:700;border-radius:99px;cursor:pointer;flex-shrink:0">重新接受</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px">
+          <span style="font-size:13px;font-weight:500;color:#6B7280">已拒绝该计划</span>
+          <button type="button" data-act="acceptDoctorPlan" data-id="${esc(m.id)}" style="border:none;background:none;color:#1677FF;font-size:13.5px;font-weight:700;cursor:pointer">重新接受</button>
         </div>
       `;
     } else if (c.kind === "followUpReminder") {
@@ -6825,60 +6846,41 @@
         const rightText = idx === 0
           ? (c.followUpCompleted ? "已完成" : (answered > 0 ? "填写中" : "待完成"))
           : (isDone ? "已完成" : "待完成");
-        const createdStr = it.createdDate || todayDash;
-        const effectiveUpdated = idx === 0
-          ? (c.followUpCompleted ? (it.updatedDate || S.followupDraftUpdatedDash || todayDash) : (answered > 0 ? (S.followupDraftUpdatedDash || it.updatedDate || todayDash) : (it.updatedDate || null)))
-          : (it.updatedDate || (isDone ? createdStr : null));
-        const metaText = effectiveUpdated
-          ? `创建 ${createdStr} · 最近修改 ${effectiveUpdated}`
-          : `创建 ${createdStr}`;
         return `
-          <div style="display:flex;flex-direction:column;gap:2px;padding:5.5px 0;${idx < items.length - 1 ? "border-bottom:1px solid rgba(16,84,224,.08);" : ""}">
-            <div style="display:flex;align-items:center;gap:6px">
-              <span style="width:5px;height:5px;border-radius:50%;background:${isDone ? "rgba(16,84,224,.35)" : "#1054E0"};flex-shrink:0"></span>
-              <span style="font-size:13.5px;font-weight:700;color:#1054E0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.title)}</span>
-              <span style="flex:1"></span>
-              <span style="font-size:12px;font-weight:${isDone ? 500 : 700};color:${isDone ? "#6E7D96" : "#1054E0"};white-space:nowrap;flex-shrink:0">${esc(rightText)}</span>
-            </div>
-            <div style="padding-left:11px;font-size:11px;font-weight:500;color:rgba(110,125,150,.9);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(metaText)}</div>
-          </div>
-        `;
+          <div style="display:flex;align-items:center;gap:6px;padding:7px 0;${idx < items.length - 1 ? "border-bottom:1px solid #F1F5F9;" : ""}">
+            <span style="width:6px;height:6px;border-radius:50%;background:${isDone ? "#9CA3AF" : "#1677FF"};flex-shrink:0"></span>
+            <span style="font-size:13.5px;font-weight:700;color:#111827">${esc(it.title)}</span>
+            <span style="flex:1"></span>
+            <span style="font-size:12px;font-weight:600;color:${isDone ? "#6B7280" : "#1677FF"}">${esc(rightText)}</span>
+          </div>`;
       }).join("");
-
-      actionsHTML = c.followUpCompleted ? `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <span style="font-size:13px;font-weight:700;color:#1054E0">✓ 已完成本期随访</span>
-          <button type="button" data-act="openConsultReport" style="height:27px;padding:0 10px;border:none;background:rgba(16,84,224,.09);color:#1054E0;font-size:12.5px;font-weight:700;border-radius:99px;cursor:pointer;flex-shrink:0">查看报告 ›</button>
-        </div>
-      ` : `
-        <button type="button" data-act="goDoctorFollowUp" data-id="${esc(m.id)}" style="width:100%;height:32px;border-radius:99px;border:none;background:#1054E0;color:#fff;font-size:13px;font-weight:700;cursor:pointer">${answered > 0 ? "继续完成随访 ›" : "去完成随访 ›"}</button>
-      `;
+      actionsHTML = c.followUpCompleted
+        ? `<div style="text-align:center;margin-top:8px"><button type="button" data-act="openConsultReport" style="border:none;background:none;color:#1677FF;font-size:13.5px;font-weight:700;cursor:pointer">查看报告 ›</button></div>`
+        : `<button type="button" data-act="goDoctorFollowUp" data-id="${esc(m.id)}" style="width:100%;height:36px;margin-top:8px;border-radius:99px;border:none;background:#1677FF;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer">${answered > 0 ? "继续完成随访" : "去完成随访"}</button>`;
     } else if (c.kind === "dailyEducation") {
       const points = Array.isArray(c.educationPoints) ? c.educationPoints : [];
       listRowsHTML = points.map((pt, idx) => `
-        <div style="display:flex;align-items:center;gap:6px;padding:5px 0;${idx < points.length - 1 ? "border-bottom:1px solid rgba(16,84,224,.08);" : ""}">
-          <span style="width:5px;height:5px;border-radius:50%;background:#1054E0;flex-shrink:0"></span>
-          <span style="font-size:13px;font-weight:500;color:rgba(16,84,224,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(pt)}</span>
-        </div>
-      `).join("");
-
+        <div style="display:flex;align-items:center;gap:6px;padding:6px 0;${idx < points.length - 1 ? "border-bottom:1px solid #F1F5F9;" : ""}">
+          <span style="width:5px;height:5px;border-radius:50%;background:#1677FF;flex-shrink:0"></span>
+          <span style="font-size:13px;color:#374151">${esc(pt)}</span>
+        </div>`).join("");
       actionsHTML = `
-        <div style="display:flex;gap:8px">
-          <button type="button" data-act="askEduQuestion" data-id="${esc(m.id)}" style="flex:1;height:32px;border-radius:99px;border:1px solid rgba(16,84,224,.16);background:rgba(16,84,224,.08);color:#1054E0;font-size:13px;font-weight:700;cursor:pointer">就此提问</button>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button type="button" data-act="askEduQuestion" data-id="${esc(m.id)}" style="flex:1;height:34px;border-radius:99px;border:1px solid #DBEAFE;background:#EFF6FF;color:#1677FF;font-size:13px;font-weight:700;cursor:pointer">就此提问</button>
           ${c.educationRead
-            ? `<div style="flex:1;height:32px;border-radius:99px;background:rgba(16,84,224,.04);color:rgba(16,84,224,.65);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">✓ 已读</div>`
-            : `<button type="button" data-act="markEduRead" data-id="${esc(m.id)}" style="flex:1;height:32px;border-radius:99px;border:none;background:#1054E0;color:#fff;font-size:13px;font-weight:700;cursor:pointer">✓ 知道了</button>`}
-        </div>
-      `;
+            ? `<div style="flex:1;height:34px;border-radius:99px;background:#F3F4F6;color:#6B7280;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center">✓ 已读</div>`
+            : `<button type="button" data-act="markEduRead" data-id="${esc(m.id)}" style="flex:1;height:34px;border-radius:99px;border:none;background:#1677FF;color:#fff;font-size:13px;font-weight:700;cursor:pointer">✓ 知道了</button>`}
+        </div>`;
     }
 
     return `
-      <div style="background:#fff;border:1px solid rgba(16,84,224,.14);border-radius:6px 20px 20px 20px;padding:11px 13px;box-shadow:0 2px 6px rgba(16,84,224,.05)">
-        <div style="font-size:14.5px;font-weight:700;color:#1054E0;line-height:1.35">${esc(c.title || "")}</div>
-        <div style="background:rgba(16,84,224,.045);border-radius:11px;padding:3px 10px;margin:8px 0">${listRowsHTML}</div>
-        ${actionsHTML}
-      </div>
-      <div style="font-size:12px;font-weight:500;color:#6E7D96;margin-top:4px;padding-left:2px">${esc(c.pushedAtLabel || "")}</div>`;
+      <div style="background:linear-gradient(180deg,#E8F2FF 0%,#F5F9FF 100%);border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(22,119,255,.07)">
+        <div style="padding:12px 14px 10px">
+          ${c.kind === "planProposal" ? `<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#1677FF;color:#fff;font-size:11px;font-weight:700;margin-bottom:6px">基础作息</span>` : ""}
+          <div style="font-size:14.5px;font-weight:700;color:#111827;line-height:1.45">${esc(c.title || "")}</div>
+        </div>
+        <div style="background:#fff;border-radius:16px;padding:4px 14px 12px">${listRowsHTML}${actionsHTML}</div>
+      </div>`;
   }
   function presentUnreadCareNoticeForPerson(personName) {
     // 守护人概念重构中：不再触发待读守护通知
@@ -8470,8 +8472,6 @@
       "family-add": [...home, C("profile"), C("family-add")],
       family: [...home, C("profile"), C("family")],
       notify: [...home, C("profile"), C("notify")],
-      hardware: [...home, C("profile"), C("hardware")],
-      "hardware-scan": [...home, C("profile"), C("hardware"), C("hardware-scan")],
       "change-phone": [...home, C("profile"), C("change-phone")],
       support: [...home, C("profile"), C("support")],
       "privacy-center": [...home, C("profile"), C("privacy-center")],
@@ -8564,6 +8564,7 @@
     render();
   }
   function go(id, how) {
+    if (id === "health-record") { S.hrEditing = false; S.hrDraft = null; }
     if (how === false || how === "jump") return jump(id);
     if (how == null || how === true) how = inferHow(S.screen, id);
     present(id, how);
@@ -8846,6 +8847,7 @@
     }
     S.reportArchiveEditing = false;
     S.reportArchiveDraft = null;
+    S.hrDraft = null;
     dismissCover();
     // 若是从独立「资料合集」页点新增资料进来，提交后自动退回之前的 AI 解析界面
     if (S.screen === "report-archive") {
@@ -8963,10 +8965,17 @@
 
   function scalePhone() {
     const wrap = $("#phone-wrap");
+    const phone = wrap && wrap.querySelector(".phone");
     const stage = $(".studio-stage");
-    const availW = Math.max(320, (stage ? stage.clientWidth - 32 : window.innerWidth - 620));
-    const s = Math.min(1, availW / 454);
-    wrap.style.transform = `scale(${s})`;
+    if (!wrap || !phone || !stage) return;
+    const availW = Math.max(220, stage.clientWidth - 28);
+    const availH = Math.max(440, stage.clientHeight - 28);
+    const s = Math.min(1, availW / 454, availH / 956);
+    wrap.style.width = `${Math.round(454 * s)}px`;
+    wrap.style.height = `${Math.round(956 * s)}px`;
+    wrap.style.transform = "";
+    wrap.dataset.scale = String(s);
+    phone.style.transform = `scale(${s})`;
   }
 
   function renderNav() {
@@ -9074,7 +9083,7 @@
     scrollResetOnce = false;
     const glow = ["confirm-plan", "confirm-exercise"].includes(S.screen);
     app().className = glow ? "glow-low" : "";
-    document.querySelector(".phone-screen").classList.toggle("dark-chrome", S.screen === "ocr-capture");
+    document.querySelector(".phone-screen").classList.toggle("dark-chrome", ["ocr-capture", "stamps", "hardware-scan"].includes(S.screen));
     app().innerHTML = (screens[S.screen] || screens.home)();
     if (keepScroll) {
       const sc = app().querySelector(".scroll");
@@ -9719,17 +9728,25 @@
       const fill = document.querySelector(".hold-track i") || el.querySelector(":scope > i") || document.getElementById(el.dataset.fill);
       const ring = el.querySelector(".fg") || document.getElementById(el.dataset.ring);
       const hint = document.getElementById("hold-hint");
-      const ringLen = 163.36;
+      const ringLen = ring && typeof ring.getTotalLength === "function" ? ring.getTotalLength() : 163.36;
+      if (ring) {
+        ring.style.strokeDasharray = String(ringLen);
+        ring.style.strokeDashoffset = String(ringLen);
+      }
       const paint = (p) => {
         if (fill) fill.style.width = `${p * 100}%`;
         if (ring) ring.style.strokeDashoffset = String(ringLen * (1 - p));
       };
       const loop = (now) => {
-        if (!holding) return;
+        if (!holding || !el.isConnected) {
+          holding = false;
+          return;
+        }
         const p = Math.min(1, (now - t0) / ms);
         paint(p);
         if (p >= 1) {
           holding = false;
+          el.classList.remove("holding");
           if (hint) hint.textContent = el.dataset.holdDone || "";
           act(el.dataset.act, el);
           return;
@@ -9738,24 +9755,37 @@
       };
       const start = (e) => {
         if (holding) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
         e.preventDefault();
+        e.stopPropagation();
+        if (S.toast) {
+          S.toast = "";
+          document.querySelectorAll(".toast").forEach((n) => n.remove());
+        }
+        try { if (e.pointerId != null) el.setPointerCapture?.(e.pointerId); } catch {}
         holding = true;
         t0 = performance.now();
+        el.classList.add("holding");
         if (hint) hint.textContent = "松开手指可取消";
         requestAnimationFrame(loop);
       };
-      const end = () => {
+      const end = (e) => {
+        if (!holding) return;
+        const held = performance.now() - t0;
         holding = false;
+        el.classList.remove("holding");
+        try { if (e && e.pointerId != null && el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId); } catch {}
         paint(0);
         if (hint) hint.textContent = el.dataset.holdHint || "长按 2 秒结束";
+        if (held < 800) {
+          toast(el.dataset.holdShort || el.dataset.holdHint || "请长按 2 秒结束");
+        }
       };
       el.onpointerdown = start;
       el.onpointerup = end;
-      el.onpointerleave = end;
       el.onpointercancel = end;
-      el.onmousedown = start;
-      el.onmouseup = end;
-      el.onmouseleave = end;
+      el.onlostpointercapture = end;
+      el.oncontextmenu = (e) => e.preventDefault();
     });
   }
 
@@ -10123,6 +10153,8 @@
       },
       // 方案四空栏「添加xx计划」：先落到该时段，再复用方案一的 addToday（它认 S.block）
       s4AddToday() { S.block = +el.dataset.b; act("addToday", el); },
+      s4Prev() { s4Select(s4Cur() - 1, "dial"); },
+      s4Next() { s4Select(s4Cur() + 1, "dial"); },
       detail() {
         S.taskId = el.dataset.id;
         S.taskMode = "view";
@@ -10176,8 +10208,9 @@
         S.walking = false;
         S.paused = false;
         S.walkSaved = true;
-        if (topFrame().id === "walk-session") back();
-        else go("walk", "cover");
+        const prev = S.frames.length >= 2 ? S.frames[S.frames.length - 2] : null;
+        if (topFrame().id === "walk-session" && prev && prev.id === "walk") back();
+        else replace("walk");
       },
       familyConfirmDone() {
         const id = S.overlayData.id;
@@ -10340,6 +10373,12 @@
       sessRecenter() { S.mapFollow = true; toast("地图已回正"); },
       toggleMusic() { S.musicOn = !S.musicOn; render(); },
       toggleMusicMenu() { S.musicMenu = !S.musicMenu; render(); },
+      pickTrack() {
+        const idx = +el.dataset.i;
+        if (!Number.isNaN(idx)) S.track = idx % TRACKS.length;
+        S.musicOn = true;
+        render();
+      },
       setMusic() { S.musicSrc = el.dataset.src; S.musicMenu = false; render(); },
       skipTrack() {
         const n = TRACKS.length;
@@ -14814,9 +14853,8 @@
         back();
       },
       toggleSelf() {
-        const label = "通知自己";
-        const curOn = !!(S.notifySelf && anyCatOn());
-        const next = !curOn;
+        const label = "短信通知";
+        const next = !S.notifySelf;
         S.notifySelf = next;
         if (next && !anyCatOn()) {
           Object.keys(CAT).forEach((c) => { S.cats[c] = true; });
@@ -15804,33 +15842,69 @@
       // V10.49：复诊打卡形态的导航「返回」——按胶囊自身的承诺落身体报告模块页
       reportBack() { replace("report"); },
       uploadHealth() { openOverlay("archivePick"); },
-      // 健康档案：分区折叠 + 缩略图全屏预览（真机 HealthRecordView）
+      // 健康档案：只读/编辑切换 + 草稿增删 + 保存（仅基础报告 & 复查报告）
       toggleHr() {
         const k = el.dataset.k;
         S.hrExpanded[k] = !S.hrExpanded[k];
         render();
       },
-      delHrPage() {
-        const k = el.dataset.k;
-        const gi = +el.dataset.gi;
-        const src = ARCHIVE_DEMO[k];
-        if (!src || gi < 0 || !src.groups[gi]) return;
-        src.groups[gi].pages -= 1;
-        if (src.groups[gi].pages <= 0) {
-          if (k === "review") {
-            src.groups.forEach((g, idx) => {
-              if (!g.ord) g.ord = parseVisitOrd(g.title, idx + 1);
-            });
-          }
-          src.groups.splice(gi, 1);
+      editHr() {
+        S.hrDraft = {
+          baseline: (ARCHIVE_DEMO.baseline.groups || []).filter((g) => g.pages > 0).map((g) => ({ ...g })),
+          review: (ARCHIVE_DEMO.review.groups || []).filter((g) => g.pages > 0).map((g, idx) => ({ ...g, ord: g.ord || parseVisitOrd(g.title, idx + 1) })),
+        };
+        S.hrEditing = true;
+        S.hrExpanded = { baseline: true, review: true };
+        render();
+      },
+      cancelHrEdit() {
+        S.hrDraft = null;
+        S.hrEditing = false;
+        render();
+      },
+      saveHr() {
+        if (S.hrDraft) {
+          const sumPages = (list) => (list || []).reduce((s, g) => s + (g.pages || 0), 0);
+          const oldBase = sumPages(ARCHIVE_DEMO.baseline.groups);
+          const oldRev = sumPages(ARCHIVE_DEMO.review.groups);
+          ARCHIVE_DEMO.baseline.groups = (S.hrDraft.baseline || []).filter((g) => g.pages > 0).map((g) => ({ ...g }));
+          ARCHIVE_DEMO.review.groups = (S.hrDraft.review || []).filter((g) => g.pages > 0).map((g, idx) => ({ ...g, ord: g.ord || parseVisitOrd(g.title, idx + 1) }));
+          syncCurrentPersonArchiveSnapshot();
+          if (sumPages(ARCHIVE_DEMO.baseline.groups) !== oldBase) markReportMaterialUpdated("baseline");
+          if (sumPages(ARCHIVE_DEMO.review.groups) !== oldRev) markReportMaterialUpdated("review");
         }
-        syncCurrentPersonArchiveSnapshot();
-        markReportMaterialUpdated(k === "visit" || k === "review" ? "review" : "baseline");
+        S.hrDraft = null;
+        S.hrEditing = false;
+        render();
+        toast("健康档案已保存");
+      },
+      delHrPage() {
+        if (!S.hrEditing) return;
+        const k = el.dataset.k;
+        const title = el.dataset.title;
+        if (!S.hrDraft) {
+          S.hrDraft = {
+            baseline: (ARCHIVE_DEMO.baseline.groups || []).filter((g) => g.pages > 0).map((g) => ({ ...g })),
+            review: (ARCHIVE_DEMO.review.groups || []).filter((g) => g.pages > 0).map((g, idx) => ({ ...g, ord: g.ord || parseVisitOrd(g.title, idx + 1) })),
+          };
+        }
+        const list = S.hrDraft[k];
+        if (!Array.isArray(list)) return;
+        const idx = title ? list.findIndex((g) => g.title === title) : +el.dataset.gi;
+        if (idx < 0 || !list[idx]) return;
+        list[idx].pages -= 1;
+        if (list[idx].pages <= 0) list.splice(idx, 1);
         render();
       },
       previewPage() { openOverlay("archivePreview", { title: el.dataset.t }); },
       closePreview() { closeOverlay(); },
       pickArchive() {
+        if (S.hrEditing && S.hrDraft) {
+          ARCHIVE_DEMO.baseline.groups = (S.hrDraft.baseline || []).filter((g) => g.pages > 0).map((g) => ({ ...g }));
+          ARCHIVE_DEMO.review.groups = (S.hrDraft.review || []).filter((g) => g.pages > 0).map((g, idx) => ({ ...g, ord: g.ord || parseVisitOrd(g.title, idx + 1) }));
+          syncCurrentPersonArchiveSnapshot();
+          S.hrDraft = null;
+        }
         S.reportKind = el.dataset.kind || "baseline";
         S.overlay = null;
         S.apptCapture = false;
@@ -16151,85 +16225,82 @@
     return BLOCKS.map((b) => `<i class="${b.id === cur ? "on" : ""}"></i>`).join("");
   }
   function s4CapHTML(cur) {
-    return `${I[S4_ICONS[cur]]}<span>${BLOCKS[cur].title} ${s4Range(cur)}</span>`;
+    return `${I[S4_ICONS[cur]]}<span>${BLOCKS[cur].title}${s4Range(cur)}</span>`;
   }
 
-  // ── 泳道卡（真机 LaneTaskCard）──
+  // ── 泳道卡（V0.0 正式 UI 版）──
 
   function s4CardHTML(t) {
     const done = !!S.completed[t.id];
-    const clock = s4DoneClock(t.id);
+    const clock = s4DoneClock(t.id) || `${t.h}:${pad(t.m)}`;
+    const isRoutine = isRoutineSkeletonTask(t);
+    const cardArtMap = {
+      exercise: A.v00.artExercise,
+      medication: A.v00.artMedication,
+      monitoring: A.v00.artMonitoring,
+      vitals: A.v00.artMonitoring,
+      diet: A.v00.artDiet,
+      rest: A.v00.artRest,
+      appointment: A.v00.artAppointment,
+      custom: A.v00.artCustom,
+    };
+    const artSrc = cardArtMap[t.cat] || A.v00.artCustom;
+    const artHTML = `<img class="v00-task-art" src="${artSrc}" alt="" />`;
     return `
-      <div class="s4-card ${done ? "done" : ""} ${t.cat === "appointment" ? "appt" : ""}">
-        <span class="s4-badge">${done ? "已完成" : "未完成"}</span>
-        <button class="s4-more" data-act="detail" data-id="${t.id}" type="button">查看详情${I.chevR}</button>
-        <div class="s4-card-main">
-          <div class="s4-card-l">
-            <h3 class="s4-card-t">${t.title}</h3>
-            <p class="s4-card-plan">计划时间：${blockOf(t.h).title}${t.h}:${pad(t.m)}</p>
-            <p class="s4-card-dates">${taskDateRangeLabel(t)}</p>
+      <div class="v00-task-card ${done ? "done" : ""}">
+        <div class="v00-task-inner">
+          ${isRoutine ? `<span class="v00-routine-flag">基础作息</span>` : ""}
+          <div class="v00-task-top">
+            <button class="v00-task-detail-link" data-act="detail" data-id="${t.id}" type="button">
+              <span>查看详情</span><span class="arrow-circ">→</span>
+            </button>
           </div>
-          <span class="s4-art">${(CAT_ICON[t.cat] || CAT_ICON.rest)()}</span>
+          <h3 class="v00-task-title">${esc(t.title)}</h3>
+          <div class="v00-task-meta">
+            <div>计划时间：${blockOf(t.h).title}${t.h}:${pad(t.m)}</div>
+            <div>${esc(taskDateRangeLabel(t))}</div>
+          </div>
+          ${artHTML}
         </div>
-        ${done ? `
-          <div class="s4-done-row">
-            <span class="s4-praise">${I.check}${clock ? `已在${clock}完成，真棒！` : "已完成，真棒！"}</span>
-            <button class="s4-undo" data-act="s4Checkin" data-id="${t.id}" type="button">取消</button>
-          </div>` : `
-          <button class="s4-check" data-act="s4Checkin" data-id="${t.id}" type="button">
-            ${t.cat === "medication" ? I.pills : I.tap}打卡
-          </button>`}
+        <div class="v00-task-foot">
+          ${done ? `
+            <div class="v00-task-done-row">
+              <span class="v00-task-praise">${I.clock}已在${clock}完成，真棒！</span>
+              <button class="v00-task-undo" data-act="s4Checkin" data-id="${t.id}" type="button">取消</button>
+            </div>` : `
+            <button class="v00-task-btn" data-act="s4Checkin" data-id="${t.id}" type="button">
+              ${t.cat === "medication" ? I.pills : I.check}<span>打卡</span>
+            </button>`}
+        </div>
       </div>`;
   }
-
-  // ── 空时段（真机 emptyLane）──
 
   function s4EmptyHTML(b) {
     return `
-      <div class="s4-empty">
-        ${S.enrolled ? `
-          <button class="s4-add" data-act="s4AddToday" data-b="${b.id}" type="button">
-            <span class="s4-add-plus">${I.plus}</span>
-            <span class="s4-add-t">${b.title}临时计划</span>
-          </button>` : `
-          <button class="s4-first" data-act="firstCreate" type="button">基础康复计划</button>`}
-        <div class="s4-none">
-          <span class="s4-none-mark">${I.calLarge}</span>
-          <span class="s4-none-t">暂无计划</span>
-        </div>
+      <div class="v00-lane-empty">
+        <img src="${A.v00.emptyBox}" alt="" />
+        <span>暂无计划</span>
       </div>`;
   }
-
-  // ── 泳道栏（真机 laneColumn）──
 
   function s4LaneHTML(b, i) {
     const tasks = S.enrolled ? liveTasks().filter((t) => blockOf(t.h).id === b.id) : [];
     return `
       <div class="s4-lane" data-b="${b.id}">
-        <div class="s4-lane-head">
-          <span class="s4-lane-ico">${I[S4_ICONS[b.id]]}</span>
-          <span class="s4-lane-t">${b.title}</span>
-          <span class="s4-lane-r">${s4Range(b.id)}</span>
-          <span class="s4-dots">${s4DotsHTML(s4Cur())}</span>
-        </div>
-        <div class="s4-lane-body">
-          ${tasks.length ? `<div class="s4-cards">${tasks.map((t, k) => `
-            <div class="s4-row">
-              <span class="s4-rail${k === 0 ? " first" : ""}${k === tasks.length - 1 ? " last" : ""}"><i></i></span>
-              ${s4CardHTML(t)}
-            </div>`).join("")}</div>` : s4EmptyHTML(b)}
+        <button class="v00-lane-add" data-act="s4AddToday" data-b="${b.id}" type="button">
+          ${I.plus}<span>添加${b.title}计划</span>
+        </button>
+        <div class="v00-lane-body">
+          ${tasks.length ? tasks.map((t) => s4CardHTML(t)).join("") : s4EmptyHTML(b)}
         </div>
       </div>`;
   }
 
-  // ── 底部扇形拨盘（真机 BottomFanDial）──
-
-  /// 0° = 正上方，左负右正（真机 BottomFanDial.point）
   function s4FanGeo() {
     const el = document.getElementById("s4-fan");
-    const w = Math.round(el?.clientWidth || document.querySelector(".phone-screen")?.clientWidth || 393);
-    const r = Math.max(w * 0.62, 200);
-    return { w, r, cx: w / 2, cy: r + S4_ARC_TOP };
+    const w = Math.round(el?.clientWidth || document.querySelector(".phone-screen")?.clientWidth || 430);
+    const r = Math.max(w * 0.68, 280);
+    return { w, r, cx: w / 2, cy: r + 10 };
   }
   function s4FanPt(g, radius, deg) {
     const a = (deg * Math.PI) / 180;
@@ -16241,31 +16312,48 @@
     return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${radius.toFixed(2)} ${radius.toFixed(2)} 0 ${Math.abs(d1 - d0) > 180 ? 1 : 0} ${d1 > d0 ? 1 : 0} ${x1.toFixed(2)} ${y1.toFixed(2)}`;
   }
   function s4FanHTML() {
-    const g = s4FanGeo();
-    const half = S4_SWEEP / 2;
-    const inner = g.r - S4_BAND;
-    const band = `${s4FanArc(g, g.r, -half, half)}L${s4FanPt(g, inner, half).map((n) => n.toFixed(2)).join(" ")}${s4FanArc(g, inner, half, -half).slice(1)}Z`;
-    const ticks = Array.from({ length: 13 }, (_, i) => {
-      const deg = -half + (i / 12) * S4_SWEEP;
-      const major = i % 2 === 0;
-      const [ax, ay] = s4FanPt(g, g.r - 5, deg);
-      const [bx, by] = s4FanPt(g, g.r - (major ? 17 : 11), deg);
-      return `<path d="M${ax.toFixed(2)} ${ay.toFixed(2)}L${bx.toFixed(2)} ${by.toFixed(2)}" stroke="#1054E0" stroke-opacity="${major ? 0.35 : 0.18}" stroke-width="${major ? 2 : 1}"/>`;
-    }).join("");
+    const w = 430;
+    const h = 196;
+    const r = 278;
+    const cx = w / 2;
+    const cy = r + 14;
+    const pt = (rad, deg) => {
+      const a = (deg * Math.PI) / 180;
+      return [cx + Math.sin(a) * rad, cy - Math.cos(a) * rad];
+    };
+    const [lx, ly] = pt(r, -54);
+    const [rx, ry] = pt(r, 54);
+    const [slx, sly] = pt(r, -30);
+    const [srx, sry] = pt(r, 30);
+    const [ilx, ily] = pt(r - 115, -30);
+    const [irx, iry] = pt(r - 115, 30);
+    const domePath = `M0 ${h} L0 ${ly.toFixed(1)} A${r} ${r} 0 0 1 ${w} ${ry.toFixed(1)} L${w} ${h} Z`;
+    const outerArc = `M${lx.toFixed(1)} ${ly.toFixed(1)} A${r} ${r} 0 0 1 ${rx.toFixed(1)} ${ry.toFixed(1)}`;
+    const wedgePath = `M${slx.toFixed(1)} ${sly.toFixed(1)} A${r} ${r} 0 0 1 ${srx.toFixed(1)} ${sry.toFixed(1)} L${irx.toFixed(1)} ${iry.toFixed(1)} L${ilx.toFixed(1)} ${ily.toFixed(1)} Z`;
+    const cur = s4Cur();
     return `
-      <svg class="s4-fan-svg" id="s4-fan-svg" viewBox="0 0 ${g.w} ${S4_FAN_H}" fill="none">
+      <svg class="v00-fan-svg" viewBox="0 0 ${w} ${h}" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="s4-fan-grad" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stop-color="#1054E0" stop-opacity="0.20"/>
-            <stop offset="1" stop-color="#1054E0" stop-opacity="0.08"/>
+          <linearGradient id="v00-dome-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F7FAFF"/>
+            <stop offset="1" stop-color="#DCEBFF"/>
           </linearGradient>
+          <linearGradient id="v00-wedge-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3588FF"/>
+            <stop offset="1" stop-color="#76B0FF"/>
+          </linearGradient>
+          <filter id="v00-dome-shadow" x="-10%" y="-20%" width="120%" height="140%">
+            <feDropShadow dx="0" dy="-6" stdDeviation="10" flood-color="#1677FF" flood-opacity="0.10"/>
+          </filter>
         </defs>
-        <path d="${band}" fill="url(#s4-fan-grad)"/>
-        <path d="${s4FanArc(g, g.r, -half, half)}" stroke="#1054E0" stroke-opacity="0.32" stroke-width="2.5"/>
-        ${ticks}
-        <path id="s4-hl" d="${s4FanArc(g, g.r - 9, -S4_SEG / 2 + 1, S4_SEG / 2 - 1)}" stroke="#1054E0" stroke-opacity="0.6" stroke-width="7" stroke-linecap="round"/>
+        <path d="${domePath}" fill="url(#v00-dome-grad)" filter="url(#v00-dome-shadow)"/>
+        <path d="M0 ${ly.toFixed(1)} A${r} ${r} 0 0 1 ${w} ${ry.toFixed(1)}" stroke="#FFFFFF" stroke-width="2.5"/>
+        <path d="${wedgePath}" fill="url(#v00-wedge-grad)"/>
+        <path d="${outerArc}" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.7"/>
       </svg>
-      <div class="s4-cap" id="s4-cap">${s4CapHTML(s4Cur())}</div>`;
+      <button class="v00-fan-wing left" data-act="s4Prev" type="button" aria-label="上一时段"></button>
+      <button class="v00-fan-wing right" data-act="s4Next" type="button" aria-label="下一时段"></button>
+      <div class="v00-fan-cap" id="s4-cap">${s4CapHTML(cur)}</div>`;
   }
 
   // ── 双向联动（真机 selectBlockFromDial / lockSync）──
@@ -16282,14 +16370,14 @@
     document.querySelectorAll(".s4-dots").forEach((d) => { d.innerHTML = s4DotsHTML(cur); });
     const cap = document.getElementById("s4-cap");
     if (cap) cap.innerHTML = s4CapHTML(cur);
-    const s4Greet = document.querySelector(".s4-greet-txt .s4-weather");
+    const s4Greet = document.querySelector(".v00-home-titles p") || document.querySelector(".s4-greet-txt .s4-weather");
     if (s4Greet) s4Greet.textContent = greeting(cur);
   }
   function s4ScrollTo(id, animate) {
     const sc = document.getElementById("s4-lanes");
     const lane = sc && sc.querySelector(".s4-lane");
     if (!sc || !lane) return;
-    const to = id * (lane.offsetWidth + 20);
+    const to = id * (lane.offsetWidth + 12);
     cancelAnimationFrame(s4Tween);
     if (!animate) { sc.scrollLeft = to; return; }
     const from = sc.scrollLeft;
@@ -16312,6 +16400,8 @@
     if (driver === "dial") s4ScrollTo(next, true);
   }
   function s4PhoneScale() {
+    const ds = document.getElementById("phone-wrap")?.dataset.scale;
+    if (ds) return +ds || 1;
     const m = /scale\(([\d.]+)\)/.exec(document.getElementById("phone-wrap")?.style.transform || "");
     return m ? +m[1] : 1;
   }
@@ -16323,7 +16413,7 @@
         if (S.s4Driver === "dial") return; // 拨盘在驱动，别对打
         const lane = sc.querySelector(".s4-lane");
         if (!lane) return;
-        const id = Math.max(0, Math.min(6, Math.round(sc.scrollLeft / (lane.offsetWidth + 20))));
+        const id = Math.max(0, Math.min(6, Math.round(sc.scrollLeft / (lane.offsetWidth + 12))));
         // 选中段跟手落状态：中途若有重绘（toast、打卡），泳道不会跳回旧栏
         if (id !== s4Cur()) S.s4Block = id;
         clearTimeout(s4ScrollTimer);
@@ -16368,32 +16458,60 @@
 
   /// 方案四整屏：品牌行 + 问候头 + 三入口 + 泳道区 + 底部扇形拨盘
   function scheme4Home() {
-    const now = demoNowHM();
-    const entries = [["schedule", I.cal, "健康计划"], ["vitals", I.ecg, "血压监测"], ["report", I.doc, "身体报告"]];
+    const cur = s4Cur();
+    const displayName = S.name || "李建国";
+    const entries = [
+      ["schedule", I.cal, "全部计划"],
+      ["vitals", I.ecg, "血压记录"],
+      ["report", I.doc, "复诊报告"],
+    ];
     return `
-      <div class="page s4-page">
-        <div class="s4-brand">
-          <img src="${A.logo}" alt="" />
-          <span>哈宝</span>
+      <div class="page v00-home-page">
+        <div class="v00-home-brand" aria-label="HEARTMED 哈瑞特医疗">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 3.5h6v5.5h5.5v6H15v5.5H9V15H3.5V9H9V3.5Z" stroke="#2D8CEB" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M9 12h6M12 9v6" stroke="#36B5E8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="hb-word"><span class="hb-heart">HEART</span><strong class="hb-med">MED</strong><span class="hb-cn"> 哈瑞特医疗</span></span>
         </div>
-        <div class="s4-greet">
-          <div class="s4-greet-txt">
-            <h2 class="s4-hello"><span>${s4Greeting(now.h)}，</span>${S.name}</h2>
-            <p class="s4-weather">${greeting(s4Cur())}</p>
+        <div class="v00-home-head">
+          <div class="v00-home-titles" style="min-width:0;flex:1">
+            <h2><span class="v00-name">${esc(displayName)}</span>的一天</h2>
+            <p>${greeting(cur)}</p>
           </div>
-          <button class="circle-btn lg dbg-btn" data-act="openDebug" type="button" aria-label="开发菜单">${I.ellipsis}</button>
-          <button class="circle-btn lg" data-go="profile" type="button" aria-label="个人中心">${I.person}</button>
+          <div class="v00-home-actions">
+            <button class="v00-dbg-dot" data-act="openDebug" type="button" aria-label="开发菜单">${I.ellipsis}</button>
+            <button class="v00-avatar-btn" data-go="profile" type="button" aria-label="个人中心">
+              ${I.person}
+              ${hasUnseenFamilyRedDotFor(S.currentPersonName) ? `<span style="position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#FF4048;border:2px solid #fff"></span>` : ""}
+            </button>
+          </div>
         </div>
-        <div class="s4-entries">
-          ${entries.map(([go, ico, label]) => `
-            <button class="s4-entry" data-go="${go}" type="button">
-              <span class="s4-entry-ico">${ico}</span>
-              <span class="s4-entry-t">${label}</span>
+        <div class="v00-entry-strip">
+          ${entries.map(([goId, ico, label]) => `
+            <button class="v00-entry-pill" data-go="${goId}" type="button">
+              <span class="v00-entry-ico">${ico}</span>
+              <span>${label}</span>
             </button>`).join("")}
         </div>
-        <div class="s4-stage">
-          <div class="s4-lanes" id="s4-lanes">${BLOCKS.map(s4LaneHTML).join("")}</div>
-          <div class="s4-fan" id="s4-fan">${s4FanHTML()}</div>
+        <div class="v00-home-stage">
+          ${S.enrolled
+            ? `<div class="v00-lanes" id="s4-lanes">${BLOCKS.map(s4LaneHTML).join("")}</div>`
+            : `<div class="v00-home-empty">
+                <img src="${A.v00.emptyBox}" alt="" />
+                <p>暂无内容</p>
+                <button class="cta" data-act="firstCreate" type="button">创建计划</button>
+              </div>`}
+          <div class="v00-fan-wrap">
+            <div class="v00-fan-dial" id="s4-fan">${s4FanHTML()}</div>
+            <div class="v00-dock">
+              <button class="v00-dock-side" data-go="walk" type="button">${I.walk}<span>运动</span></button>
+              <button class="v00-dock-mascot" data-go="consult" type="button" aria-label="哈宝诊所">
+                <img src="${A.v00.mascotHead}" alt="哈宝" />
+              </button>
+              <button class="v00-dock-side" data-go="stamps" type="button">${I.shareNodes}<span>分享</span></button>
+            </div>
+          </div>
         </div>
       </div>`;
   }
@@ -16767,178 +16885,228 @@
     </div>`;
   }
 
+  /** 统一法律/合规纯文本页面模板（模拟后续后端下发 HTML 正文渲染） */
+  function v00LegalDocPage(navTitle, docTitle, sections) {
+    return `
+      <div class="page">
+        ${navBar(cap(I.chevL, "返回"), navTitle)}
+        <div class="scroll px16" style="padding-top:12px;padding-bottom:32px">
+          <div class="v00-legal-doc">
+            <h2>${docTitle}</h2>
+            <div class="v00-legal-meta">更新日期：2026年11月</div>
+            ${sections.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join("")}
+          </div>
+        </div>
+      </div>`;
+  }
+
   const screens = {
     "onboard-login": () => `
-      <div class="page px24" style="padding-top:78px">
+      <div class="page v00-login-page px24">
         ${dotsHTML(1)}
-        <h2 class="s28 fb t page-title">欢迎使用哈宝</h2>
-        <p class="s14 fm t-sec mt8 page-sub">手机号登录，未注册将自动创建账号</p>
-        <div class="col center" style="margin:26px 0 16px">
-          <img class="brand-logo" src="${A.logo}" width="86" height="86" alt="" />
-          <p class="login-welcome s28 fb t">欢迎使用哈宝</p>
-          <p class="brand-slogan s14 fm t-sec mt12">让哈宝，陪你恢复健康</p>
+        <div class="v00-login-hero">
+          <img class="v00-login-icon" src="${A.v00.appIconHi}" alt="哈宝" />
+          <h2 class="s24 fb mt16" style="color:#111827">欢迎使用哈宝</h2>
+          <p class="s14 t-sec mt6">手机号登录，未注册将自动创建账号</p>
         </div>
-        <div class="field-label">手机号</div>
-        <input class="field" name="phone" maxlength="11" placeholder="11 位手机号" value="${S.phone}" />
-        <div class="field-label mt16">验证码</div>
-        <div class="flex gap8">
-          <input class="field" name="code" maxlength="6" placeholder="6 位验证码" value="123456" />
-          <button class="cta-ghost" style="width:96px;padding:0;height:52px;font-size:13px" data-act="sendCode" type="button">获取验证码</button>
+        <div class="field-label" style="color:#111827">手机号</div>
+        <div class="v00-login-card mt8">
+          <input name="phone" maxlength="11" placeholder="请输入 11 位手机号" value="${S.phone}" />
         </div>
-        <div style="display:flex;align-items:center;gap:6px;margin-top:16px;padding:4px 0;font-size:14px;flex-wrap:wrap">
-          <button type="button" data-act="toggleLoginTerms" style="display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;font-family:inherit;color:var(--sec)">
-            <span style="width:22px;height:22px;border-radius:7px;background:${S.loginTermsChecked ? "var(--blue)" : "#fff"};border:1.6px solid ${S.loginTermsChecked ? "var(--blue)" : "rgba(16,84,224,.32)"};display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;flex-shrink:0">${S.loginTermsChecked ? "✓" : ""}</span>
-            <span style="font-size:14px;font-weight:500;color:var(--sec)">我已阅读并同意</span>
+        <div class="field-label mt16" style="color:#111827">验证码</div>
+        <div class="v00-login-card mt8">
+          <input name="code" maxlength="6" placeholder="请输入 6 位验证码" value="123456" />
+          <button class="v00-code-btn" data-act="sendCode" type="button">获取验证码</button>
+        </div>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:18px;padding:4px 0;font-size:13.5px;line-height:1.5">
+          <button type="button" data-act="toggleLoginTerms" style="display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;font-family:inherit;color:#4B5563">
+            <span style="width:20px;height:20px;border-radius:50%;background:${S.loginTermsChecked ? "#1677FF" : "#fff"};border:1.5px solid ${S.loginTermsChecked ? "#1677FF" : "#CBD5E1"};display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;flex-shrink:0">${S.loginTermsChecked ? "✓" : ""}</span>
+            <span>我已阅读并同意</span>
           </button>
-          <button type="button" data-act="openAgreementModal" data-kind="service" style="border:0;background:none;padding:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;color:var(--blue)">《服务协议》</button>
-          <span style="color:var(--sec);font-size:14px">和</span>
-          <button type="button" data-act="openAgreementModal" data-kind="privacy" style="border:0;background:none;padding:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;color:var(--blue)">《隐私协议》</button>
+          <div>
+            <button type="button" data-act="openAgreementModal" data-kind="service" style="border:0;background:none;padding:0;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:600;color:#1677FF">《用户协议》</button>
+            <span style="color:#6B7280">和</span>
+            <button type="button" data-act="openAgreementModal" data-kind="privacy" style="border:0;background:none;padding:0;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:600;color:#1677FF">《隐私政策》</button>
+          </div>
         </div>
-        <button class="cta mt16" data-act="login" type="button">登录</button>
+        <button class="cta mt20" data-act="login" type="button">登录</button>
       </div>`,
 
     "onboard-profile": () => `
-      <div class="page px24" style="padding-top:78px">
+      <div class="page v00-login-page px24">
         ${dotsHTML(2)}
-        <h2 class="s28 fb t">完善你的信息</h2>
-        <p class="s14 fm t-sec mt8">用于生成康复建议，可随时在个人中心修改</p>
-        <div class="scroll" style="margin-top:20px">
-          <div class="field-label">姓名</div>
-          <input class="field" name="pname" placeholder="患者姓名" value="${S.name}" />
-          <div class="field-label mt16">性别</div>
-          <div class="chips">
+        <div style="margin:6px 0 14px">
+          <img class="v00-login-icon" style="width:62px;height:62px;border-radius:16px" src="${A.v00.appIconHi}" alt="哈宝" />
+        </div>
+        <h2 class="s26 fb" style="color:#111827">完善你的信息</h2>
+        <p class="s14 t-sec mt6">用于生成康复建议，可随时在个人中心修改</p>
+        <div class="scroll grow" style="margin-top:18px">
+          <div class="field-label" style="color:#111827">姓名</div>
+          <input class="field mt6" name="pname" placeholder="请输入您的姓名" value="${S.name}" />
+          <div class="field-label mt16" style="color:#111827">性别</div>
+          <div class="chips mt6">
             <button class="chip ${S.gender === "男" ? "on" : ""}" data-act="pickGender" data-g="男" type="button">男</button>
             <button class="chip ${S.gender === "女" ? "on" : ""}" data-act="pickGender" data-g="女" type="button">女</button>
           </div>
-          <div class="field-label mt16">生日</div>
-          <div class="field flex center" style="justify-content:flex-start">${S.birthday}</div>
+          <div class="field-label mt16" style="color:#111827">生日</div>
+          <div class="field flex between center mt6" style="padding:0 14px"><span>${S.birthday}</span><span class="t-sec">${I.chevR}</span></div>
           <div class="flex gap12 mt16">
-            <div class="grow"><div class="field-label">身高</div><div class="field">${S.height} cm</div></div>
-            <div class="grow"><div class="field-label">体重</div><div class="field">${S.weight} kg</div></div>
+            <div class="grow"><div class="field-label" style="color:#111827">身高</div><div class="field flex between center mt6" style="padding:0 14px"><span>${S.height} cm</span><span class="t-sec">${I.chevR}</span></div></div>
+            <div class="grow"><div class="field-label" style="color:#111827">体重</div><div class="field flex between center mt6" style="padding:0 14px"><span>${S.weight} kg</span><span class="t-sec">${I.chevR}</span></div></div>
           </div>
         </div>
-        <div class="flex gap12" style="padding:16px 0 32px">
+        <div class="flex gap12" style="padding:14px 0 32px">
           <button class="cta-ghost" data-act="back" type="button">上一步</button>
           <button class="cta" data-act="enter" type="button">进入哈宝</button>
         </div>
       </div>`,
 
     home: () => {
-      if (S.scheme === 3) return scheme4Home(); // 方案四：时段泳道 + 底部扇形拨盘
-      const mh = homeModuleHeight(S.enrolled);
-      const headerTitleHTML = `<h2>${esc(homeHeaderTitle())}</h2>`;
-      return `
-        <div class="page home-page">
-          <div class="home-brand" aria-label="HEARTMED 哈瑞特医疗">
-            <svg class="hb-cross" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M9 3.5h6v5.5h5.5v6H15v5.5H9V15H3.5V9H9V3.5Z" stroke="#2D8CEB" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M9 12h6M12 9v6" stroke="#36B5E8" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <span class="hb-word"><span class="hb-heart">HEART</span><strong class="hb-med">MED</strong><span class="hb-cn"> 哈瑞特医疗</span></span>
-          </div>
-          <div class="welcome">
-            <div class="titles" style="min-width:0;flex:1;margin-right:8px">
-              ${headerTitleHTML}
-              <p>${greeting()}</p>
-            </div>
-            <div class="flex gap10 center">
-              <button class="circle-btn dbg-btn" data-act="openDebug" type="button" aria-label="开发菜单">${I.ellipsis}</button>
-              <button class="circle-btn" data-go="profile" type="button" style="position:relative">
-                ${I.person}
-                ${hasUnseenFamilyRedDotFor(S.currentPersonName) ? `<span style="position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;background:#FF4048;border:2px solid #fff;box-shadow:0 2px 4px rgba(255,64,72,.35)"></span>` : ""}
-              </button>
-            </div>
-          </div>
-          <div class="entry-strip">
-            <div class="entry" data-go="schedule"><div class="ico">${I.cal}</div><span>健康计划</span></div>
-            <div class="entry" data-go="vitals"><div class="ico">${I.ecg}</div><span>血压监测</span></div>
-            <div class="entry" data-go="report"><div class="ico">${I.doc}</div><span>身体报告</span></div>
-          </div>
-          <div class="clock-stack">
-            <div class="bite" id="bite" style="height:${mh}px;flex-basis:${mh}px">
-              <div class="dial-host" id="dial-host">
-                <svg id="dial" class="dial-svg" viewBox="0 0 520 520"></svg>
-              </div>
-              <div class="lane">
-                ${S.enrolled ? `<div class="add-slot hug" data-act="addToday" data-hug="16">
-                  <svg class="hug-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <path class="hug-path" fill="rgba(255,255,255,.55)"/>
-                    <path class="hug-stroke" fill="none" stroke="rgba(16,84,224,.42)" stroke-width="1.6" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>
-                  </svg>
-                  <div class="hug-inner">
-                    <div class="add-plus">${I.plus}</div>
-                    <span id="add-slot-title">${BLOCKS[S.block].title}临时计划</span>
-                  </div>
-                </div>` : ""}
-                ${laneBodyHTML()}
-              </div>
-              <div class="scrub" id="scrub"></div>
-            </div>
-            ${S.enrolled ? "" : `<button class="first-create" data-act="firstCreate" type="button">基础康复计划 ${I.tap}</button>`}
-          </div>
-          <div class="dock">
-            <div class="orb" data-go="walk">${I.walk}<span>运动</span></div>
-            ${consultOrbHTML()}
-            <div class="orb" data-go="stamps">${I.share}<span>分享</span></div>
-          </div>
-        </div>`;
+      return scheme4Home();
     },
 
     schedule: () => {
       const isDoneTab = S.scheduleFilter === "done";
+      const isMonth = S.calMode === "month";
       const todayYMD = toYMD(demoDate());
       const hist = S.calSelYMD < todayYMD;
-      // 子计划过滤：总计划 = 全部，其余按分类集合
       const scopeCats = {
         "运动计划": ["exercise"],
         "用药计划": ["medication"],
         "其他计划": Object.keys(CAT).filter((c) => !["exercise", "medication"].includes(c)),
       }[S.scheduleScope];
       const scoped = liveTasks(S.calSelYMD).filter((t) => !scopeCats || scopeCats.includes(t.cat));
-      // 计数随子计划过滤（与真机一致：未完成 / 已完成按当前 tab 统计）
       const todoCount = scoped.filter((t) => !S.completed[t.id]).length;
-      const doneCount = scoped.filter((t) => S.completed[t.id]).length;
       const list = scoped.filter((t) => isDoneTab ? S.completed[t.id] : !S.completed[t.id]);
-      const groups = PERIODS.map((p) => ({
-        ...p,
-        items: list.filter((t) => (t.h >= p.from && t.h < p.to) || (p.title === "夜间" && (t.h >= 21 || t.h < 6))),
-      })).filter((g) => g.items.length);
-      return `
-        <div class="page">
-          ${navBar(cap(I.chevL, "返回"), "健康计划",
-            `<button class="cap" data-act="calMode" type="button">${I.cal}${S.calMode === "week" ? "月图" : "周图"}</button>`)}
-          <div class="scroll px20" style="padding-top:8px">
-            <div class="cal-island" id="cal-swipe">
-              <div class="cal-head">
-                <button class="cal-nav" data-act="calPrev" type="button">${I.chevL}</button>
-                <div class="s17 fb t">${calHeadTitle()}</div>
-                <button class="cal-nav" data-act="calNext" type="button">${I.chevR}</button>
+
+      const monWeekDays = () => {
+        const ref = demoDate(S.calOffset * 7);
+        const wd = (ref.getDay() + 6) % 7; // Monday = 0
+        const mon = new Date(ref);
+        mon.setDate(ref.getDate() - wd);
+        return Array.from({ length: 7 }, (_, i) => {
+          const d = new Date(mon);
+          d.setDate(mon.getDate() + i);
+          return d;
+        });
+      };
+
+      const renderDayBtn = (d, muted = false) => {
+        const ymd = toYMD(d);
+        const sel = ymd === S.calSelYMD;
+        const isToday = ymd === todayYMD;
+        const isAppt = ymd === "2026-09-09";
+        const dotCls = isAppt ? "red" : ymd <= todayYMD ? "blue" : "gray";
+        return `<button class="v00-cal-day ${muted ? "muted" : ""} ${isToday && !sel ? "today" : ""} ${sel ? "sel" : ""}" data-act="pickDay" data-ymd="${ymd}" type="button">
+          <span>${d.getDate()}</span>
+          <i class="v00-cal-dot ${dotCls}"></i>
+        </button>`;
+      };
+
+      const calCellsHTML = (() => {
+        if (!isMonth) return monWeekDays().map((d) => renderDayBtn(d, false)).join("");
+        const month = new Date(2026, 8 + S.calOffset, 1);
+        const firstWd = (month.getDay() + 6) % 7;
+        const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+        const prevLast = new Date(month.getFullYear(), month.getMonth(), 0).getDate();
+        const cells = [];
+        for (let i = firstWd - 1; i >= 0; i--) {
+          const d = new Date(month.getFullYear(), month.getMonth() - 1, prevLast - i);
+          cells.push(renderDayBtn(d, true));
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          cells.push(renderDayBtn(new Date(month.getFullYear(), month.getMonth(), day), false));
+        }
+        const rem = (7 - (cells.length % 7)) % 7;
+        for (let i = 1; i <= rem; i++) {
+          cells.push(renderDayBtn(new Date(month.getFullYear(), month.getMonth() + 1, i), true));
+        }
+        return cells.join("");
+      })();
+
+      const v00PlanCard = (t) => {
+        const done = !!S.completed[t.id];
+        const isRoutine = isRoutineSkeletonTask(t);
+        const isCycle = t.cycle !== false;
+        const catChip = CAT[t.cat]?.name || "计划";
+        const delBtns = hist || done
+          ? ""
+          : isCycle
+            ? `<button class="amber" type="button" data-act="delCardAll" data-id="${t.id}">${I.trash}长期删除</button>
+               <button class="red" type="button" data-act="delCardToday" data-id="${t.id}">${I.trash}删除</button>`
+            : `<button class="red" type="button" data-act="delCardOnce" data-id="${t.id}">${I.trash}删除</button>`;
+        const actCount = 1 + (hist || done ? 0 : isCycle ? 2 : 1);
+        const actCls = actCount === 1 ? "one" : actCount === 2 ? "two" : "";
+        return `
+          <div class="v00-plan-card">
+            ${isRoutine ? `<span class="v00-plan-routine">基础作息</span>` : ""}
+            <div class="v00-plan-body">
+              <div class="v00-plan-head">
+                <div class="v00-plan-ico">${(CAT_ICON[t.cat] || CAT_ICON.rest)()}</div>
+                <div class="v00-plan-title">${esc(t.title)}</div>
+                ${hist ? `<span class="s12 t-sec">${done ? "已完成" : "未打卡"}</span>` : `
+                  <button class="v00-plan-check-wrap" data-act="checkin" data-id="${t.id}" type="button">
+                    <span class="v00-plan-check-circ ${done ? "on" : ""}">${I.tick}</span>
+                    <span>打卡</span>
+                  </button>`}
               </div>
-              <div class="weekdays">${"日一二三四五六".split("").map((d) => `<span>${d}</span>`).join("")}</div>
-              <div class="days">${calDays(false)}</div>
+              <div class="v00-plan-div"></div>
+              <div class="v00-plan-meta-row time">${I.clock}<span>${isCycle ? "每日" : "单日"} ${pad(t.h)}:${pad(t.m)}</span></div>
+              <div class="v00-plan-meta-row">${I.cal}<span>${esc(taskDateRangeLabel(t))}</span></div>
+              ${t.note ? `<div class="v00-plan-meta-row">${I.doc}<span>${esc(t.note)}</span></div>` : ""}
+              <div class="v00-plan-chips">
+                <span class="v00-plan-chip">${esc(catChip)}</span>
+                <span class="v00-plan-chip">${isCycle ? "循环" : "单日"}</span>
+              </div>
+            </div>
+            <div class="v00-plan-actions ${actCls}">
+              <button type="button" data-act="detail" data-id="${t.id}">${I.eye}查看</button>
+              ${delBtns}
+            </div>
+          </div>`;
+      };
+
+      const wDays = monWeekDays();
+      const headLabel = isMonth
+        ? calHeadTitle()
+        : `${wDays[0].getMonth() + 1}月${wDays[0].getDate()}日–${wDays[6].getMonth() + 1}月${wDays[6].getDate()}日`;
+
+      return `
+        <div class="page v00-sched-page ${isMonth ? "month" : ""}">
+          ${isMonth ? `
+            <div style="padding-top:54px">${navBar(v00Back("back"), "全部日程")}</div>
+          ` : `
+            <div class="v00-plan-banner">
+              ${v00Back("back")}
+              <div class="v00-plan-banner-title">健康计划</div>
+              <img class="v00-plan-banner-art" src="${A.v00.bannerPlan}" alt="" />
+            </div>
+          `}
+          <div class="scroll px16 grow" style="padding-bottom:24px">
+            <div class="v00-cal-card" id="cal-swipe">
+              <div class="v00-cal-top">
+                <button class="v00-cal-sq" data-act="calPrev" type="button">${I.chevL}</button>
+                <div class="v00-cal-title">${headLabel}</div>
+                <button class="v00-cal-sq" data-act="calNext" type="button">${I.chevR}</button>
+                <button class="v00-cal-expand" data-act="calMode" type="button">${isMonth ? "收起" : "展开"}</button>
+              </div>
+              <div class="v00-cal-wk">${"一二三四五六日".split("").map((d) => `<span>${d}</span>`).join("")}</div>
+              <div class="v00-cal-days">${calCellsHTML}</div>
             </div>
             ${hist ? `<div class="hist-bar mt12">${I.eye}${monthDayLabel(parseYMD(S.calSelYMD)).split(" ")[0]} · 历史记录，仅可查看</div>` : ""}
-            <div class="filter mt12">
-              <button class="${!isDoneTab ? "on" : ""}" data-act="toggleDone" data-f="todo" type="button">未完成 ${todoCount}</button>
-              <button class="${isDoneTab ? "on" : ""}" data-act="toggleDone" data-f="done" type="button">已完成 ${doneCount}</button>
+            <div class="v00-sched-panel">
+              <div class="v00-sched-tabs">
+                <button class="v00-sched-tab ${!isDoneTab ? "on" : ""}" data-act="toggleDone" data-f="todo" type="button">
+                  <span>未完成</span>${todoCount ? `<span class="v00-tab-badge">${todoCount}</span>` : ""}
+                </button>
+                <button class="v00-sched-tab ${isDoneTab ? "on" : ""}" data-act="toggleDone" data-f="done" type="button">
+                  <span>已完成</span>
+                </button>
+              </div>
+              ${list.length ? list.map(v00PlanCard).join("") : `<div class="ta-c t-sec s15" style="padding:28px 0">${emptyPlanText()}</div>`}
             </div>
-            ${groups.length ? groups.map((g) => `
-              <div class="period-h">${I[g.icon] || ""}${g.title}<span class="s12 t-sec">${g.items.length} 项</span></div>
-              <div class="col gap10">${g.items.map((t) => actionCard({
-                cat: t.cat, title: t.title, time: taskCardTimeLabel(t),
-                dateLabel: taskDateFieldLabel(t),
-                date: taskDateRangeLabel(t),
-                done: !!S.completed[t.id], hist, id: t.id, toggle: !hist,
-                cycle: t.cycle !== false,
-                note: t.note || "",
-              })).join("")}</div>
-            `).join("") : `<div class="island-card ta-c t-sec s15" style="padding:16px;margin-top:16px">${emptyPlanText()}</div>`}
           </div>
-          ${liveTasks().length > 0 ? `
-            <button class="fab" data-act="addPlan" type="button">
-              ${I.plus}添加健康计划
-            </button>
-          ` : ""}
+          ${liveTasks().length > 0 ? `<div class="v00-bottom-bar"><button class="cta" data-act="addPlan" type="button">添加健康计划</button></div>` : ""}
         </div>`;
     },
 
@@ -16948,13 +17116,13 @@
 
     "select-type": () => `
       <div class="page">
-        ${navBar(`<button class="cap" data-act="later" type="button">${I.chevL}返回</button>`, "选择类型",
-          `<button class="cap" data-act="openCatManage" type="button">${I.slider}管理</button>`)}
-        <div class="scroll px20" style="padding-top:16px;padding-bottom:30px">
+        ${navBar(v00Back("later"), "选择类型",
+          `<button class="nav-text blue flex center gap4" data-act="openCatManage" type="button">${I.slider}<span>管理</span></button>`)}
+        <div class="scroll px16" style="padding-top:10px;padding-bottom:32px">
           ${typeGroup("基础计划", "", { icon: I.steth }, [
             ["基础康复计划", "按病历排好用药、复查与作息", "medication", "typeMed", { special: true }],
           ])}
-          ${typeGroup("其他计划", "", { icon: I.bell, includeCustom: true }, [
+          ${typeGroup("普通日常计划", "", { icon: I.bell, includeCustom: true }, [
             ["运动", "完成运动前风险提示与体测评估", "exercise", "typeEx"],
             ["测血压", "记录每日血压与心率", "monitoring", "typeDaily"],
             ["饮食", "创建饮食提醒", "diet", "typeDaily"],
@@ -17112,7 +17280,7 @@
       return `
       <div class="page">
         ${navBar(`<button class="nav-text nav-hit" data-act="later" type="button">稍后</button>`, "当前计划", rightBtn)}
-        <div class="scroll px20" style="padding-top:12px;padding-bottom:120px">
+        <div class="scroll px20" style="padding-top:12px;padding-bottom:28px">
           ${hasAnySection ? `
             ${periodSections.map((g) => `
               <div class="confirm-period">
@@ -17178,7 +17346,7 @@
               <span>当前未添加计划，可直接拍照上传病历。</span>
             </div>`}
         </div>
-        <div class="px20 col gap10" style="padding-bottom:28px">
+        <div class="v00-bottom-bar px20 col gap10">
           <button class="cta h52" data-act="uploadDischarge" type="button">${I.cam}拍照上传病历</button>
         </div>
       </div>`;
@@ -17480,7 +17648,7 @@
       return `
       <div class="page">
         ${navBar(`<button class="nav-text nav-hit" data-act="later" type="button">稍后</button>`, "确认计划", rightBtn)}
-        <div class="scroll px20" style="padding-top:12px;padding-bottom:120px">
+        <div class="scroll px20" style="padding-top:12px;padding-bottom:28px">
           <div class="confirm-add-more-tip">
             <span class="confirm-add-more-ico" aria-hidden="true">i</span>
             <span class="confirm-add-more-txt">如需添加其他计划，提交后可在「健康计划」页自由添加。</span>
@@ -17548,7 +17716,7 @@
                 }).join("")}</div>` : ""}
             </div>` : ""}
         </div>
-        <div class="px20 flex gap12 confirm-bottom-row" style="padding-bottom:28px">
+        <div class="v00-bottom-bar px20 flex gap12 confirm-bottom-row">
           <button class="cta-line h52" data-act="reparseCase" type="button">${I.cam}重新拍照解析</button>
           <button class="cta h52" data-act="confirmPlan" type="button">提交</button>
         </div>
@@ -17617,15 +17785,12 @@
       </div>`;
       return `
       <div class="page">
-        ${navBar(`<button class="nav-text" data-act="later" type="button">稍后</button>`, sit ? "坐立体测" : "散步体测", demoRight)}
-        <div class="px24 grow col">
-          <div class="s13 fb mt8" style="color:#F05A6E">
-            <span class="flex gap6">${I.warn}<span>测试中如有不适，请立即长按停止</span></span>
-          </div>
+        ${navBar(`<button class="nav-text" data-act="later" type="button">稍后</button>`, sit ? "坐立体测" : "体能测试", demoRight)}
+        <div class="px16 grow col" style="padding-top:10px;padding-bottom:30px">
+          <div class="v00-btest-warn">${I.warn}<span>测试过程有任何不适，请立即停止</span></div>
           ${sit ? `
             <div class="flex between mt16" style="align-items:baseline">
               <div class="s40 fh t mono">${reps}<span class="s15 fm t-sec"> 次</span></div>
-              <!-- 坐立次数由计时器按当前节奏累计（真机 BodyTestRunView 实时读数） -->
               <div class="s24 fb t mono">${mmss(remaining)}</div>
             </div>
             <div class="progress-bar mt12"><i style="width:${Math.round((S.testElapsed / total) * 100)}%"></i></div>
@@ -17633,7 +17798,7 @@
               ${reached ? I.check : I.scope}<span>${reached ? `已达到同龄参考（${target} 次）` : `同龄参考 ${target} 次，保持节奏`}</span>
             </div>
             <div class="island-card ta-c" style="padding:24px;margin-top:16px">
-              <svg viewBox="0 0 130 100" class="w100" height="118" fill="none" stroke="#1054E0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 130 100" class="w100" height="118" fill="none" stroke="#1677FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 84h106" stroke-width="3"/>
                 <path d="M88 84V38" stroke-width="3"/>
                 <path d="M62 56h26" stroke-width="3"/>
@@ -17647,45 +17812,71 @@
               </svg>
               <div class="s13 t-sec mt8">跟随动画起立 · 坐下</div>
             </div>` : `
-            <div class="flex between mt16" style="align-items:baseline">
-              <div class="s28 fb t mono">${testDistance()} <span class="s15 fm t-sec">m</span></div>
-              <div class="s28 fb t mono">${mmss(remaining)}</div>
-            </div>
-            <div class="progress-bar mt12"><i style="width:${Math.round((S.testElapsed / total) * 100)}%"></i></div>`}
+            <div class="v00-btest-card mt12">
+              <div class="s22 fb mono" style="color:#16A34A">${mmss(remaining)}</div>
+              <div class="v00-btest-bar"><i style="width:${Math.max(12, Math.round((S.testElapsed / total) * 100))}%"></i></div>
+              <div class="v00-btest-shoes">
+                <img class="v00-btest-shoe left" src="${A.v00.sneaker}" alt="左脚" />
+                <img class="v00-btest-shoe right" src="${A.v00.sneaker}" alt="右脚" />
+              </div>
+              <div class="s13 t-sec mono">已步行约 ${testDistance()} m · 目标 3 分钟</div>
+            </div>`}
           <div class="grow"></div>
-          <div class="s13 t-sec ta-c">${sit ? "当前坐立节奏" : "当前踏步频率"}</div>
-          <div class="s28 fb t ta-c mono">${cadence} <span class="s15 fm t-sec">${sit ? "次/分钟" : "步/分钟"}</span></div>
-          <div class="flex gap12 mt12">
-            <button class="cta-line ${cadence <= p.min ? "off" : ""}" data-act="cadenceDown" type="button">${sit ? "放慢节奏" : "降低步频"}</button>
-            <button class="cta-line ${cadence >= p.max ? "off" : ""}" data-act="cadenceUp" type="button">${sit ? "加快节奏" : "提高步频"}</button>
+          <div class="v00-btest-cadence">
+            <button class="v00-btest-step-btn ${cadence >= p.max ? "off" : ""}" data-act="cadenceUp" type="button">
+              <span class="circ">${I.arrowU}</span>
+              <span>${sit ? "加快节奏" : "提高步频"}</span>
+            </button>
+            <div class="ta-c">
+              <div class="s13 fb" style="color:#111827">${sit ? "当前坐立节奏" : "当前踏步频率"}</div>
+              <div class="s38 fh mono mt4" style="color:#111827">${cadence}</div>
+              <div class="s13 t-sec">${sit ? "次/分钟" : "步/分钟"}</div>
+            </div>
+            <button class="v00-btest-step-btn ${cadence <= p.min ? "off" : ""}" data-act="cadenceDown" type="button">
+              <span class="circ" style="transform:rotate(180deg)">${I.arrowU}</span>
+              <span>${sit ? "放慢节奏" : "降低步频"}</span>
+            </button>
           </div>
-          <button class="cta red mt16 hold-fill" data-hold="2000" data-act="finishTest" data-hold-hint="长按 2 秒停止测试" type="button"><i></i><span>长按 2 秒停止测试</span></button>
+          <button class="cta red mt14 hold-fill" data-hold="2000" data-act="finishTest" data-hold-hint="长按 2 秒停止测试" type="button"><i></i><span>长按 2 秒停止测试</span></button>
         </div>
       </div>`;
     },
 
     borg: () => {
       const fid = S.feeling || "veryVeryLight";
+      const rec = S.bodyTest || captureBodyTest();
+      const sit = rec.kind === "sit";
+      const dur = testDurationLabel(rec.duration);
       return `
       <div class="page">
-        ${navBar(`<button class="nav-text" data-act="later" type="button">稍后</button>`, "感受问卷", "")}
-        <div class="scroll px20" style="padding-top:12px">
-          ${borgSummaryIsland()}
-          <div style="display:flex;align-items:baseline;gap:6px;margin-top:14px">
-            <span class="s18 fb t">本次测试的感受</span>
-            <span class="s13 t-sec">（单选）</span>
+        ${navBar(v00Back("later"), "完成测试", "")}
+        <div class="scroll px16 grow" style="padding-top:4px;padding-bottom:24px">
+          <div class="v00-borg-hero">
+            <img src="${A.v00.trophy3d}" alt="" />
+            <h2 class="s22 fb mt8" style="color:#111827">“恭喜您完成测试”</h2>
           </div>
-          <div class="feeling-list">
-            ${FEELING_OPTIONS.map((o) => {
+          <div class="v00-sec-bar">测试结果</div>
+          <div class="v00-borg-res-box ${sit ? "sit" : ""}">
+            ${sit
+              ? `<div><b>${dur}</b><span>测试时长</span></div><div><b>${rec.reps} 次</b><span>完成次数</span></div>`
+              : `<div><b>${dur}</b><span>实际步行时间</span></div><div><b>${rec.distance} m</b><span>步行距离</span></div><div><b>${rec.cadence} 步/分</b><span>平均步频</span></div>`}
+          </div>
+          <div class="v00-sec-bar">本次测试的感受 <span class="s12 t-sec" style="font-weight:500">(单选)</span></div>
+          <div>
+            ${FEELING_OPTIONS.map((o, idx) => {
               const on = fid === o.id;
-              return `<button class="feeling-opt ${on ? "on" : ""}" data-act="setFeeling" data-v="${o.id}" type="button">
-                <div class="feeling-opt-txt"><strong>${o.title}：</strong>${o.detail}</div>
-                <span class="feeling-radio">${on ? "✓" : ""}</span>
+              const emo = A.v00.emojis[idx] || A.v00.emojis[0];
+              return `<button class="v00-borg-opt ${on ? "on" : ""}" data-act="setFeeling" data-v="${o.id}" type="button">
+                <img src="${emo}" alt="" />
+                <div class="grow" style="min-width:0">
+                  <h4>${o.title}</h4>
+                  <p>${o.detail}</p>
+                </div>
               </button>`;
             }).join("")}
           </div>
         </div>
-        <div class="px20" style="padding:10px 20px 24px">
+        <div class="v00-bottom-bar">
           <button class="cta" data-act="borgOk" type="button">提交结果</button>
         </div>
       </div>`;
@@ -17700,7 +17891,7 @@
       <div class="page">
         ${navBar(`<button class="nav-text nav-hit" data-act="later" type="button">稍后</button>`, "确认计划",
           `<button class="nav-text blue nav-hit" data-act="confirmExercise" type="button">确认</button>`)}
-        <div class="scroll px20" style="padding-top:12px">
+        <div class="scroll px20" style="padding-top:12px;padding-bottom:28px">
           ${sectionHead(I.walk, "运动计划", items.length)}
           ${groups.map((g) => `
             <div class="confirm-period tight">
@@ -17708,7 +17899,7 @@
               <div class="col gap10">${g.items.map((x) => actionCard({ cat: "exercise", title: x.title, time: taskCardTimeLabel({ ...x, cycle: true }, x.time), dateLabel: taskDateFieldLabel({ ...x, cycle: true }), date: taskDateRangeLabel({ ...x, cycle: true }), draft: true, cycle: true, idx: x.i })).join("")}</div>
             </div>`).join("")}
         </div>
-        <div class="px20" style="padding-bottom:28px">
+        <div class="v00-bottom-bar px20">
           <button class="cta h52" data-act="newExerciseDraft" type="button">${I.plus}自主新建计划</button>
         </div>
       </div>`;
@@ -17720,14 +17911,6 @@
       const wk = vitalsWeekData();
       const avg = vitalsWeekAvg();
       const sum = vitalsSummary();
-      const badgeStyles = {
-        green: "color:#15803d;background:rgba(34,197,94,.12)",
-        amber: "color:#d97706;background:rgba(245,158,11,.14)",
-        red: "color:#e11d48;background:rgba(240,90,110,.14)",
-        blue: "color:#1054E0;background:rgba(16,84,224,.10)",
-      };
-      const bpColor = sum.latestBpStat === "触及告警" ? "#F05A6E" : "#1054E0";
-      const bpBg = sum.latestBpStat === "触及告警" ? "rgba(240,90,110,.06)" : "rgba(16,84,224,.06)";
       const mode = S.vitalsTestMode || "normal";
       const isAnalyzing = mode === "analyzing";
       const modes = [
@@ -17737,102 +17920,106 @@
         ["empty", "无数据"],
         ["alert", "告警"],
       ];
-      const testBar = `<div class="flex center gap6 mb12" style="flex-wrap:wrap;justify-content:flex-start">
-        <span class="s12 fb t-sec">测试态</span>
-        ${modes.map(([m, label]) => `<button type="button" data-act="setVitalsTestMode" data-mode="${m}" class="s12 fb" style="border:0;cursor:pointer;padding:4px 9px;border-radius:99px;${mode === m ? "background:#1054E0;color:#fff" : "background:rgba(16,84,224,.08);color:rgba(16,84,224,.75)"}">${label}</button>`).join("")}
+      const testBar = `<div class="flex center gap6" style="flex-wrap:wrap;justify-content:flex-start">
+        <span class="s11 fb t-sec">演示态</span>
+        ${modes.map(([m, label]) => `<button type="button" data-act="setVitalsTestMode" data-mode="${m}" class="s11 fb" style="border:0;cursor:pointer;padding:3px 9px;border-radius:99px;${mode === m ? "background:#1677FF;color:#fff" : "background:rgba(22,119,255,.08);color:#1677FF"}">${label}</button>`).join("")}
       </div>`;
+      const xLabs = vitalsWindowDates().map((d) => `${d.getMonth() + 1}-${d.getDate()}`);
+      const byIdx = new Map(wk.map((d, idx) => [d.dayIdx ?? idx, d]));
+      const sysVals = xLabs.map((_, i) => byIdx.get(i)?.sys ?? null);
+      const diaVals = xLabs.map((_, i) => byIdx.get(i)?.dia ?? null);
+      const hrVals = xLabs.map((_, i) => byIdx.get(i)?.hr ?? null);
+      const pillTone = isAnalyzing ? "blue" : (sum.tone || "green");
       return `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "血压监测", `<button class="cap" data-go="vitals-detail" type="button">${I.list}明细</button>`)}
-        <div class="scroll px20" style="padding-top:8px">
-          ${testBar}
-          <div class="island-card" style="padding:18px">
-            <div class="flex between" style="align-items:flex-start">
-              <div>
-                <div class="s19 fb t">最近7天评估</div>
-                <div class="s13 fb t-sec mono mt2">${vitalsDateRangeLabel()}</div>
-              </div>
-              <span class="cap" style="${isAnalyzing ? badgeStyles.blue : (badgeStyles[sum.tone] || badgeStyles.blue)}">${isAnalyzing ? "解析中" : sum.badge}</span>
+      <div class="page v00-bp-page">
+        <div class="v00-bp-banner">
+          <div class="v00-bp-banner-top">
+            ${v00Back("back")}
+            <button class="cap" data-act="shareVitals" type="button">${I.share}分享</button>
+          </div>
+          <div class="v00-bp-banner-title">血压记录</div>
+          <img class="v00-bp-banner-art" src="${A.v00.bannerBp}" alt="" />
+        </div>
+        <div class="scroll px16 grow" style="padding-top:10px;padding-bottom:24px">
+          <div style="margin:0 0 10px;position:relative;z-index:5;padding:0 2px">${testBar}</div>
+          <div class="v00-bp-main-card" style="margin-top:0">
+            <div class="v00-ai-head">
+              <div class="v00-ai-title"><span class="v00-ai-badge">AI</span><span>近7天AI评估</span></div>
+              <span class="v00-stat-pill ${pillTone}">${isAnalyzing ? "解析中" : `✓ ${esc(sum.badge)}`}</span>
             </div>
             ${isAnalyzing ? `
               <div class="mt12">${reportIntermediateCardHTML("正在生成最近7天评估…", "已同步最新血压与心率记录，正在分析达标情况与7天变化趋势，请稍候…", true)}</div>
             ` : `
-              <p class="s16 t mt12" style="line-height:1.45">${sum.text}</p>
-              ${wk.length ? `
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
-                  <div style="padding:12px;border-radius:13px;background:${bpBg}">
-                    <div class="s13 fb t-sec">最近血压</div>
-                    <div style="margin-top:6px;display:flex;align-items:baseline;gap:3px">
-                      <span class="s20 fb mono" style="color:${bpColor}">${sum.latestSys}/${sum.latestDia}</span>
-                      <span class="s12 fb" style="color:${bpColor};opacity:.7">mmHg</span>
-                    </div>
-                    <div class="s12 t-sec mono mt6">${sum.latestTimeText}</div>
-                  </div>
-                  <div style="padding:12px;border-radius:13px;background:rgba(240,90,110,.06)">
-                    <div class="s13 fb t-sec">最近心率</div>
-                    <div style="margin-top:6px;display:flex;align-items:baseline;gap:3px">
-                      <span class="s20 fb mono" style="color:#F05A6E">${sum.latestHr}</span>
-                      <span class="s12 fb" style="color:#F05A6E;opacity:.7">bpm</span>
-                    </div>
-                    <div class="s12 t-sec mono mt6">${sum.latestTimeText}</div>
-                  </div>
-                </div>
-              ` : ""}
+              <p class="s15 mt10" style="color:#1F2937;line-height:1.55">${esc(sum.text)}</p>
+              <p class="s12 mt8" style="color:#9CA3AF">*仅仅依据当前记录提供复诊参考，不代表医生诊断</p>
             `}
-            <p class="s12 t-sec mt12">每日零点刷新 · 仅供参考，不替代医生诊断</p>
-          </div>
-          <div class="island-card mt12" style="padding:18px">
-            <div class="flex between" style="align-items:baseline">
-              <div class="s20 fb t">${I.heartSq}血压趋势</div>
-              ${wk.length ? `<div class="s15 fb t mono">${avg.sys}/${avg.dia} <span class="s11 t-sec">mmHg</span></div>` : ""}
-            </div>
-            ${wk.length ? (() => {
-              const xLabs = vitalsWindowDates().map((d) => `${d.getDate()}日`);
-              const byIdx = new Map(wk.map((d, idx) => [d.dayIdx ?? idx, d]));
-              const sysVals = xLabs.map((_, i) => byIdx.get(i)?.sys ?? null);
-              const diaVals = xLabs.map((_, i) => byIdx.get(i)?.dia ?? null);
-              return lineChart(
-                [{ values: sysVals, color: "#1054E0" }, { values: diaVals, color: "#1EBED6" }],
-                niceDomain(wk.flatMap((d) => [d.sys, d.dia]), 15, 40, 40),
-                xLabs) + `<div class="flex gap16 s12 t-sec mt4"><span style="color:#1054E0">● 收缩压</span><span style="color:#1EBED6">● 舒张压</span></div>`;
-            })() : `<div class="ta-c s15 t-sec" style="padding:56px 0">这一段还没有血压记录</div>`}
-          </div>
-          <div class="island-card mt12" style="padding:18px">
-            <div class="flex between" style="align-items:baseline">
-              <div class="s20 fb t-heart">${I.ecg}心率趋势</div>
-              ${wk.length ? `<div class="s15 fb t-heart mono">${avg.hr} <span class="s11 t-sec">bpm</span></div>` : ""}
-            </div>
-            ${wk.length ? (() => {
-              const xLabs = vitalsWindowDates().map((d) => `${d.getDate()}日`);
-              const byIdx = new Map(wk.map((d, idx) => [d.dayIdx ?? idx, d]));
-              const hrVals = xLabs.map((_, i) => byIdx.get(i)?.hr ?? null);
-              return lineChart(
-                [{ values: hrVals, color: "#F05A6E" }],
-                niceDomain(wk.map((d) => d.hr), 10, 30, 30),
-                xLabs);
-            })() : `<div class="ta-c s15 t-sec" style="padding:56px 0">这一段还没有心率记录</div>`}
+            ${wk.length ? `
+              <div class="v00-bp-sec-head">${I.heartSq}<span>血压趋势</span></div>
+              <div class="v00-bp-kpis">
+                <div class="v00-bp-kpi">
+                  <div class="v00-bp-kpi-lbl">平均血压</div>
+                  <div class="v00-bp-kpi-val">${avg.sys}/${avg.dia}<small>mmHg</small></div>
+                </div>
+                <div class="v00-bp-kpi">
+                  <div class="v00-bp-kpi-lbl">最近血压</div>
+                  <div class="v00-bp-kpi-val">${sum.latestSys}/${sum.latestDia}<small>mmHg</small></div>
+                </div>
+              </div>
+              <div class="mt12">
+                ${lineChart([{ values: sysVals, color: "#1677FF" }, { values: diaVals, color: "#F59E0B" }], niceDomain(wk.flatMap((d) => [d.sys, d.dia]), 15, 40, 40), xLabs)}
+                <div class="v00-bp-legend">
+                  <span><i style="background:#1677FF"></i>收缩压</span>
+                  <span><i style="background:#F59E0B"></i>舒张压</span>
+                </div>
+              </div>
+              <div class="v00-bp-sec-head">${I.ecg}<span>心率趋势</span></div>
+              <div class="v00-bp-kpis">
+                <div class="v00-bp-kpi">
+                  <div class="v00-bp-kpi-lbl">平均心率</div>
+                  <div class="v00-bp-kpi-val">${avg.hr}<small>bpm</small></div>
+                </div>
+                <div class="v00-bp-kpi">
+                  <div class="v00-bp-kpi-lbl">最近心率</div>
+                  <div class="v00-bp-kpi-val">${sum.latestHr}<small>bpm</small></div>
+                </div>
+              </div>
+              <div class="mt12">
+                ${lineChart([{ values: hrVals, color: "#16A34A" }], niceDomain(wk.map((d) => d.hr), 10, 30, 30), xLabs)}
+              </div>
+            ` : `
+              <div class="ta-c" style="padding:44px 0">
+                <img src="${A.v00.emptyBox}" width="110" height="110" style="object-fit:contain" alt="" />
+                <div class="s14 t-sec mt8">暂无内容</div>
+              </div>
+            `}
           </div>
         </div>
+        <div class="v00-bottom-bar"><button class="cta" data-go="vitals-detail" type="button">查看明细</button></div>
       </div>`;
     },
 
     "vitals-detail": () => {
       const rows = S.vitalsLog || [
-        { time: "07:12", sys: 126, dia: 78, hr: 72, hw: true },
-        { time: "19:40", sys: 132, dia: 82, hr: 76, hw: true },
+        { time: "07:12:00", sys: 126, dia: 78, hr: 72, hw: true },
+        { time: "19:40:12", sys: 146, dia: 86, hr: 76, hw: true },
       ];
-      const showHwTag = false;
       return `
       <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "指标明细", `<button class="cap" data-act="shareVitals" type="button">分享${I.share}</button>`)}
-        <div class="px20 s17 fb t ta-c" style="padding:8px 20px">最近7天</div>
-        <div class="scroll px20">
-          <div class="s15 fb t mb8">今天</div>
+        ${navBar(v00Back("back"), "指标明细", `<button class="cap" data-act="shareVitals" type="button">${I.shareNodes}分享</button>`)}
+        <div class="scroll px16" style="padding-top:12px;padding-bottom:40px">
+          <div class="v00-vdet-month">
+            <span class="v00-cal-sq">${I.chevL}</span>
+            <span class="s17 fb" style="color:#111827">2026年9月</span>
+            <span class="v00-cal-sq">${I.chevR}</span>
+          </div>
+          <div class="v00-vdet-day">2026-09-11 星期五</div>
           ${rows.map((r) => `
-            <div class="plan-row mb8 flex between" style="align-items:center">
-              <div class="grow">
-                <div class="s15 fb t mono">${r.time}</div>
-                <div class="s13 t-sec">血压 ${r.sys}/${r.dia} mmHg　心率 ${r.hr} bpm</div>
+            <div class="v00-vdet-card">
+              <div class="v00-vdet-time">${I.clock}<span>${r.time.length === 5 ? `${r.time}:00` : r.time}</span></div>
+              <div class="v00-vdet-grid">
+                <div><div class="val ${r.sys >= 140 ? "high" : ""}">${r.sys}</div><div class="lab">收缩压(mmHg)</div></div>
+                <div><div class="val">${r.dia}</div><div class="lab">舒张压(mmHg)</div></div>
+                <div><div class="val">${r.hr}</div><div class="lab">心率(次/分钟)</div></div>
               </div>
             </div>`).join("")}
         </div>
@@ -17843,26 +18030,26 @@
       const rep = activePersonStore().report;
       return `
       <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "身体报告", `<button class="cap" data-go="analysis" type="button">${I.list}明细</button>`)}
-        <div class="px20 grow col" style="padding-top:16px">
-          <div class="island-card grow" style="padding:18px;display:flex;flex-direction:column">
-            <div class="flex gap10 s19 fb t report-h">${I.doc}综合结论</div>
+        ${navBar(v00Back("back"), "身体报告", `<button class="cap" data-go="analysis" type="button">${I.doc}明细</button>`)}
+        <div class="px16 grow col" style="padding-top:14px;justify-content:space-between">
+          <div class="v00-report-card">
+            <div class="v00-report-head">
+              <img src="${A.v00.mascotHead}" alt="" />
+              <span>综合结论</span>
+            </div>
             ${S.analyzingOverall ? `
-              <div class="grow col center" style="margin-top:14px;justify-content:flex-start">
+              <div style="margin-top:14px">
                 ${reportIntermediateCardHTML("正在生成身体报告综合结论…", "已收到最新资料/随访数据变更，正在综合各项体征指标与既往档案进行全面分析，请稍候。")}
               </div>` : `
-              <div class="scroll grow mt12 s21 fm t" style="line-height:1.45">${esc(rep.overall)}${S.consultReportOverall ? `<div class="mt12 s16 fb" style="color:#1054E0;background:rgba(16,84,224,.07);padding:10px 12px;border-radius:12px;line-height:1.45">【哈宝医生问诊补充结论】${S.consultReportOverall}</div>` : ""}</div>`}
+              <div class="mt12 s16" style="color:#1F2937;line-height:1.65;max-height:540px;overflow-y:auto">${esc(rep.overall)}${S.consultReportOverall ? `<div class="mt12 s15 fb" style="color:#1677FF;background:#EFF6FF;padding:10px 12px;border-radius:12px;line-height:1.5">【哈宝医生问诊补充结论】${S.consultReportOverall}</div>` : ""}</div>`}
           </div>
-          <div class="island-card flex" style="margin:12px 0 20px;padding:8px;border-radius:18px">
+          <div class="v00-report-dock">
             ${[
               ["基础报告", "openReport", "baseline"],
               ["复查报告", "openReport", "visit"],
               ["问卷随访", "go", "followup"],
             ].map(([t, actName, extra]) =>
-              `<button class="grow ta-c" style="border:0;background:none;padding:12px 4px;cursor:pointer" ${actName === "go" ? `data-go="${extra}"` : `data-act="${actName}" data-kind="${extra}"`} type="button">
-                <div class="report-tile">${I.doc}</div>
-                <div class="s15 fsb t">${t}</div>
-              </button>`).join("")}
+              `<button class="v00-report-btn" ${actName === "go" ? `data-go="${extra}"` : `data-act="${actName}" data-kind="${extra}"`} type="button">${I.doc}<span>${t}</span></button>`).join("")}
           </div>
         </div>
       </div>`;
@@ -17903,7 +18090,7 @@
             </div>
           </div>
         </div>
-        <div class="px20 col gap10" style="padding-top:12px; padding-bottom:20px">
+        <div class="px20 col gap10" style="padding-top:12px; padding-bottom:28px">
           <button class="cta" data-act="addArchive" type="button">${I.cam}新增报告资料</button>
         </div>
       </div>`;
@@ -17920,7 +18107,7 @@
       return `
       <div class="page">
         ${navBar(leftBtn, "资料合集", rightBtn)}
-        <div class="px20" style="padding-top:12px; padding-bottom:20px; flex:1; min-height:0; display:flex">
+        <div class="px20" style="padding-top:12px; padding-bottom:28px; flex:1; min-height:0; display:flex">
           <div class="island-card" style="flex:1; min-height:0; display:flex; flex-direction:column; padding:14px 18px">
             <div class="scroll" style="padding-bottom:12px; flex:1; min-height:0">
               ${reportArchivePane()}
@@ -18016,10 +18203,17 @@
       });
 
       return `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "问卷随访", `<button class="cap" data-act="toggleFollowupDemo" type="button">${sceneLabel}</button>`)}
+      <div class="page" style="padding-top:0;background:#F4F7FC">
+        <div class="v00-fu-banner">
+          <div class="flex between center" style="position:relative;z-index:3">
+            ${v00Back("back")}
+            <button class="cap" data-act="toggleFollowupDemo" type="button" style="font-size:12.5px;min-height:30px;padding:4px 12px">${sceneLabel}</button>
+          </div>
+          <div class="v00-fu-banner-title">问卷随访</div>
+          <img class="v00-fu-banner-art" src="${A.v00.clipboardCheck}" alt="" />
+        </div>
         ${showsTimeline ? `
-        <div class="scroll px20 grow" style="padding-top:12px; padding-bottom:16px">
+        <div class="scroll px16 grow" style="padding-top:12px;padding-bottom:24px">
           <div class="island-card" style="padding:18px">
             ${S.analyzingFollowUp ? `<div class="mb16">${reportIntermediateCardHTML("哈宝医生正在生成最新随访评估…", "已收到随访问卷答卷，正在结合客观指标与身心状态进行综合评估，稍候自动归档。", true)}</div>` : ""}
             <div class="followup-timeline">
@@ -18028,20 +18222,16 @@
           </div>
         </div>` : `
         <div class="grow col center" style="padding:60px 28px; text-align:center">
-          <div style="width:116px; height:116px; border-radius:50%; background:rgba(16,84,224,.08); border:1.5px solid rgba(16,84,224,.16); display:grid; place-items:center; color:rgba(16,84,224,.55); margin-bottom:26px">
-            <span style="display:inline-block; transform:scale(2.2); color:rgba(16,84,224,.55)">${I.chat}</span>
-          </div>
-          <div class="col gap10">
-            <div class="s24 fb" style="color:#1054E0">完成问卷后</div>
-            <div class="s19 fb t-sec">这里会留下每次随访小结</div>
-          </div>
+          <img src="${A.v00.emptyBox}" width="110" height="110" style="object-fit:contain" alt="" />
+          <div class="s18 fb mt14" style="color:#111827">完成问卷后</div>
+          <div class="s14 t-sec mt6">这里会留下每次随访小结</div>
         </div>`}
-        <div class="followup-dock">
+        <div class="v00-bottom-bar col gap10">
           ${hasDraft ? `
-            <button class="cta" data-act="fillFollowup" type="button">${I.cycle}继续填写问卷</button>
-            <button class="cta-restart" data-act="restartFollowup" type="button">${I.undo}重新开始随访</button>
+            <button class="cta" data-act="fillFollowup" type="button">继续填写</button>
+            <button class="cta-ghost" style="height:44px" data-act="restartFollowup" type="button">${I.undo}重新开始随访</button>
           ` : `
-            <button class="cta" data-act="fillFollowup" type="button">${I.pencil}${scene === "filledTwice" ? "再次填写问卷" : "填写随访问卷"}</button>
+            <button class="cta" data-act="fillFollowup" type="button">${scene === "filledTwice" ? "再次填写问卷" : "填写随访问卷"}</button>
           `}
         </div>
       </div>`;
@@ -18074,16 +18264,16 @@
       return `
       <div class="page">
         ${navBar(cap(I.chevL, "返回"), "随访详情")}
-        <div class="scroll px20 grow" style="padding-top:12px; padding-bottom:40px">
-          <div class="col gap14">
+        <div class="scroll px20 grow" style="padding-top:12px; padding-bottom:44px">
+          <div class="col gap12">
             ${list.map((q) => {
               const a = answers[q.id];
               const ansText = Array.isArray(a) ? a.join("、") : (q.kind === "wheel" ? `${a} 分` : a);
               return `
-              <div style="background:rgba(16,84,224,.05); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:8px">
-                ${q.group ? `<div class="s13 t-sec">${esc(q.group)}</div>` : ""}
-                <div class="s15 fb" style="color:#1054E0; line-height:1.4">${esc(q.title)}</div>
-                <div class="s16" style="color:rgba(16,84,224,.85); font-weight:500; line-height:1.4">${esc(ansText)}</div>
+              <div class="v00-fu-qa-card">
+                ${q.group ? `<div class="s12 t-sec">${esc(q.group)}</div>` : ""}
+                <div class="s15 fb" style="color:#111827; line-height:1.45">${esc(q.title)}</div>
+                <div class="s15" style="color:#1677FF; font-weight:600; line-height:1.45">${esc(ansText)}</div>
               </div>`;
             }).join("")}
           </div>
@@ -18094,33 +18284,46 @@
     questionnaire: () => {
       if (S.qDone) {
         return `
-      <div class="page px24 col center" style="padding-top:90px">
-        <div style="width:104px;height:104px;border-radius:50%;background:rgba(26,166,74,.14);display:grid;place-items:center;color:#1AA64A">${I.check}</div>
-        <h2 class="s24 fb t mt16">已提交，感谢填写</h2>
-        <p class="s15 t-sec ta-c mt12">可返回身体报告查看，或在「记录」中回顾</p>
-        <button class="cta mt16" data-act="qFinish" type="button">返回身体报告</button>
+      <div class="page">
+        ${navBar(v00Back("qFinish"), "随访问卷")}
+        <div class="px24 grow col center" style="padding-bottom:60px;text-align:center">
+          <img src="${A.v00.clipboardCheck}" width="96" height="96" style="object-fit:contain" alt="" />
+          <h2 class="s22 fb mt18" style="color:#111827">填写完成</h2>
+          <p class="s14 t-sec mt8">感谢您的配合，医生将结合问卷结果为您提供更精准的指导</p>
+          <button class="cta mt24" data-act="qFinish" type="button">返回首页</button>
+        </div>
       </div>`;
       }
       const q = QUESTIONS[S.qIndex];
       const ans = S.answers[q.id];
       const selected = Array.isArray(ans) ? ans : ans ? [ans] : [];
-      // 必答门禁：未作答不能「下一步」；滚轮题有默认分，恒可过
       const answered = q.kind === "wheel" || selected.length > 0;
       return `
       <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "随访问卷", `<button class="cap" data-act="openQGrid" type="button">${I.grid}题号</button>`)}
-        <div class="px20 grow col" style="padding-top:8px" id="q-swipe">
-          <div class="flex between s15 t"><span>第 ${S.qIndex + 1} / 共 51</span><span class="cap">${q.section}</span></div>
-          <div class="progress-bar mt8"><i style="width:${((S.qIndex + 1) / 51) * 100}%"></i></div>
-          ${q.group ? `<p class="s13 t-sec mt12">${q.group}</p>` : ""}
-          <h2 class="s22 fb t mt12">${q.title}</h2>
-          <div class="scroll grow mt12">
-            ${q.kind === "wheel" ? `<div class="s38 fh t ta-c" id="q-wheel-val">${ans || 70} 分</div><input class="w100" type="range" min="0" max="100" value="${ans || 70}" oninput="window.__qnum(this.value)" />` :
-              q.options.map((o) => `<button class="q-opt ${selected.includes(o) ? "on" : ""}" data-act="qPick" data-v="${o.replace(/"/g, "&quot;")}" type="button">${o}</button>`).join("")}
+        ${navBar(v00Back("back"), "随访问卷", `<button class="cap" data-act="openQGrid" type="button">${I.grid}题号</button>`)}
+        <div class="px16 grow col" style="padding-top:10px;min-height:0" id="q-swipe">
+          <div class="v00-q-head-card">
+            <div style="font-size:11.5px;font-weight:800;color:#26A6D8;letter-spacing:.03em">HEARTMED 哈瑞特医疗</div>
+            <div class="s20 fb mt4" style="color:#111827">生活质量调查问卷 (SF-36)</div>
+            <div class="v00-q-warn-pill">● 完成问卷后会有专业的医生来为您评估~</div>
+            <div class="flex center gap10 mt12">
+              <span class="s12 t-sec">测评进度</span>
+              <div class="progress-bar grow"><i style="width:${((S.qIndex + 1) / 51) * 100}%"></i></div>
+              <span class="s12 fb mono" style="color:#1677FF">${S.qIndex + 1}/51</span>
+            </div>
           </div>
-          <div class="flex gap12" style="padding:12px 0 28px">
-            <button class="cta-ghost" ${S.qIndex === 0 ? "disabled" : `data-act="qPrev"`} type="button">上一步</button>
-            <button class="cta" ${answered ? `data-act="qNext"` : "disabled"} type="button">${S.qIndex === 50 ? "提交" : "下一步"}</button>
+          <div class="v00-sec-bar mt14">${q.section}${q.group ? ` <span class="s12 t-sec" style="font-weight:500">· ${esc(q.group)}</span>` : ""}</div>
+          <div class="v00-q-bubble-row">
+            <img src="${A.v00.mascotHead}" alt="哈宝" />
+            <div class="v00-q-bubble">${esc(q.title)}</div>
+          </div>
+          <div class="scroll grow" style="padding-bottom:12px">
+            ${q.kind === "wheel" ? `<div class="s38 fh t ta-c" id="q-wheel-val">${ans || 70} 分</div><input class="w100" type="range" min="0" max="100" value="${ans || 70}" oninput="window.__qnum(this.value)" />` :
+              q.options.map((o) => `<button class="v00-q-opt ${selected.includes(o) ? "on" : ""}" data-act="qPick" data-v="${o.replace(/"/g, "&quot;")}" type="button">${esc(o)}</button>`).join("")}
+          </div>
+          <div class="flex gap12" style="padding:10px 0 28px">
+            <button class="cta-ghost" style="flex:1;height:50px" ${S.qIndex === 0 ? "disabled" : `data-act="qPrev"`} type="button">上一题</button>
+            <button class="cta" style="flex:1" ${answered ? `data-act="qNext"` : "disabled"} type="button">${S.qIndex === 50 ? "提交" : "下一题"}</button>
           </div>
         </div>
       </div>`;
@@ -18164,18 +18367,22 @@
       };
       return `
       <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "明细分析", `<button class="cap" data-act="shareAnalysis" type="button">分享${I.share}</button>`)}
-        <div class="scroll px20" style="padding-top:8px">
-          ${[
-            ["基础报告", rep.analysisBaseline, "去上传", "archiveFromAnalysis", "baseline"],
-            ["复查报告", rep.analysisVisit, "去上传", "archiveFromAnalysis", "visit"],
-            ["问卷随访", rep.analysisFollowup, "去填写", "go", "followup"],
-          ].map(([t, d, b, actName, extra]) => `
-            <div class="island-card mb16" style="padding:18px">
-              <div class="flex between"><div class="flex gap8 s19 fb t"><div class="well" style="width:36px;height:36px">${I.doc}</div>${t}</div>
-                <button class="cap" ${actName === "go" ? `data-go="${extra}"` : `data-act="${actName}" data-kind="${extra}"`} type="button">${b}</button></div>
-              ${isAnalyzing(extra) ? `<div class="mt12">${reportIntermediateCardHTML(`哈宝医生正在重新生成${t}解读…`, "检测到数据变更，哈宝医生正在比对关键指标进行综合评估…", true)}</div>` : `<p class="s16 t mt12">${esc(d)}</p>`}
-            </div>`).join("")}
+        ${navBar(v00Back("back"), "身体报告", `<button class="cap" data-act="shareAnalysis" type="button">${I.share}分享</button>`)}
+        <div class="scroll px16" style="padding-top:12px;padding-bottom:36px">
+          <div class="v00-report-card" style="padding:20px">
+            ${[
+              ["基础报告", rep.analysisBaseline, "去上传", "archiveFromAnalysis", "baseline"],
+              ["复查报告", rep.analysisVisit, "去上传", "archiveFromAnalysis", "visit"],
+              ["问卷随访", rep.analysisFollowup, "去填写", "go", "followup"],
+            ].map(([t, d, b, actName, extra], idx) => `
+              <div style="${idx > 0 ? "margin-top:18px;padding-top:16px;border-top:1px solid #F3F4F6" : ""}">
+                <div class="flex between center">
+                  <div class="flex center gap8 s17 fb" style="color:#111827">${I.doc}<span>${t}</span></div>
+                  <button class="v00-analysis-pill" ${actName === "go" ? `data-go="${extra}"` : `data-act="${actName}" data-kind="${extra}"`} type="button">${b}</button>
+                </div>
+                ${isAnalyzing(extra) ? `<div class="mt12">${reportIntermediateCardHTML(`哈宝医生正在重新生成${t}解读…`, "检测到数据变更，哈宝医生正在比对关键指标进行综合评估…", true)}</div>` : `<p class="s15 mt10" style="color:#374151;line-height:1.6">${esc(d)}</p>`}
+              </div>`).join("")}
+          </div>
         </div>
       </div>`;
     },
@@ -18236,19 +18443,20 @@
       const linkedWalkTask = S.walkTaskId ? SEED.find((t) => String(t.id) === String(S.walkTaskId)) : null;
       const finishPlanLabel = linkedWalkTask ? `关联：${esc(linkedWalkTask.title)}` : "将新建：自主散步";
       return `
-      <div class="page" style="padding-top:0">
-        <div class="welcome">
-          <div class="titles"><h2>散散步，散散心</h2></div>
-          <button class="circle-btn lg" data-act="goHome" type="button">${I.house}</button>
+      <div class="page v00-walk-page">
+        <div class="v00-walk-nav">
+          ${v00Back("goHome")}
+          <div class="s18 fb" style="color:#111827">散步</div>
+          <button class="v00-walk-rec-btn" data-go="walk-records" type="button">${I.doc}<span>记录</span></button>
         </div>
-        <div class="map walk-map">
+        <div class="v00-walk-map-wrap">
+          <img class="v00-walk-map-img" src="${A.v00.mapBg}" alt="散步地图" />
           ${!S.walking && !S.walkSaved ? `
-            <div class="walk-contra-demo">
+            <div class="walk-contra-demo" style="top:12px">
               <span class="walk-contra-demo-lbl">演示禁忌症</span>
               <button class="walk-contra-opt ${!S.walkContraDemo ? "on" : ""}" data-act="setWalkContra" data-val="0" type="button">未命中</button>
               <button class="walk-contra-opt ${S.walkContraDemo ? "on hit" : ""}" data-act="setWalkContra" data-val="1" type="button">命中</button>
             </div>` : ""}
-          ${mapArt({ route: S.walking || S.walkSaved })}
           ${S.walkSaved ? `
             <div class="walk-finish-card">
               <div class="walk-finish-head">
@@ -18266,11 +18474,14 @@
                 <button class="walk-finish-save" data-act="walkSave" type="button">${I.check}保存并打卡</button>
                 <button class="walk-finish-cancel" data-act="walkDiscard" type="button">${I.x}不保存</button>
               </div>
-            </div>` : `
+            </div>` : S.walking ? `
             <div class="walk-dock">
               <button class="walk-side" data-go="walk-records" type="button">${I.hist}<span>记录</span></button>
-              <button class="walk-main ${S.walking ? "ghost" : ""}" data-act="${S.walking ? "walkResume" : "walkStart"}" type="button">${S.walking ? `${I.chevL}返回运动` : `${I.walk}开始运动`}</button>
-            </div>`}
+              <button class="walk-main ghost" data-act="walkResume" type="button">${I.chevL}返回运动</button>
+            </div>` : `
+            <button class="v00-walk-start-ring" data-act="walkStart" type="button">
+              <span class="v00-walk-start-core">开始</span>
+            </button>`}
         </div>
       </div>`;
     },
@@ -18303,14 +18514,14 @@
         <div class="scroll px20" style="padding-top:14px;padding-bottom:28px">
           ${days.length ? days.map((d) => {
             const parts = String(d.ymd || "").split("-");
-            const dayLabel = parts.length === 3 ? `${Number(parts[0])}年${Number(parts[1])}月${Number(parts[2])}日` : d.label;
+            const dayLabel = parts.length === 3 ? `${Number(parts[0])}/${Number(parts[1])}/${Number(parts[2])}` : d.label;
             return `
-            <div class="walk-day">
-              <div class="walk-day-h">
-                <div class="s22 fb t">${dayLabel}</div>
-                <div class="walk-km day"><b>${d.items.reduce((s, it) => s + Number(it.card[0]), 0).toFixed(2)}</b><small>km</small></div>
+            <div>
+              <div class="v00-wrec-head">
+                <div class="d">${dayLabel}</div>
+                <div class="km">${d.items.reduce((s, it) => s + Number(it.card[0]), 0).toFixed(2)}<small>km</small></div>
               </div>
-              <div class="walk-fall">${d.items.map((it) => walkRecordCard(it, d.ymd)).join("")}</div>
+              ${d.items.map((it) => walkRecordCard(it, d.ymd)).join("")}
             </div>`;
           }).join("")
             : `<div class="island-card ta-c" style="padding:40px 20px">
@@ -18371,119 +18582,123 @@
         return null;
       })();
       return `
-      <div class="page rel${S.consultKeyboard ? " consult-kb" : ""}${S.plusPanel ? " consult-panel" : ""}">
+      <div class="page rel v00-consult-page${S.consultKeyboard ? " consult-kb" : ""}${S.plusPanel ? " consult-panel" : ""}">
         ${navBar(
-          cap(I.chevL, "返回"),
-          `<span class="flex center gap6"><img src="${A.logo}" width="24" height="24" alt="" />哈宝医生</span>`,
-          `<button class="pill-btn" type="button" data-act="openConsultScenarioModal" style="font-size:13px;font-weight:700;color:${isCustomState ? "#fff" : "#1054E0"};background:${isCustomState ? "#1054E0" : ""};padding:0 11px;height:32px">${esc(statusBtnLabel)}</button>`
+          v00Back("back"),
+          "哈宝诊所",
+          `<button class="v00-back-btn" type="button" data-act="openConsultScenarioModal" aria-label="${esc(statusBtnLabel)}" title="状况控制">${I.list}</button>`
         )}
-        <div class="scroll px20 grow">
-          ${!visibleMessages.length ? `
-            <div class="island-card ta-c" style="padding:16px;margin-top:12px;margin-bottom:10px">
-              <img src="${A.logo}" width="64" height="64" alt="" />
-              <h2 class="s21 fb t mt8">你好，这里是哈宝医生</h2>
-              <p class="s16 t-sec">有不适或用药疑问，都可以问我</p>
+        <div class="scroll px16 grow" style="padding-top:12px;padding-bottom:22px">
+          ${!genHasVip() ? `
+            <div class="v00-consult-nonvip-head">
+              <div>
+                <div class="s22 fb" style="color:#111827">Hi，我是 <span style="color:#1677FF">哈宝</span></div>
+                <div class="s17 fb mt6" style="color:#111827">有问题就找哈宝～</div>
+              </div>
+              <img src="${A.v00.mascotFull}" alt="哈宝" />
             </div>
-          ` : ""}
-          ${visibleMessages.map((m, idx) => {
+            <div class="v00-consult-vip-wrap">
+              <div class="v00-consult-vip-top">
+                <img src="${A.v00.vipShield}" alt="" />
+                <span>哈宝 VIP 专属服务</span>
+              </div>
+              <div class="v00-consult-vip-body">
+                <div class="s18 fb" style="color:#111827">成为 VIP 才能使用哈宝医生</div>
+                <p class="s14 mt8" style="color:#6B7280;line-height:1.6">哈宝医生提供全年不限次数的在线问诊、用药与不适解答及报告解读服务。成为 VIP 会员（¥2400 / 1年）后即可使用。</p>
+                <button class="cta mt16" data-go="vip" type="button">成为VIP会员</button>
+              </div>
+            </div>
+          ` : !visibleMessages.length ? `
+            <div class="v00-consult-empty">
+              <img class="v00-consult-empty-mascot" src="${A.v00.mascotFull}" alt="哈宝" />
+              <div class="s22 fb" style="color:#111827">Hi，我是 <span style="color:#1677FF">哈宝</span></div>
+              <p class="s17 fb mt8" style="color:#111827">有问题就找哈宝～</p>
+            </div>
+          ` : visibleMessages.map((m, idx) => {
             const prev = idx > 0 ? visibleMessages[idx - 1] : null;
             const showTransitionTip = !!m.isHumanDoctorReply && (!prev || !prev.isHumanDoctorReply);
             const transitionHTML = showTransitionTip ? `
-              <div style="display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;margin:4px 0 8px">
-                <span style="width:26px;height:1px;background:rgba(16,84,224,.18)"></span>
-                <span style="font-size:12px;font-weight:600;color:#6E7D96">后台人工医生（王主任）已接入对话</span>
-                <span style="width:26px;height:1px;background:rgba(16,84,224,.18)"></span>
-              </div>
+              <div style="text-align:center;font-size:12px;color:#6B7280;margin:6px 0 10px">后台人工医生（王主任）已接入对话</div>
             ` : "";
             if (m.who === "vip") {
               return `
                 <div class="chat-msg-row ai">
-                  <div class="chat-avatar ai" aria-label="哈宝医生头像"><img src="${A.logo}" alt="哈宝医生" /></div>
-                  ${genHasVip() ? `<div class="bubble ai"><div>${CONSULT_VIP_GREETING}</div>${m.id === latestAIMessageId ? bubbleCornerHumanBtnHTML(m) : ""}</div>` : consultVipCardHTML()}
+                  <div class="v00-chat-avatar-ai"><img src="${A.v00.mascotHead}" alt="哈宝" /></div>
+                  <div style="flex:1;min-width:0">
+                    <div class="v00-chat-bubble-ai"><div>${CONSULT_VIP_GREETING}</div>${m.id === latestAIMessageId ? bubbleCornerHumanBtnHTML(m) : ""}</div>
+                  </div>
                 </div>`;
             }
             if (m.who === "user") {
               return `
-                <div class="chat-msg-row user">
-                  <div>
-                    <div class="bubble user">${m.t}</div>
-                    ${m.timeLabel ? `<div style="font-size:12px;font-weight:500;color:#6E7D96;margin-top:4px;text-align:right;padding-right:2px">${esc(m.timeLabel)}</div>` : ""}
-                  </div>
-                  <div class="chat-avatar user" aria-label="我的头像">${I.person}</div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;margin-bottom:12px">
+                  <div class="v00-chat-bubble-user">${m.t}</div>
+                  ${m.timeLabel ? `<div style="font-size:11.5px;color:#9CA3AF;margin-top:4px">${esc(m.timeLabel)}</div>` : ""}
                 </div>`;
             }
             if (m.doctorPushCard && !m.t) {
               return `
                 <div class="chat-msg-row ai" style="align-items:flex-start">
-                  <div class="chat-avatar ai" aria-label="哈宝医生头像"><img src="${A.logo}" alt="哈宝医生" /></div>
-                  <div style="flex:1;min-width:0">
-                    ${consultDoctorPushCardHTML(m)}
-                  </div>
+                  <div class="v00-chat-avatar-ai"><img src="${A.v00.mascotHead}" alt="哈宝" /></div>
+                  <div style="flex:1;min-width:0">${consultDoctorPushCardHTML(m)}</div>
                 </div>`;
             }
             return `
               ${transitionHTML}
               <div class="chat-msg-row ai" style="align-items:flex-start">
-                <div class="chat-avatar ai" aria-label="哈宝医生头像"><img src="${A.logo}" alt="哈宝医生" /></div>
+                <div class="v00-chat-avatar-ai"><img src="${A.v00.mascotHead}" alt="哈宝" /></div>
                 <div style="flex:1;min-width:0">
-                  <div class="bubble ai">
-                    ${m.isHumanDoctorReply ? `
-                      <div style="font-size:12px;font-weight:700;color:rgba(16,84,224,.85);margin-bottom:4px">🩺 ${esc(m.humanDoctorTitle || "人工医生 · 王主任")}</div>
-                    ` : ""}
+                  <div class="v00-chat-bubble-ai">
+                    ${m.isHumanDoctorReply ? `<div style="font-size:12px;font-weight:700;color:#1677FF;margin-bottom:4px">🩺 ${esc(m.humanDoctorTitle || "人工医生 · 王主任")}</div>` : ""}
                     <div>${m.t}</div>
                     ${m.id === latestAIMessageId ? bubbleCornerHumanBtnHTML(m) : ""}
                   </div>
-                  ${m.doctorPushCard ? consultDoctorPushCardHTML(m) : ""}
-                  ${m.timeLabel ? `<div style="font-size:12px;font-weight:500;color:#6E7D96;margin-top:4px;padding-left:2px">${esc(m.timeLabel)}</div>` : ""}
+                  ${m.doctorPushCard ? `<div class="mt8">${consultDoctorPushCardHTML(m)}</div>` : ""}
+                  ${m.timeLabel ? `<div style="font-size:11.5px;color:#9CA3AF;margin-top:4px">${esc(m.timeLabel)}</div>` : ""}
                 </div>
               </div>`;
           }).join("")}
-          ${!genHasVip() && (!visibleMessages.length || visibleMessages[visibleMessages.length - 1].who !== "vip") ? `
-            <div class="chat-msg-row ai">
-              <div class="chat-avatar ai" aria-label="哈宝医生头像"><img src="${A.logo}" alt="哈宝医生" /></div>
-              ${consultVipCardHTML()}
-            </div>` : ""}
         </div>
         ${S.consultScenarioModal ? `
           <div style="position:absolute;inset:0;z-index:90;background:rgba(15,23,42,.32);display:flex;flex-direction:column;justify-content:flex-end" data-act="closeConsultScenarioModal">
             <div style="background:#F7FAFF;border-radius:24px 24px 0 0;padding:16px 16px 22px;box-shadow:0 -8px 28px rgba(16,84,224,.15);max-height:82%;overflow-y:auto" onclick="event.stopPropagation()">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
                 <div>
-                  <div style="font-size:17px;font-weight:800;color:#1054E0">哈宝医生 · 状况状态控制</div>
+                  <div style="font-size:17px;font-weight:800;color:#1677FF">哈宝诊所 · 状况状态控制</div>
                   <div style="font-size:12px;font-weight:500;color:#6E7D96;margin-top:2px">供开发与验收直接切换展示不同对话情形</div>
                 </div>
-                <button type="button" data-act="closeConsultScenarioModal" style="width:28px;height:28px;border-radius:50%;border:none;background:rgba(16,84,224,.08);color:#1054E0;font-size:14px;font-weight:700;cursor:pointer">✕</button>
+                <button type="button" data-act="closeConsultScenarioModal" style="width:28px;height:28px;border-radius:50%;border:none;background:rgba(22,119,255,.08);color:#1677FF;font-size:14px;font-weight:700;cursor:pointer">✕</button>
               </div>
               <div style="font-size:12.5px;font-weight:700;color:#6E7D96;margin-bottom:6px">1. 切换页面展示情形</div>
               <div style="display:flex;flex-direction:column;gap:6px">
                 ${scenarioOptions.map((opt) => {
                   const sel = curFilter === opt.k;
                   return `
-                    <button type="button" data-act="setConsultFilter" data-f="${opt.k}" style="text-align:left;padding:9px 11px;border-radius:13px;border:${sel ? "1.4px solid rgba(16,84,224,.35)" : "1px solid rgba(16,84,224,.08)"};background:${sel ? "rgba(16,84,224,.08)" : "#fff"};cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px">
+                    <button type="button" data-act="setConsultFilter" data-f="${opt.k}" style="text-align:left;padding:9px 11px;border-radius:13px;border:${sel ? "1.4px solid rgba(22,119,255,.35)" : "1px solid rgba(22,119,255,.08)"};background:${sel ? "rgba(22,119,255,.08)" : "#fff"};cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px">
                       <div style="min-width:0;flex:1">
-                        <div style="font-size:14px;font-weight:700;color:#1054E0">${esc(opt.t)}</div>
+                        <div style="font-size:14px;font-weight:700;color:#1677FF">${esc(opt.t)}</div>
                         <div style="font-size:11.5px;font-weight:500;color:#6E7D96;margin-top:2px">${esc(opt.sub)}</div>
                       </div>
-                      <span style="width:20px;height:20px;border-radius:50%;background:${sel ? "#1054E0" : "transparent"};border:${sel ? "none" : "1.5px solid rgba(16,84,224,.25)"};color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${sel ? "✓" : ""}</span>
+                      <span style="width:20px;height:20px;border-radius:50%;background:${sel ? "#1677FF" : "transparent"};border:${sel ? "none" : "1.5px solid rgba(22,119,255,.25)"};color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${sel ? "✓" : ""}</span>
                     </button>`;
                 }).join("")}
               </div>
               <div style="font-size:12.5px;font-weight:700;color:#6E7D96;margin:12px 0 6px">2. 正常对话回复身份（模拟随时转人工）</div>
-              <div style="background:#fff;border:1px solid rgba(16,84,224,.10);border-radius:14px;padding:10px">
+              <div style="background:#fff;border:1px solid rgba(22,119,255,.10);border-radius:14px;padding:10px">
                 <div style="display:flex;gap:8px">
-                  <button type="button" data-act="setConsultReplyMode" data-mode="ai" style="flex:1;height:34px;border-radius:99px;border:${!S.replyAsHumanDoctor ? "none" : "1px solid rgba(16,84,224,.16)"};background:${!S.replyAsHumanDoctor ? "#1054E0" : "rgba(16,84,224,.06)"};color:${!S.replyAsHumanDoctor ? "#fff" : "#1054E0"};font-size:12.5px;font-weight:700;cursor:pointer">AI 自动回复气泡</button>
-                  <button type="button" data-act="setConsultReplyMode" data-mode="human" style="flex:1;height:34px;border-radius:99px;border:${S.replyAsHumanDoctor ? "none" : "1px solid rgba(16,84,224,.16)"};background:${S.replyAsHumanDoctor ? "#1054E0" : "rgba(16,84,224,.06)"};color:${S.replyAsHumanDoctor ? "#fff" : "#1054E0"};font-size:12.5px;font-weight:700;cursor:pointer">人工医生回复气泡</button>
+                  <button type="button" data-act="setConsultReplyMode" data-mode="ai" style="flex:1;height:34px;border-radius:99px;border:${!S.replyAsHumanDoctor ? "none" : "1px solid rgba(22,119,255,.16)"};background:${!S.replyAsHumanDoctor ? "#1677FF" : "rgba(22,119,255,.06)"};color:${!S.replyAsHumanDoctor ? "#fff" : "#1677FF"};font-size:12.5px;font-weight:700;cursor:pointer">AI 自动回复气泡</button>
+                  <button type="button" data-act="setConsultReplyMode" data-mode="human" style="flex:1;height:34px;border-radius:99px;border:${S.replyAsHumanDoctor ? "none" : "1px solid rgba(22,119,255,.16)"};background:${S.replyAsHumanDoctor ? "#1677FF" : "rgba(22,119,255,.06)"};color:${S.replyAsHumanDoctor ? "#fff" : "#1677FF"};font-size:12.5px;font-weight:700;cursor:pointer">人工医生回复气泡</button>
                 </div>
                 <div style="display:flex;gap:8px;margin-top:8px">
-                  <button type="button" data-act="simulateHumanDoctorBubble" style="flex:1;height:32px;border-radius:99px;border:none;background:rgba(16,84,224,.08);color:#1054E0;font-size:12px;font-weight:700;cursor:pointer">+ 模拟人工医生发普通气泡</button>
-                  <button type="button" data-act="resetConsultDemo" style="padding:0 12px;height:32px;border-radius:99px;border:none;background:rgba(16,84,224,.05);color:#6E7D96;font-size:12px;font-weight:700;cursor:pointer">重置默认数据</button>
+                  <button type="button" data-act="simulateHumanDoctorBubble" style="flex:1;height:32px;border-radius:99px;border:none;background:rgba(22,119,255,.08);color:#1677FF;font-size:12px;font-weight:700;cursor:pointer">+ 模拟人工医生发普通气泡</button>
+                  <button type="button" data-act="resetConsultDemo" style="padding:0 12px;height:32px;border-radius:99px;border:none;background:rgba(22,119,255,.05);color:#6E7D96;font-size:12px;font-weight:700;cursor:pointer">重置默认数据</button>
                 </div>
               </div>
               <div style="font-size:12.5px;font-weight:700;color:#6E7D96;margin:12px 0 6px">3. 会员身份模拟（免费用户 / 升级 VIP）</div>
-              <div style="background:#fff;border:1px solid rgba(16,84,224,.10);border-radius:14px;padding:10px">
+              <div style="background:#fff;border:1px solid rgba(22,119,255,.10);border-radius:14px;padding:10px">
                 <div style="display:flex;gap:8px">
-                  <button type="button" data-act="simulateConsultFreeUser" style="flex:1;height:34px;border-radius:99px;border:${!genHasVip() ? "none" : "1px solid rgba(16,84,224,.16)"};background:${!genHasVip() ? "#1054E0" : "rgba(16,84,224,.06)"};color:${!genHasVip() ? "#fff" : "#1054E0"};font-size:12.5px;font-weight:700;cursor:pointer">模拟免费用户</button>
-                  <button type="button" data-act="simulateConsultUpgradeVip" style="flex:1;height:34px;border-radius:99px;border:${genHasVip() ? "none" : "1px solid rgba(26,166,74,.24)"};background:${genHasVip() ? "#1AA64A" : "rgba(26,166,74,.08)"};color:${genHasVip() ? "#fff" : "#1AA64A"};font-size:12.5px;font-weight:700;cursor:pointer">模拟升级为 VIP</button>
+                  <button type="button" data-act="simulateConsultFreeUser" style="flex:1;height:34px;border-radius:99px;border:${!genHasVip() ? "none" : "1px solid rgba(22,119,255,.16)"};background:${!genHasVip() ? "#1677FF" : "rgba(22,119,255,.06)"};color:${!genHasVip() ? "#fff" : "#1677FF"};font-size:12.5px;font-weight:700;cursor:pointer">模拟免费用户</button>
+                  <button type="button" data-act="simulateConsultUpgradeVip" style="flex:1;height:34px;border-radius:99px;border:${genHasVip() ? "none" : "1px solid rgba(22,163,74,.24)"};background:${genHasVip() ? "#16A34A" : "rgba(22,163,74,.08)"};color:${genHasVip() ? "#fff" : "#16A34A"};font-size:12.5px;font-weight:700;cursor:pointer">模拟升级为 VIP</button>
                 </div>
               </div>
             </div>
@@ -18491,26 +18706,29 @@
         ` : ""}
         ${S.pendingImage ? `<div class="consult-pending">已选 1 张图片，补充一句再发送</div>` : ""}
         <div class="listen-hint" id="listen-hint" hidden></div>
-        <div class="chat-row">
-          <button class="chat-mode" data-act="toggleInput" type="button" aria-label="${inText ? "切换为长按说话" : "切换为文字输入"}">${inText ? I.mic : I.kbd}</button>
-          ${inText ? `
-          <div class="chat-well">
-            <input class="chat-text" id="chat-draft" placeholder="输入问题" value="${S.chatDraft.replace(/"/g, "&quot;")}" />
-            <button class="chat-send" id="consult-send" type="button" data-act="sendChat"${canSend ? "" : " hidden"}>发送</button>
-          </div>` : `
-          <button class="chat-hold" id="chat-hold" type="button">${I.mic}<span>长按说话</span></button>`}
-          <button class="chat-plus" data-act="togglePlus" type="button" aria-label="${S.plusPanel ? "关闭功能" : "更多功能"}">${S.plusPanel ? I.x : I.plus}</button>
-        </div>
-        <div class="dock-slot">
-          <div class="fake-kb dock-face" aria-hidden="true">
-            ${[10, 9, 7].map((n) => `<div class="kb-row">${"<i></i>".repeat(n)}</div>`).join("")}
-            <div class="kb-row"><i class="wide"></i></div>
+        ${genHasVip() ? `
+          <div class="v00-input-card">
+            <div class="v00-input-top">
+              ${inText ? `<input id="chat-draft" placeholder="有问题尽管问哈宝…" value="${S.chatDraft.replace(/"/g, "&quot;")}" />` : `<button class="chat-hold" id="chat-hold" type="button" style="flex:1">${I.mic}<span>长按说话</span></button>`}
+              ${inText ? `<button class="v00-send-circ" id="consult-send" type="button" data-act="sendChat" aria-label="发送">${I.arrowU}</button>` : ""}
+            </div>
+            <div class="v00-input-div"></div>
+            <div class="v00-input-tools">
+              <button class="v00-input-tool-btn" data-act="toggleInput" type="button" aria-label="${inText ? "切换为语音" : "切换为键盘"}">${inText ? I.mic : I.kbd}</button>
+              <button class="v00-input-tool-btn" data-act="togglePlus" type="button" aria-label="${S.plusPanel ? "关闭功能" : "更多功能"}">${S.plusPanel ? I.x : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8" stroke-linecap="round"/></svg>`}</button>
+            </div>
           </div>
-          <div class="plus-panel dock-face">
-            ${plusItem("consultCamera", I.camLine, "拍照")}
-            ${plusItem("consultAlbum", I.folder, "相册")}
+          <div class="dock-slot">
+            <div class="fake-kb dock-face" aria-hidden="true">
+              ${[10, 9, 7].map((n) => `<div class="kb-row">${"<i></i>".repeat(n)}</div>`).join("")}
+              <div class="kb-row"><i class="wide"></i></div>
+            </div>
+            <div class="plus-panel dock-face">
+              ${plusItem("consultCamera", I.camLine, "拍照")}
+              ${plusItem("consultAlbum", I.folder, "相册")}
+            </div>
           </div>
-        </div>
+        ` : ""}
       </div>`;
     },
 
@@ -18527,11 +18745,26 @@
       );
       return `
       <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "历史记录")}
+        ${navBar(v00Back("back"), "历史记录")}
         ${histMessages.length ? `
-        <div class="scroll px20" style="padding-top:8px">
-          <div class="s18 fb t mb8">今天</div>
-          ${histMessages.map((m) => `<div class="bubble ${m.who === "vip" ? "ai" : m.who}"><div>${m.who === "vip" && genHasVip() ? CONSULT_VIP_GREETING : m.t}</div>${m.who === "user" ? "" : bubbleCornerHumanBtnHTML(m, true)}</div>`).join("")}
+        <div class="scroll px16" style="padding-top:12px;padding-bottom:40px">
+          <div class="s15 fb t-sec mb10 ta-c">今天</div>
+          ${histMessages.map((m) => {
+            if (m.who === "user") {
+              return `<div style="display:flex;justify-content:flex-end;margin-bottom:10px"><div class="v00-chat-bubble-user">${m.t}</div></div>`;
+            }
+            if (m.doctorPushCard && !m.t) {
+              return `<div class="chat-msg-row ai" style="align-items:flex-start"><div class="v00-chat-avatar-ai"><img src="${A.v00.mascotHead}" alt="哈宝" /></div><div style="flex:1;min-width:0">${consultDoctorPushCardHTML(m)}</div></div>`;
+            }
+            const body = m.who === "vip" && genHasVip() ? CONSULT_VIP_GREETING : m.t;
+            return `<div class="chat-msg-row ai" style="align-items:flex-start">
+              <div class="v00-chat-avatar-ai"><img src="${A.v00.mascotHead}" alt="哈宝" /></div>
+              <div style="flex:1;min-width:0">
+                ${body ? `<div class="v00-chat-bubble-ai"><div>${body}</div>${bubbleCornerHumanBtnHTML(m, true)}</div>` : ""}
+                ${m.doctorPushCard ? `<div class="mt8">${consultDoctorPushCardHTML(m)}</div>` : ""}
+              </div>
+            </div>`;
+          }).join("")}
         </div>` : `
         <div class="grow col center" style="padding:0 28px">
           <div class="hist-empty-ico">${I.clock}</div>
@@ -18548,7 +18781,7 @@
       const selDate = parseYMD(sel);
       const mode = S.stampTestMode || "normal";
       const st = stampViewState(sel);
-      const { dayTasks, doneSet, doneN, pct, empty, allDone, canShare } = st;
+      const { dayTasks, doneSet, pct, empty, canShare } = st;
       const stampModes = [
         ["normal", "正常"],
         ["progress", "进行中"],
@@ -18559,49 +18792,41 @@
         ...p,
         items: dayTasks.filter((t) => (t.h >= p.from && t.h < p.to) || (p.title === "夜间" && (t.h >= 21 || t.h < 6))),
       }));
+      const laurelL = `<svg class="v00-laurel-svg" viewBox="0 0 40 64" fill="currentColor" aria-hidden="true"><path d="M26 56c-9-6-16-18-16-30 0-8 3-15 8-20-2 6-2 13 0 19-4-2-7-6-8-10 0 7 4 13 9 16-4-1-8-4-10-7 2 7 6 12 11 14-4 0-8-2-10-4 3 6 8 9 13 10-3 1-7 0-10-1 4 4 8 6 13 6v7Z"/></svg>`;
+      const laurelR = `<svg class="v00-laurel-svg" style="transform:scaleX(-1)" viewBox="0 0 40 64" fill="currentColor" aria-hidden="true"><path d="M26 56c-9-6-16-18-16-30 0-8 3-15 8-20-2 6-2 13 0 19-4-2-7-6-8-10 0 7 4 13 9 16-4-1-8-4-10-7 2 7 6 12 11 14-4 0-8-2-10-4 3 6 8 9 13 10-3 1-7 0-10-1 4 4 8 6 13 6v7Z"/></svg>`;
       return `
-      <div class="page" style="padding-top:0">
-        <div class="welcome stamps-bar">
-          <div class="titles stamps-title">
-            <h2>${isToday ? "今日集章进度" : `${selDate.getMonth() + 1}月${selDate.getDate()}日集章进度`}</h2>
-            ${dayTasks.length ? `<div class="stamp-ring ${allDone ? "done" : ""}">
-              <svg viewBox="0 0 36 36">
-                <circle class="bg" cx="18" cy="18" r="15"/>
-                <circle class="fg" cx="18" cy="18" r="15" style="stroke-dasharray:94.2;stroke-dashoffset:${(94.2 * (1 - pct / 100)).toFixed(1)}"/>
-              </svg>
-              <span>${pct}%</span>
-            </div>` : ""}
+      <div class="page v00-stamps-page">
+        <div class="v00-stamps-nav">
+          <button class="v00-stamps-back" data-act="goHome" type="button" aria-label="返回">${I.chevL}</button>
+          <div class="v00-stamps-title">我的徽章</div>
+          <button class="v00-stamps-share-btn" ${canShare ? 'data-act="shareStamp"' : "disabled"} type="button">${I.share}<span>分享</span></button>
+        </div>
+        <div class="v00-laurel-wrap">
+          ${laurelL}
+          <div class="v00-laurel-mid">
+            <div class="v00-laurel-pct">${pct}<span style="font-size:15px;font-weight:700">%</span></div>
+            <div class="v00-laurel-sub">${isToday ? "今日集章进度" : `${selDate.getMonth() + 1}月${selDate.getDate()}日进度`}</div>
           </div>
-          <button class="circle-btn lg" data-act="openCal" type="button">${I.cal}</button>
+          ${laurelR}
         </div>
-        <div class="px24 flex gap6 wrap" style="align-items:center;margin-top:8px">
-          <span class="s12 fb t-sec">测试态</span>
+        <div class="v00-stamps-tools">
           ${stampModes.map(([m, label]) => `
-            <button class="cap ${mode === m ? "on" : ""}" style="min-height:26px;padding:3px 10px;font-size:12px" data-act="setStampTestMode" data-mode="${m}" type="button">${label}</button>`).join("")}
+            <button class="v00-stamps-mode-btn ${mode === m ? "on" : ""}" data-act="setStampTestMode" data-mode="${m}" type="button">${label}</button>`).join("")}
+          <button class="v00-stamps-mode-btn" data-act="openCal" type="button">${I.cal} 日期</button>
         </div>
-        <div class="scroll px24 grow" style="padding-top:14px">
-          ${rxStampSectionHTML(sel)}
-          ${empty ? `<div class="stamp-empty" style="padding-top:36px">
-            <img src="${A.stamp.bloom}" width="132" height="132" style="opacity:.85" alt="" />
-            <div class="s20 fb t mt12">${isToday ? "今天还没有计划" : "这一天还没有计划"}</div>
-          </div>` : ""}
-          ${empty ? "" : byP.filter((p) => p.items.length).map((p) => {
-            const d = p.items.filter((t) => doneSet.has(t.id)).length;
-            const allP = d === p.items.length;
-            return `<div class="stamp-sec-card">
-              <div class="stamp-sec-head">
-                <div class="stamp-period">${I[p.icon] || ""}</div>
-                <div class="s17 fb t grow">${p.title}</div>
-                <span class="stamp-sec-pill${allP ? " done" : ""}">${allP ? "✓ " : ""}已集 ${d}/${p.items.length}</span>
-              </div>
-              <div class="stamp-grid">${p.items.map((t) => `
-                <div><div class="stamp ${doneSet.has(t.id) ? "" : "ghost"}"><img src="${A.stamp[t.cat]}" alt="" /></div><div class="stamp-cap">${t.title}</div></div>`).join("")}</div>
-            </div>`;
-          }).join("")}
-        </div>
-        <div class="dock-pair" style="padding-bottom:28px">
-          <button class="dock-cap ghost" data-act="goHome" type="button">${I.chevL}返回</button>
-          <button class="dock-cap primary" ${canShare ? 'data-act="shareStamp"' : "disabled"} type="button">一键分享 ${I.share}</button>
+        <div class="scroll px20 grow" style="padding-bottom:48px">
+          ${empty ? `<div class="ta-c" style="padding-top:48px">
+            <img src="${A.stamp.bloom}" width="128" height="128" style="opacity:.82;filter:grayscale(0.4)" alt="" />
+            <div class="s18 fb mt12" style="color:rgba(255,255,255,.88)">${isToday ? "今天还没有集章计划" : "这一天还没有计划"}</div>
+          </div>` : byP.filter((p) => p.items.length).map((p) => `
+            <div class="v00-stamp-sec-div"><span>${I[p.icon] || ""}${p.title}</span></div>
+            <div class="v00-stamp-grid">
+              ${p.items.map((t) => `
+                <div class="v00-stamp-item ${doneSet.has(t.id) ? "" : "ghost"}">
+                  <img src="${A.stamp[t.cat] || A.stamp.bloom}" alt="" />
+                  <span>${esc(t.title)}</span>
+                </div>`).join("")}
+            </div>`).join("")}
         </div>
       </div>`;
     },
@@ -18630,114 +18855,67 @@
       return `<div class="page">
         ${navBar(cap(I.chevL, "返回"), "操作记录", calBtn)}
         ${searchRow}
-        <div class="scroll px20" style="padding-top:6px"><div id="op-body"><div id="op-results">${inner}</div></div></div>
+        <div class="scroll px20" style="padding-top:6px;padding-bottom:40px"><div id="op-body"><div id="op-results">${inner}</div></div></div>
       </div>`;
     },
 
     vip: () => {
       const isFam = shownRole() === "family";
       const on = isFam ? true : !!S.vip;
-      const benefitSections = [
-        {
-          ico: I.steth,
-          title: "哈宝医生",
-          tag: "心内科专家团队协同",
-          subtitle: "由心内科主诊与多学科团队全天候守护，为您提供专业院外康复指导",
-          subs: [
-            ["医生随访服务", "心内科主诊与多学科团队个性化康复随访管理", "由心内科主诊医生团队联合哈瑞特医疗院外康复管理团队（专科医生、康复治疗师、健康管理师、营养师等多学科成员）共同参与患者管理，将疾病康复从院内延伸至院外；结合住院数据设定动态化危险因素管控目标（如低密度脂蛋白等），全程开展个性化康复随访、动态临床评估、主动症状管理、精准药物管理与生活方式干预。"],
-            ["全天候在线问诊", "全年不限次在线问诊与康复计划制定推送", "提供全年不限次数的在线问诊咨询，支持文字、图文与语音咨询，随时解答用药疑问、检查报告解读、病情咨询与饮食运动指导；并结合您的病历资料与日常身体监测指标，为您个性化制定、调整并按时推送每日康复计划。"],
-          ],
-        },
-        {
-          ico: I.shieldCheck,
-          title: "支架保险理赔服务",
-          tag: "中国人民保险承保",
-          subtitle: "术后再狭窄介入自费报销与住院津贴双重保障",
-          subs: [
-            ["专属理赔保障", "最高 2万元/次 再梗补助与 100元/天 住院津贴", "管理期间，若发生支架内（不含老支架）再狭窄需要介入治疗的，自费部分由中国人民保险予以报销，全年不限次数，单次最高可获得2万元再梗补助。住院期间，还可获得100元/天的住院津贴。（注：仅限购买哈瑞特医疗院外管理2400元/年服务包的支架术后客户，详见理赔须知）"],
-          ],
-        },
-        {
-          ico: I.two,
-          title: "家属管理",
-          tag: "最多绑定 5 名家属",
-          subtitle: "医生、患者、家属三方共管，多端实时同步照护",
-          subs: [
-            ["多端协同照护", "病情实时同步，支持代为打卡与到点提醒", "支持绑定最多5名家属参与管理，实时多端同步患者病情，支持代为打卡照护与到点提醒家属，医生、患者、家属三方共管，患者安心，家属放心。"],
-          ],
-        },
-        {
-          ico: I.clock,
-          title: "操作记录",
-          tag: "全流程照护留痕",
-          subtitle: "患者与家属每一次操作清晰可查，随时核对",
-          subs: [
-            ["照护操作留痕", "健康计划、监测、报告与问诊全程记录", "全程记录患者与家属在健康计划、血压监测、身体报告及问诊中的每一次操作，谁在什么时候做了什么一目了然，方便家属与医生随时核对。"],
-          ],
-        },
+      const benefitItems = [
+        ["哈宝医生", "由心内科主诊医生与多学科康复团队联合 AI 智能提供全年院外康复随访、不限次在线问诊（文字/图片/语音）及个性化每日康复计划指导。"],
+        ["支架保险理赔服务", "服务有效期内，新植入支架若发生支架内再狭窄需再次介入治疗，经医保结算后的个人自费部分由中国人民保险报销（单次最高 2 万元，全年不限次），住院期间享 100 元/天住院津贴。"],
+        ["家属管理", "支持绑定最多 5 名家属多端同步查看患者康复进度，并可协助打卡与接收提醒。"],
+        ["操作记录", "全程记录患者与家属在健康计划、血压监测、身体报告及问诊中的操作明细，随时可查可核对。"],
       ];
       return `<div class="page">
-        ${navBar(cap(I.chevL, "返回"), "VIP 会员", `<button class="cap" data-act="restoreVip" type="button">恢复购买</button>`)}
-        <div class="scroll px20" style="padding-top:8px;padding-bottom:16px">
-          <div class="hero">
-            <div class="hero-top">
-              <div class="hero-crown-circle">${I.crown}</div>
-              <div>
-                <div class="s18 fb">哈宝 VIP</div>
-                <div class="s13" style="opacity:.85">哈宝医生、支架保险理赔、家属共管及操作记录</div>
+        ${navBar(v00Back("back"), "会员中心")}
+        <div class="scroll px16 grow" style="padding-top:10px;padding-bottom:24px">
+          <div class="v00-vip-sheet">
+            <div class="v00-vip-sheet-head">
+              <div class="v00-vip-head-row">
+                <span class="s13 fb" style="opacity:.92">当前会员</span>
+                ${on ? `<span class="v00-vip-pill">已开通</span>` : ""}
               </div>
+              <div class="s26 fb mt6">哈宝 VIP</div>
+              ${on ? `<div class="s13 mt4" style="opacity:.92">有效期至 ${vipExpiryText()}</div>` : ""}
+              <div class="s12 mt8" style="opacity:.86">哈宝医生、支架保险理赔、家属共管及操作记录</div>
             </div>
-            <div class="frost"></div>
-            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap">
-              <div class="s22 fb">¥2400 <span class="s16" style="font-weight:600;opacity:.85">/ 年</span></div>
-              ${on ? `<span class="s13 fb" style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.18);color:rgba(255,255,255,.95)">已开通，有效期至 ${vipExpiryText()}</span>` : ""}
+            <div class="v00-vip-sheet-body">
+              <div class="v00-vip-sec-title">会员服务内容</div>
+              <ol class="v00-vip-list">
+                ${benefitItems.map(([title, content], idx) => `
+                  <li class="v00-vip-li">
+                    <span class="v00-vip-num">${idx + 1}</span>
+                    <div class="v00-vip-li-text">
+                      <div class="v00-vip-li-title">${title}</div>
+                      <p class="v00-vip-li-desc">${content}</p>
+                      ${title === "支架保险理赔服务" ? `<button type="button" class="v00-vip-link" data-go="insurance-claim">查看理赔须知 ›</button>` : ""}
+                    </div>
+                  </li>`).join("")}
+              </ol>
             </div>
           </div>
-
-          ${benefitSections.map((sec) => `
-            <div class="vip-special-card mt16">
-              <div class="vip-special-head">
-                <div class="vip-special-icon">${sec.ico}</div>
-                <div class="grow">
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                    <h4 class="s19 fb" style="color:var(--blue);margin:0">${sec.title}</h4>
-                    <span class="vip-badge-pill">${sec.tag}</span>
-                  </div>
-                  <p class="s13 fm t-sec" style="margin:3px 0 0">${sec.subtitle}</p>
-                </div>
-              </div>
-              ${sec.subs.map(([badge, subTitle, detail], idx) => `
-                <div class="vip-sub-block ${idx === 0 ? "mt12" : "mt10"}">
-                  <div><span class="vip-sub-tag">${badge}</span></div>
-                  <div class="s15 fb" style="color:var(--blue);margin-top:6px;line-height:1.4">${subTitle}</div>
-                  <p class="s14 fm t-sec" style="margin:6px 0 0;line-height:1.55">${detail}</p>
-                  ${sec.title === "支架保险理赔服务" ? `
-                    <div style="margin-top:10px">
-                      <button type="button" data-go="insurance-claim" style="display:inline-flex;align-items:center;gap:5px;border:0;background:rgba(16,84,224,.09);color:var(--blue);padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit">${I.doc}<span>查看《理赔须知》 ›</span></button>
-                    </div>
-                  ` : ""}
-                </div>
-              `).join("")}
-            </div>
-          `).join("")}
-
-          <p class="s14 fm t-sec mt16 ta-c">本机演示开通，不会真实扣款。</p>
         </div>
-        <div class="px20" style="padding-top:10px;padding-bottom:28px">
-          ${on
-            ? `
-              <div style="display:flex;justify-content:center">
-                <button type="button" data-go="vip-terms" style="border:0;background:none;padding:4px 8px;color:var(--blue);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">查看《VIP 会员服务协议》 ›</button>
-              </div>`
-            : `
-              <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;flex-wrap:wrap">
-                <button type="button" data-act="toggleVipTerms" style="display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:2px 0;cursor:pointer;font-family:inherit;color:var(--sec);font-size:14px;font-weight:600">
-                  <span style="width:19px;height:19px;border-radius:6px;border:${S.vipTermsChecked ? "0" : "1.8px solid #94A3B8"};background:${S.vipTermsChecked ? "var(--blue)" : "#fff"};color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800">${S.vipTermsChecked ? "✓" : ""}</span>
-                  <span>我已阅读并同意</span>
-                </button>
-                <button type="button" data-go="vip-terms" style="border:0;background:none;padding:0;color:var(--blue);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">《VIP 会员服务协议》</button>
-              </div>
-              <button class="cta" data-act="askVip" type="button">立即开通</button>`}
+        <div class="v00-bottom-bar">
+          ${on ? `
+            <div class="ta-c mb10">
+              <button type="button" data-go="vip-terms" style="border:0;background:none;color:#6B7280;font-size:13.5px;font-weight:600;cursor:pointer">查看《VIP 会员服务协议》</button>
+            </div>
+            <button class="cta-ghost" data-act="restoreVip" type="button" style="color:#4B5563">取消订阅</button>
+          ` : `
+            <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px">
+              <button type="button" data-act="toggleVipTerms" style="display:inline-flex;align-items:center;gap:7px;border:0;background:none;cursor:pointer;color:#4B5563;font-size:13.5px;font-weight:500">
+                <span style="width:18px;height:18px;border-radius:50%;border:${S.vipTermsChecked ? "0" : "1.5px solid #9CA3AF"};background:${S.vipTermsChecked ? "#1677FF" : "#fff"};color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">${S.vipTermsChecked ? "✓" : ""}</span>
+                <span>我已阅读</span>
+              </button>
+              <button type="button" data-go="vip-terms" style="border:0;background:none;padding:0;color:#1677FF;font-size:13.5px;font-weight:700;cursor:pointer">《VIP 会员服务协议》</button>
+            </div>
+            <div class="v00-vip-split-cta">
+              <div class="v00-vip-split-price">¥ 2400/年</div>
+              <button class="v00-vip-split-btn" data-act="askVip" type="button">立即开通</button>
+            </div>
+          `}
         </div>
       </div>`;
     },
@@ -18748,160 +18926,89 @@
       const isVip = genHasVip();
       const curPerson = currentDemoPerson();
       const maskedPhone = curPerson.phone || "138****5678";
-      const myGuardians = myGuardiansList(curPerson.name);
-      const myWards = myWardsList(curPerson.name);
-      const curBmi = ((curPerson.weight || 70) / Math.pow((curPerson.height || 170) / 100, 2)).toFixed(1);
+      const curBmi = Math.round((curPerson.weight || 70) / Math.pow((curPerson.height || 170) / 100, 2));
       const otherUnread = (S.demoPeople || [])
         .filter((p) => p.name !== curPerson.name)
         .reduce((sum, p) => sum + pendingFamilyEventCountFor(p.name), 0);
-      const guardianRowsHTML = myGuardians.length ? myGuardians.map((b) => {
-        const needsMyConfirm = !b.confirmed && b.initiatedBy === "guardian";
-        const badgeText = b.confirmed ? "" : (needsMyConfirm ? "待我确认" : "待对方确认");
-        const badgeBg = needsMyConfirm ? "rgba(255,220,110,.28)" : "rgba(251,146,60,.32)";
-        const badgeColor = needsMyConfirm ? "#FFDC6E" : "#FED7AA";
-        return `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.08);margin-top:5px">
-            <div style="display:flex;align-items:center;gap:6px;min-width:0;flex:1">
-              <span style="font-size:14.5px;font-weight:700;color:#fff">${esc(b.guardianName)}</span>
-              <span style="font-size:11px;font-weight:600;color:rgba(255,255,255,.92);background:rgba(255,255,255,.18);padding:1.5px 6px;border-radius:999px">${esc(b.relation)}</span>
-              ${badgeText ? `<span style="font-size:10.5px;font-weight:700;color:${badgeColor};background:${badgeBg};padding:1.5px 6px;border-radius:999px">${badgeText}</span>` : ""}
-            </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-              ${needsMyConfirm ? `
-                <button type="button" data-act="acceptCareBond" data-id="${b.id}" style="border:0;background:#fff;color:var(--blue);font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;font-family:inherit">同意</button>
-                <button type="button" data-act="rejectCareBond" data-id="${b.id}" style="border:0;background:rgba(255,255,255,.18);color:#fff;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;font-family:inherit">不同意</button>
-              ` : `
-                <button type="button" data-act="askRemoveCareBond" data-id="${b.id}" style="border:0;background:rgba(255,255,255,.15);color:rgba(255,255,255,.88);font-size:11px;font-weight:600;padding:4px 8px;border-radius:999px;cursor:pointer;font-family:inherit">解除</button>
-              `}
-            </div>
-          </div>`;
-      }).join("") : "";
-      const wardRowsHTML = myWards.length ? myWards.map((b) => {
-        const needsMyConfirm = !b.confirmed && b.initiatedBy === "ward";
-        const badgeText = !b.confirmed ? (needsMyConfirm ? "待我确认" : "待对方确认") : "";
-        const badgeBg = needsMyConfirm ? "rgba(255,220,110,.28)" : "rgba(251,146,60,.32)";
-        const badgeColor = needsMyConfirm ? "#FFDC6E" : "#FED7AA";
-        return `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.08);margin-top:5px">
-            <div style="display:flex;align-items:center;gap:6px;min-width:0;flex:1">
-              <span style="font-size:14.5px;font-weight:700;color:#fff">${esc(b.wardName)}</span>
-              <span style="font-size:11px;font-weight:600;color:rgba(255,255,255,.92);background:rgba(255,255,255,.18);padding:1.5px 6px;border-radius:999px">${esc(b.relation)}</span>
-              ${badgeText ? `<span style="font-size:10.5px;font-weight:700;color:${badgeColor};background:${badgeBg};padding:1.5px 6px;border-radius:999px">${badgeText}</span>` : ""}
-            </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-              ${needsMyConfirm ? `
-                <button type="button" data-act="acceptCareBond" data-id="${b.id}" style="border:0;background:#fff;color:var(--blue);font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;font-family:inherit">同意</button>
-                <button type="button" data-act="rejectCareBond" data-id="${b.id}" style="border:0;background:rgba(255,255,255,.18);color:#fff;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;font-family:inherit">不同意</button>
-              ` : `
-                <button type="button" data-act="askRemoveCareBond" data-id="${b.id}" style="border:0;background:rgba(255,255,255,.15);color:rgba(255,255,255,.88);font-size:11px;font-weight:600;padding:4px 8px;border-radius:999px;cursor:pointer;font-family:inherit">解除</button>
-              `}
-            </div>
-          </div>`;
-      }).join("") : "";
-      const embeddedCareSectionHTML = "";
-      const vipTitle = isVip ? "VIP 专属全维守护中" : "开通 VIP 享全维守护";
-      const vipSub = isVip ? `有效期至 ${vipExpiryText()}` : "¥2400 / 年 · 全家同享";
-      const vipBtn = isVip ? "已购买 ›" : "购买 ›";
-      return `<div class="page">
-        ${navBar(cap(I.chevL, "返回"), "个人中心",
-          `<button class="cap" data-act="openDemoPersonSheet" type="button" title="切换测试身份（当前使用App的主角）">测试身份：${esc(curPerson.name)} ▾${otherUnread > 0 ? `<span style="margin-left:3px;padding:0 5px;border-radius:999px;background:#EF4444;color:#fff;font-size:10px;font-weight:800">${otherUnread}</span>` : ""}</button>`)}
-        <div class="scroll px20" style="padding-top:8px">
-          <div class="hero">
-            <div class="pointer" data-go="health-record" role="button" style="cursor:pointer">
-              <div class="hero-top">
-                <div class="avatar">${esc(curPerson.name.slice(0, 1))}</div>
-                <div style="min-width:0">
-                  <div style="display:flex;align-items:center;gap:6px;white-space:nowrap">
-                    <span class="s18 fb">${esc(curPerson.name)}</span>
-                    ${isVip
-                      ? `<span class="vip-badge-pill" style="color:#FFDC6E;background:rgba(255,255,255,.24)">${I.crown} VIP</span>`
-                      : (genIsV01() ? `<span class="vip-badge-pill" style="color:rgba(255,255,255,.95);background:rgba(255,255,255,.22)">免费用户</span>` : "")}
-                  </div>
-                  <div style="display:flex;align-items:center;gap:6px;margin-top:5px;white-space:nowrap">
-                    <span style="font-size:12px;font-weight:600;color:rgba(255,255,255,.92);background:rgba(255,255,255,.18);padding:2.5px 8px;border-radius:999px">${esc(curPerson.gender)}</span>
-                    <span style="font-size:12px;font-weight:600;color:rgba(255,255,255,.92);background:rgba(255,255,255,.18);padding:2.5px 8px;border-radius:999px">我</span>
-                  </div>
-                </div>
-                <button class="view-cap" data-go="health-record" type="button">查看档案</button>
+      const vipLockTail = isVip ? "" : `<span style="color:#9CA3AF;font-size:13px;margin-right:2px">开通vip展示</span>`;
+      const famCount = (myGuardiansList(curPerson.name).length + myWardsList(curPerson.name).length) || 2;
+      return `<div class="page v00-profile-page">
+        ${navBar(
+          v00Back("back"),
+          `<button class="cap" data-act="openDemoPersonSheet" type="button" style="min-height:30px;padding:4px 10px;font-size:12.5px">身份：${esc(curPerson.name)} ▾${otherUnread > 0 ? `<span style="margin-left:3px;padding:0 5px;border-radius:999px;background:#EF4444;color:#fff;font-size:10px;font-weight:800">${otherUnread}</span>` : ""}</button>`,
+          `<button class="cap" data-go="health-record" type="button">${I.medCase}健康档案</button>`
+        )}
+        <div class="scroll px16 grow" style="padding-top:4px;padding-bottom:34px">
+          <div class="v00-prof-head">
+            <img class="v00-prof-avatar" src="${A.v00.avatar3d}" alt="${esc(curPerson.name)}" />
+            <div style="min-width:0">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="s22 fb" style="color:#111827">${esc(curPerson.name)}</span>
+                ${isVip ? `<span class="v00-vip-skew">✓ VIP</span>` : ""}
               </div>
-              <div class="frost"></div>
-              <div class="metrics">
-                <div><span>年龄</span><b>${curPerson.age || 58}</b></div>
-                <div><span>身高</span><b>${curPerson.height || 170}</b></div>
-                <div><span>体重</span><b>${curPerson.weight || 70}</b></div>
-                <div><span>BMI</span><b>${curBmi}</b></div>
-              </div>
+              <div class="s14 t-sec mt4">本人 ｜ ${esc(curPerson.gender)}</div>
             </div>
-            ${embeddedCareSectionHTML}
-            <div class="frost" style="margin-top:12px;margin-bottom:12px"></div>
-            <div class="hero-vip-row" data-go="vip" role="button" style="cursor:pointer">
-              <div class="hero-crown-circle">${I.crown}</div>
-              <div style="min-width:0;flex:1">
-                <div class="s18 fb" style="color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${vipTitle}</div>
-                <div class="s14 fsb" style="color:${isVip ? "rgba(255,255,255,.88)" : "#FFE282"};margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${vipSub}</div>
-              </div>
-              <button class="view-cap ${isVip ? "vip-bought" : ""}" data-go="vip" type="button">${vipBtn}</button>
-            </div>
-            ${isVip ? `
-            <div class="hero-capsules-grid">
-              ${[
-                [I.steth, "哈宝医生"],
-                [I.shieldCheck, "支架保险"],
-                [I.two, "家属共管"],
-                [I.clock, "照护记录"],
-              ].map(([ico, txt]) => `
-                <button class="hero-benefit-capsule active" data-go="vip" type="button">
-                  ${ico}<span>${txt}</span>
-                </button>
-              `).join("")}
-            </div>` : ""}
+            <button class="v00-prof-edit" data-go="patient-edit" type="button">${I.pencil}<span>编辑</span></button>
           </div>
-          <div class="list-island mt16">
-            ${[
-              ["activity", I.clock, "操作记录", (() => { const latest = opVisibleOps()[0]; return latest ? opHeadlineHTML(latest) : "还没有记录"; })()],
-              ["family-add", I.personPlus, "添加家属", familyAddCaptionFor(curPerson.name)],
-            ].map(([id, ico, t, s]) => vipFeatureRowHTML(id, ico, t, s)).join("")}
-            <button class="list-row base-feature-row" data-go="family" type="button">
-              <div class="well neutral-well" style="position:relative">
-                ${I.two}
-                ${hasUnseenFamilyRedDotFor(curPerson.name) ? `<span style="position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#FF4048;border:1.8px solid #fff"></span>` : ""}
-              </div>
-              <div class="grow"><h4 class="neutral-title">家属管理</h4><p>${familyManageCaptionFor(curPerson.name)}</p></div>
-              ${hasUnseenFamilyRedDotFor(curPerson.name) ? `<span style="width:9px;height:9px;border-radius:50%;background:#FF4048;box-shadow:0 2px 4px rgba(255,64,72,.30);margin-right:4px"></span>` : ""}
-              <span class="neutral-chev">${I.chevR}</span>
+          <div class="v00-prof-metrics">
+            <div><span>年龄</span><b>${curPerson.age || 58}</b></div>
+            <div><span>身高(cm)</span><b>${curPerson.height || 178}</b></div>
+            <div><span>体重(kg)</span><b>${curPerson.weight || 80}</b></div>
+            <div><span>BMI</span><b>${curBmi}</b></div>
+          </div>
+          <div class="v00-vip-banner" data-go="vip" role="button">
+            <img src="${A.v00.vipShield}" alt="" />
+            <div class="grow" style="min-width:0">
+              <div class="s16 fb">${isVip ? "VIP 专属全维守护中" : "开通 VIP 享全维守护"}</div>
+              <div class="s12 mt2" style="opacity:.88">${isVip ? `有效期至 ${vipExpiryText()}` : "¥2400 / 年 · 全家同享"}</div>
+            </div>
+            ${isVip
+              ? `<span class="s13 fb" style="opacity:.95">已开通 ›</span>`
+              : `<button class="v00-vip-open-pill" data-go="vip" type="button">立即开通</button>`}
+          </div>
+
+          <div class="v00-prof-group">
+            <button class="v00-prof-row" data-go="activity" type="button">
+              <span class="v00-prof-ico">${I.sparkle}</span><h4>操作记录</h4>
+              <span class="v00-prof-tail">${vipLockTail}${I.chevR}</span>
             </button>
-            <button class="list-row base-feature-row" data-go="notify" type="button">
-              <div class="well neutral-well">${I.bell}</div>
-              <div class="grow"><h4 class="neutral-title">打卡通知</h4><p>${notifyCaption()}</p></div>
-              <span class="neutral-chev">${I.chevR}</span>
+            <button class="v00-prof-row" data-go="family-add" type="button">
+              <span class="v00-prof-ico">${I.personPlus}</span><h4>添加家属</h4>
+              <span class="v00-prof-tail">${vipLockTail}${I.chevR}</span>
+            </button>
+            <button class="v00-prof-row" data-go="family" type="button">
+              <span class="v00-prof-ico">${I.two}</span><h4>家属管理</h4>
+              <span class="v00-prof-tail"><span>已绑定${famCount}人</span>${I.chevR}</span>
+            </button>
+            <button class="v00-prof-row" data-go="notify" type="button">
+              <span class="v00-prof-ico">${I.bell}</span><h4>打卡通知</h4>
+              <span class="v00-prof-tail">${I.chevR}</span>
             </button>
           </div>
-          <div class="list-island mt16">
-            <button class="list-row base-feature-row" data-go="change-phone" type="button" style="padding-top:11px;padding-bottom:11px">
-              <div class="well neutral-well" style="width:40px;height:40px">${I.phone}</div>
-              <div class="grow"><h4 class="neutral-title">更换手机号</h4></div>
-              <span style="font-size:14.5px;font-weight:600;color:var(--sec);margin-right:4px;font-variant-numeric:tabular-nums">${esc(maskedPhone)}</span>
-              <span class="neutral-chev">${I.chevR}</span>
+
+          <div class="v00-prof-group">
+            <button class="v00-prof-row" data-go="change-phone" type="button">
+              <span class="v00-prof-ico">${I.phone}</span><h4>更换手机号</h4>
+              <span class="v00-prof-tail"><span>${esc(maskedPhone)}</span>${I.chevR}</span>
             </button>
-            <button class="list-row base-feature-row" data-go="support" type="button" style="padding-top:11px;padding-bottom:11px">
-              <div class="well neutral-well" style="width:40px;height:40px">${I.chat}</div>
-              <div class="grow"><h4 class="neutral-title">联系客服</h4></div>
-              <span class="neutral-chev">${I.chevR}</span>
+            <button class="v00-prof-row" data-go="support" type="button">
+              <span class="v00-prof-ico">${I.chat}</span><h4>联系客服</h4>
+              <span class="v00-prof-tail">${I.chevR}</span>
             </button>
-            <button class="list-row base-feature-row" data-go="privacy-center" type="button" style="padding-top:11px;padding-bottom:11px">
-              <div class="well neutral-well" style="width:40px;height:40px">${I.shieldCheck}</div>
-              <div class="grow"><h4 class="neutral-title">隐私管理</h4></div>
-              <span class="neutral-chev">${I.chevR}</span>
+            <button class="v00-prof-row" data-go="privacy-center" type="button">
+              <span class="v00-prof-ico">${I.shieldCheck}</span><h4>隐私管理</h4>
+              <span class="v00-prof-tail">${I.chevR}</span>
             </button>
-            <button class="list-row base-feature-row" data-go="about" type="button" style="padding-top:11px;padding-bottom:11px">
-              <div class="well neutral-well" style="width:40px;height:40px">${I.info}</div>
-              <div class="grow"><h4 class="neutral-title">关于我们</h4></div>
-              <span style="font-size:14.5px;font-weight:600;color:var(--sec);margin-right:4px;font-variant-numeric:tabular-nums">V0.1.0</span>
-              <span class="neutral-chev">${I.chevR}</span>
+            <button class="v00-prof-row" data-go="about" type="button">
+              <span class="v00-prof-ico">${I.info}</span><h4>关于我们</h4>
+              <span class="v00-prof-tail"><span>V0.1.0</span>${I.chevR}</span>
             </button>
           </div>
-          <button class="cta-ghost mt16" data-act="logout" type="button">退出登录</button>
-          <button class="w100" style="border:0;background:none;color:#828EA5;padding:12px 12px 24px;font-size:16px;cursor:pointer" data-act="unregister" type="button">注销账号</button>
+
+          <button class="cta-ghost v00-danger mt12" style="height:46px;min-height:46px" data-act="logout" type="button">退出登录</button>
+          <div class="ta-c" style="padding:8px 0 6px">
+            <button style="border:0;background:none;color:#9CA3AF;padding:6px 16px;font-size:14px;cursor:pointer" data-act="unregister" type="button">注销账号</button>
+          </div>
         </div>
       </div>`;
     },
@@ -18912,28 +19019,23 @@
       const draft = S.changePhoneDraft || { phone: "", code: "", cd: 0 };
       return `
       <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "更换手机号")}
-        <div class="scroll px20" style="padding-top:12px;padding-bottom:32px;display:flex;flex-direction:column;gap:16px">
-          <div style="padding:13px 16px;border-radius:16px;background:rgba(16,84,224,.07);display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <div style="display:flex;align-items:center;gap:8px;color:var(--blue);font-size:16px;font-weight:800">
-              ${I.phone}<span>当前绑定 ${esc(masked)}</span>
-            </div>
-            <span style="font-size:13px;font-weight:600;color:var(--sec)">档案与 VIP 不变</span>
+        ${navBar(v00Back("back"), "更换手机号")}
+        <div class="scroll px20" style="padding-top:20px;padding-bottom:32px;display:flex;flex-direction:column;gap:16px">
+          <div>
+            <h2 class="s24 fb" style="color:#111827">输入新的手机号</h2>
+            <p class="s13 t-sec mt6">当前绑定手机号：${esc(masked)} · 更换后档案与 VIP 不变</p>
           </div>
-          <div class="island-card" style="padding:18px;border-radius:20px;display:flex;flex-direction:column;gap:14px">
-            <div>
-              <div style="font-size:15px;font-weight:700;color:var(--blue);margin-bottom:8px">新手机号</div>
-              <input name="newPhone" type="tel" maxlength="11" placeholder="请输入 11 位新手机号" value="${esc(draft.phone || "")}" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,11)" style="width:100%;height:50px;padding:0 14px;border-radius:14px;border:1.4px solid rgba(16,84,224,.16);background:#F8FAFC;font-size:18px;font-weight:600;color:var(--blue);font-family:inherit;box-sizing:border-box" />
+          <div class="v00-edit-list" style="padding:6px 16px">
+            <div class="v00-edit-row">
+              <span class="lbl" style="color:#111827">+86</span>
+              <input name="newPhone" type="tel" maxlength="11" placeholder="请输入手机号" value="${esc(draft.phone || "")}" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,11)" style="text-align:left;padding-left:10px" />
             </div>
-            <div>
-              <div style="font-size:15px;font-weight:700;color:var(--blue);margin-bottom:8px">短信验证码</div>
-              <div style="display:flex;gap:10px">
-                <input name="newPhoneCode" type="tel" maxlength="6" placeholder="6 位验证码" value="${esc(draft.code || "")}" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,6)" style="flex:1;min-width:0;height:50px;padding:0 14px;border-radius:14px;border:1.4px solid rgba(16,84,224,.16);background:#F8FAFC;font-size:18px;font-weight:600;color:var(--blue);font-family:inherit;box-sizing:border-box" />
-                <button type="button" data-act="sendChangePhoneCode" style="height:50px;padding:0 15px;border-radius:14px;border:0;background:rgba(16,84,224,.10);color:var(--blue);font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit">${draft.cd > 0 ? "重新获取" : "获取验证码"}</button>
-              </div>
+            <div class="v00-edit-row">
+              <input name="newPhoneCode" type="tel" maxlength="6" placeholder="请输入 6 位验证码" value="${esc(draft.code || "")}" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,6)" style="text-align:left" />
+              <button class="v00-code-btn" type="button" data-act="sendChangePhoneCode">${draft.cd > 0 ? "重新获取" : "获取短信验证码"}</button>
             </div>
           </div>
-          <button class="cta" data-act="confirmChangePhone" type="button">确认更换</button>
+          <button class="cta mt8" data-act="confirmChangePhone" type="button">确认更换</button>
         </div>
       </div>`;
     },
@@ -19007,7 +19109,7 @@
             </button>
             <button class="list-row base-feature-row" data-go="privacy" type="button" style="padding-top:11px;padding-bottom:11px">
               <div class="well neutral-well" style="width:40px;height:40px">${I.shieldCheck}</div>
-              <div class="grow"><h4 class="neutral-title">隐私协议</h4></div>
+              <div class="grow"><h4 class="neutral-title">隐私政策</h4></div>
               <span class="neutral-chev">${I.chevR}</span>
             </button>
           </div>
@@ -19041,60 +19143,28 @@
 
     "info-collected": () => {
       const curP = currentDemoPerson();
-      const basePhotos = (ARCHIVE_DEMO?.baseline?.groups || []).reduce((n, g) => n + (g.pages || 0), 0);
-      const revPhotos = (ARCHIVE_DEMO?.review?.groups || []).reduce((n, g) => n + (g.pages || 0), 0);
-      const totalPhotos = basePhotos + revPhotos;
-      const taskCount = (SEED || []).length;
-      return `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "个人信息收集清单")}
-        <div class="scroll px20" style="padding-top:12px;padding-bottom:32px;display:flex;flex-direction:column;gap:12px">
-          ${[
-            ["手机号码", `已收集：${curP.phone || "138****5678"}`, "用途：账号登录、短信验证与家属绑定识别"],
-            ["基本健康资料", `已填写：${curP.name} · ${curP.gender} · ${curP.age || 58}岁 · ${curP.height || 170}cm / ${curP.weight || 70}kg`, "用途：计算 BMI、展示档案与制定康复日程"],
-            ["日常监测记录", `生效计划 ${taskCount} 项 · 含血压心率、散步与随访记录`, "用途：生成体征趋势、记录康复完成进度"],
-            ["病历与复查照片", totalPhotos > 0 ? `已归档 ${totalPhotos} 张图片` : "暂未上传图片", "用途：识别用药复查医嘱、建立个人病历档案"],
-          ].map(([title, val, usage]) => `
-            <div class="island-card" style="padding:16px;border-radius:18px">
-              <div style="font-size:17px;font-weight:800;color:#1E293B">${title}</div>
-              <div style="font-size:14.5px;font-weight:700;color:var(--blue);margin-top:6px">${esc(val)}</div>
-              <div style="font-size:13.5px;color:var(--sec);margin-top:5px">${usage}</div>
-            </div>
-          `).join("")}
-        </div>
-      </div>`;
+      const phone = esc(curP.phone || "138****5678");
+      return v00LegalDocPage("个人信息收集清单", "个人信息收集清单", [
+        ["一、收集信息", `手机号码：${phone}（仅收集您的绑定手机号）。`],
+        ["二、使用目的", "用于账号注册登录、短信验证码校验及打卡提醒短信发送。"],
+        ["三、收集方式", "在您主动输入手机号、换绑或注销账号验证时由您本人填写提供。"],
+      ]);
     },
 
-    "third-party": () => `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "第三方信息共享清单")}
-        <div class="scroll px20" style="padding-top:12px;padding-bottom:32px;display:flex;flex-direction:column;gap:12px">
-          <div style="font-size:13.5px;color:var(--sec);padding:0 4px">我们不会出售您的健康数据，仅在以下功能按需调用：</div>
-          ${[
-            ["短信验证码服务", "信息：手机号码", "用途：登录、换号与注销时发送验证码"],
-            ["病历文字识别", "信息：主动上传的病历图片", "用途：识别出院用药与复查时间，识别后不留存"],
-            ["语音转文字", "信息：按住说话时的语音片段", "用途：在哈宝医生将语音实时转为文字"],
-            ["地图与运动定位", "信息：户外散步期间的位置", "用途：计算步行距离并绘制散步路线"],
-            ["系统消息推送", "信息：设备推送标识", "用途：按计划时间下发吃药、测血压提醒"],
-            ["中国人民保险理赔（按需）", "信息：身份与住院材料（仅报案时）", "用途：平时不共享，仅在本人主动申请支架理赔时核验"],
-          ].map(([name, fields, purpose]) => `
-            <div class="island-card" style="padding:16px;border-radius:18px">
-              <div style="font-size:17px;font-weight:800;color:#1E293B">${name}</div>
-              <div style="font-size:14px;font-weight:700;color:var(--blue);margin-top:6px">${fields}</div>
-              <div style="font-size:13.5px;color:var(--sec);margin-top:5px">${purpose}</div>
-            </div>
-          `).join("")}
-        </div>
-      </div>`,
+    "third-party": () => v00LegalDocPage("第三方信息共享清单", "第三方信息共享清单", [
+      ["一、共享对象", "第三方短信服务商。"],
+      ["二、共享信息", "仅共享您的手机号码，不涉及其他个人健康或病历信息。"],
+      ["三、使用场景", "仅在发送登录、换绑、注销验证码以及您开启打卡短信提醒后按时下发提醒时调用。"],
+    ]),
 
     about: () => `
       <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "关于我们")}
-        <div class="scroll px20" style="padding-top:16px;padding-bottom:32px;display:flex;flex-direction:column;gap:20px">
+        ${navBar(v00Back("back"), "关于我们")}
+        <div class="scroll px16" style="padding-top:18px;padding-bottom:36px;display:flex;flex-direction:column;gap:20px">
           <div style="text-align:center;padding-top:8px">
-            <img src="assets/brand_logo.png" alt="哈宝" style="width:72px;height:72px;border-radius:18px;box-shadow:0 6px 18px rgba(16,84,224,.16)" />
-            <div style="font-size:23px;font-weight:800;color:var(--blue);margin-top:10px">哈宝</div>
-            <div style="font-size:14px;font-weight:600;color:var(--sec);margin-top:4px;font-variant-numeric:tabular-nums">版本 V0.1.0</div>
+            <img src="${A.v00.appIconHi}" alt="哈宝" style="width:76px;height:76px;border-radius:18px;box-shadow:0 8px 20px rgba(22,119,255,.18)" />
+            <div style="font-size:22px;font-weight:800;color:#111827;margin-top:10px">哈宝</div>
+            <div style="font-size:13.5px;font-weight:600;color:#6B7280;margin-top:4px;font-variant-numeric:tabular-nums">版本 V0.1.0</div>
           </div>
 
           <div class="list-island">
@@ -19122,57 +19192,19 @@
         </div>
       </div>`,
 
-    "vip-terms": () => `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "VIP 会员服务协议")}
-        <div class="scroll px20" style="padding-top:12px;padding-bottom:32px;display:flex;flex-direction:column;gap:16px">
-          <div style="padding:18px;border-radius:20px;background:rgba(16,84,224,.07)">
-            <div style="display:flex;align-items:center;gap:8px;color:var(--blue);font-size:20px;font-weight:800">
-              ${I.crown}<span>哈宝 VIP 会员服务协议</span>
-            </div>
-            <div style="font-size:13px;font-weight:600;color:var(--sec);margin-top:6px">生效日期：2026年11月11日（适用端：iOS 与 Android 通用）</div>
-            <div style="font-size:15px;font-weight:500;color:#1E293B;line-height:1.55;margin-top:8px">感谢您选择哈宝 VIP 院外康复管理会员服务。开通前请仔细阅读本协议关于服务内容、收费标准、按年一次性开通周期及数据保留规则的说明。</div>
-          </div>
-          ${[
-            ["一、收费标准与服务周期", "¥2400 / 年（按年一次性开通，不自动扣费）", "哈宝 VIP 会员服务费为人民币 2400 元 / 年，自开通成功之日起算，有效期为 365 天。本服务为固定年包，不设连续包年或自动扣费续订，到期后您可根据康复需要自主决定是否续期。"],
-            ["二、四项核心会员权益", "哈宝医生、支架保险、家属共管及操作记录", "开通有效期内，患者档案享有：① 哈宝医生专属服务（心内科与多学科康复团队全年不限次在线问诊与 7 天一期康复方案指导）；② 支架保险理赔服务（符合条件的支架术后用户享中国人民保险再狭窄介入自费报销与住院津贴）；③ 最多绑定 5 位守护家属多端协同；④ 全流程照护操作留痕。"],
-            ["三、家庭共享与权益归属", "随患者康复档案生效，守护家属免重复付费", "VIP 会员权益绑定在开通患者的康复档案上，经双向确认绑定的守护家属在看护该患者时，可直接协同使用家属共管、哈宝医生咨询与操作记录核对，无需单独重复购买。"],
-            ["四、恢复购买、服务到期与数据保留", "支持跨设备恢复购买，个人健康档案永久留存", "1. 恢复购买：更换设备或重装应用后，您可在「VIP 会员」页右上角点击「恢复购买」找回有效期内权益。<br>2. 服务到期与数据保留：会员到期后，VIP 专属功能将重新上锁，但您已建立的健康档案、康复计划、病历照片与历史记录仍完好保留在账号下。如有订单疑问请致电 400-1666-199。"],
-          ].map(([badge, title, body]) => `
-            <div class="island-card" style="padding:18px;border-radius:20px">
-              <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(16,84,224,.10);color:var(--blue);font-size:12.5px;font-weight:700">${badge}</span>
-              <div style="font-size:18px;font-weight:800;color:#1E293B;margin-top:10px">${title}</div>
-              <div style="font-size:15px;color:#334155;line-height:1.62;margin-top:8px">${body}</div>
-            </div>
-          `).join("")}
-        </div>
-      </div>`,
+    "vip-terms": () => v00LegalDocPage("VIP会员服务协议", "哈宝VIP会员服务协议", [
+      ["一、费用与周期", "哈宝 VIP 为按年一次性开通服务，收费标准以购买页展示为准，不支持自动续费或自动扣款。"],
+      ["二、会员权益", "有效期内可使用哈宝医生咨询、家属协同管理及保单协办等对应会员功能，具体以页面说明为准。"],
+      ["三、到期说明", "会员到期后专属权益自动停止，您已保存的健康档案与历史记录仍会保留，可按需再次开通。"],
+      ["四、联系我们", "如对订单或服务有疑问，请致电客服热线 400-1666-199。"],
+    ]),
 
-    "insurance-claim": () => `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "理赔须知")}
-        <div class="scroll px20" style="padding-top:12px;padding-bottom:32px;display:flex;flex-direction:column;gap:16px">
-          <div style="padding:18px;border-radius:20px;background:rgba(16,84,224,.07)">
-            <div style="display:flex;align-items:center;gap:8px;color:var(--blue);font-size:20px;font-weight:800">
-              ${I.shieldCheck}<span>支架保险理赔须知</span>
-            </div>
-            <div style="font-size:13px;font-weight:600;color:var(--sec);margin-top:6px">承保机构：中国人民保险（PICC） · 适用哈宝 2400元/年 支架术后管理客户</div>
-            <div style="font-size:15px;font-weight:500;color:#1E293B;line-height:1.55;margin-top:8px">为减轻冠脉支架术后患者院外康复期间的后顾之忧，哈瑞特医疗联合中国人民保险为符合条件的 VIP 会员提供专属再狭窄保障服务。</div>
-          </div>
-          ${[
-            ["一、保障对象与生效范围", "限购买 2400 元/年院外管理包的支架术后客户", "本保障仅面向冠脉支架植入术后、在服务有效期内纳入哈瑞特医疗院外康复管理的 VIP 会员。保障针对本次入组所对应的新植入冠脉支架，既往历史老支架不在本次再狭窄赔付范围内。"],
-            ["二、赔付标准", "最高 2 万元/次再梗介入补助 + 100 元/天住院津贴", "1. 支架内再狭窄介入补助：管理有效期内，若新植入支架发生支架内再狭窄并需再次接受冠脉介入治疗，经医保结算后的个人自费部分由中国人民保险予以报销，单次最高 20,000 元，保障期内不限次数。<br>2. 住院津贴：因上述约定情形住院治疗期间，享 100 元/天住院津贴补助。"],
-            ["三、理赔申请流程与所需材料", "400 专员全程协办，材料齐全快速审核", "如发生约定理赔情形，请及时致电哈宝客服热线 400-1666-199 报案，理赔专员将协助您准备并提交：① 被保险人有效身份证件与收款银行卡；② 首次支架植入出院记录及手术记录；③ 本次再狭窄住院病历、冠脉造影/介入手术报告；④ 医院正式医疗费用发票与医保结算分割单。"],
-            ["四、重要提示与除外说明", "依保单条款核定，非保险销售误导声明", "哈宝提供院外健康管理与理赔材料协办支持，具体保险责任、等待期、免赔细节及除外责任（如未遵医嘱擅自停用抗血小板药物、非约定支架病变等）均以中国人民保险正式保单条款为准。"],
-          ].map(([badge, title, body]) => `
-            <div class="island-card" style="padding:18px;border-radius:20px">
-              <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(16,84,224,.10);color:var(--blue);font-size:12.5px;font-weight:700">${badge}</span>
-              <div style="font-size:18px;font-weight:800;color:#1E293B;margin-top:10px">${title}</div>
-              <div style="font-size:15px;color:#334155;line-height:1.62;margin-top:8px">${body}</div>
-            </div>
-          `).join("")}
-        </div>
-      </div>`,
+    "insurance-claim": () => v00LegalDocPage("支架保险理赔须知", "支架保险理赔须知", [
+      ["一、适用范围", "本须知适用于服务有效期内符合条件的冠脉支架术后 VIP 会员，具体保障责任以正式保单条款为准。"],
+      ["二、理赔申请", "发生约定理赔情形后，请及时拨打客服热线 400-1666-199 报案并由专员协助提交审核。"],
+      ["三、常见材料", "需准备本人身份证件、首次支架植入出院与手术记录、本次就诊病历及医疗费用发票等资料。"],
+      ["四、免责提示", "涉及未遵医嘱停药或非保单约定范围等情形不在赔付范围内，具体以正式保单条款为准。"],
+    ]),
 
     "unregister-verify": () => {
       const curP = currentDemoPerson();
@@ -19181,146 +19213,88 @@
       const ready = code.replace(/\D/g, "").length === 6;
       return `
       <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "注销账号")}
-        <div class="scroll px20" style="padding-top:12px;padding-bottom:32px;display:flex;flex-direction:column;gap:16px">
-          <div style="padding:18px;border-radius:20px;background:#FEF2F2;border:1px solid rgba(239,68,68,.24)">
-            <div style="display:flex;align-items:center;gap:8px;color:#D93838;font-size:17px;font-weight:800">
-              ${I.warn}<span>注销后不可恢复，将执行：</span>
-            </div>
-            <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:700;color:#334155">
+        ${navBar(v00Back("back"), "注销账号")}
+        <div class="scroll px20" style="padding-top:20px;padding-bottom:32px;display:flex;flex-direction:column;gap:16px">
+          <div class="ta-c">
+            <img src="${A.v00.warnRed3d}" width="64" height="64" style="object-fit:contain" alt="" />
+            <div class="s17 fb mt12" style="color:#111827">将 ${esc(masked)} 所绑定的账号注销</div>
+          </div>
+          <div class="v00-unreg-box">
+            <div class="s14 fb" style="color:#E11D48">注销后不可恢复，将执行：</div>
+            <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:#4B5563">
               <div>• 清空个人档案、病历照片与全部计划</div>
               <div>• 清空血压心率、散步、随访与问诊记录</div>
-              <div>• 解除家属与硬件绑定，VIP 权益作废</div>
+              <div>• 解除家属绑定，VIP 权益作废</div>
             </div>
           </div>
-
-          <div class="island-card" style="padding:18px;border-radius:20px;display:flex;flex-direction:column;gap:12px">
-            <div style="font-size:16.5px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums">验证手机号 ${esc(masked)}</div>
-            <div style="display:flex;gap:10px">
-              <input name="delCode" type="tel" maxlength="6" placeholder="6 位短信验证码" value="${esc(code)}" data-act="syncDeleteCode" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,6);document.getElementById('btn-confirm-del').disabled=this.value.length!==6;document.getElementById('btn-confirm-del').style.background=this.value.length===6?'#DC3838':'rgba(220,56,56,.32)';document.getElementById('btn-confirm-del').style.cursor=this.value.length===6?'pointer':'not-allowed'" style="flex:1;min-width:0;height:50px;padding:0 14px;border-radius:14px;border:1.4px solid rgba(16,84,224,.16);background:#F8FAFC;font-size:18px;font-weight:600;color:var(--blue);font-family:inherit;box-sizing:border-box" />
-              <button type="button" data-act="sendDeleteCode" style="height:50px;padding:0 15px;border-radius:14px;border:0;background:rgba(16,84,224,.10);color:var(--blue);font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit">${S.deleteVerifyCd > 0 ? "重新获取" : "获取验证码"}</button>
-            </div>
+          <div class="v00-login-card">
+            <input name="delCode" type="tel" maxlength="6" placeholder="请输入 6 位短信验证码" value="${esc(code)}" data-act="syncDeleteCode" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,6);var b=document.getElementById('btn-confirm-del');b.disabled=this.value.length!==6;" />
+            <button class="v00-code-btn" type="button" data-act="sendDeleteCode">${S.deleteVerifyCd > 0 ? "重新获取" : "获取验证码"}</button>
           </div>
-
-          <div style="display:flex;gap:12px">
-            <button type="button" class="cta-ghost" style="flex:1;border-radius:16px" data-act="back">取消</button>
-            <button id="btn-confirm-del" type="button" data-act="confirmDeleteAccount" ${ready ? "" : "disabled"} style="flex:1;height:54px;border-radius:16px;border:0;background:${ready ? "#DC3838" : "rgba(220,56,56,.32)"};color:#fff;font-size:18px;font-weight:800;cursor:${ready ? "pointer" : "not-allowed"};font-family:inherit">确认注销</button>
-          </div>
+          <button id="btn-confirm-del" class="v00-unreg-cta mt6" type="button" data-act="confirmDeleteAccount" ${ready ? "" : "disabled"}>注销</button>
         </div>
       </div>`;
     },
 
-    privacy: () => `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "隐私协议")}
-        <div class="scroll px20" style="padding-top:12px;padding-bottom:32px;display:flex;flex-direction:column;gap:16px">
-          <div style="padding:18px;border-radius:20px;background:rgba(16,84,224,.07)">
-            <div style="display:flex;align-items:center;gap:8px;color:var(--blue);font-size:20px;font-weight:800">
-              ${I.shieldCheck}<span>哈宝隐私保护政策</span>
-            </div>
-            <div style="font-size:13px;font-weight:600;color:var(--sec);margin-top:6px">生效日期：2026年10月29日 · 适用端：iOS / Android 通用</div>
-            <div style="font-size:15px;font-weight:500;color:#1E293B;line-height:1.55;margin-top:8px">哈宝深知个人健康与医疗信息对您的重要性。我们严格遵循《个人信息保护法》及 iOS App Store、Android 各大应用商店隐私合规标准，采用「最小必要、本地优先、全程加密、按需授权」原则保护您的个人信息。</div>
-          </div>
-          ${[
-            ["一、收集与使用", "我们如何收集和使用您的信息", "1. 账号注册与身份识别：当您注册或登录哈宝时，我们需要收集您的手机号码及短信验证码，用于创建账号、识别患者本人或守护家属身份。<br>2. 康复档案与日常监测：为向您提供个性化的康复计划、血压心率趋势分析与身体报告管理，您可自主填写姓名、性别、出生日期、身高、体重，以及录入血压、心率、散步记录和随访问卷。<br>3. 病历与报告识别（OCR）：当您使用「拍照上传病历/复查报告」功能时，我们会根据您的主动上传，解析出院诊断、用药医嘱与复查时间，帮您一键生成提醒计划。"],
-            ["二、设备权限（iOS & Android 通用）", "系统权限调用遵循「用时方申请」原则", "在您同意本隐私政策时，我们不会提前索取任何系统敏感权限；仅在您实际触发对应功能时，才会向系统发起动态权限申请，且拒绝授权不影响其他功能正常使用：<br>• 相机与相册权限：仅在您拍摄或从相册导入出院记录、检查化验单及在哈宝医生发送图片时调用。<br>• 位置权限：仅在您开启「户外散步」记录 GPS 轨迹路线与地图定位时调用。<br>• 运动与健身权限：仅在您开启「户外散步」统计步数与距离时调用。<br>• 麦克风与语音识别权限：仅在您于「哈宝医生」按住说话语音提问时调用。<br>• 通知推送权限：用于向您及已绑定的守护人/被守护人发送服药、测血压、复查与打卡提醒。"],
-            ["三、存储、加密与家属共享", "数据安全保护与家庭协同规则", "1. 境内加密存储与脱敏：您的个人信息存储于中华人民共和国境内服务器，手机号在界面默认脱敏显示（如 138****5678），通信传输全程采用 TLS 加密。<br>2. 家属共管授权：仅在您与家人双向确认建立「守护人 / 被守护人」绑定关系后，授权对方查看您的康复计划、血压监测与身体报告进展；您可随时在「个人中心」一键解除守护关系，解除后立即停止数据共享。<br>3. Apple HealthKit / 运动健康数据特别承诺：经您授权读取或写入的步数、运动与健康指标仅用于本应用内的院外心肺康复评估与展示，绝不用于任何广告营销、用户画像或出售给第三方数据经纪商。"],
-            ["四、您的权利", "查询、更正、撤回同意与注销账号", "1. 清单透明查阅：您可随时在「个人中心 → 隐私管理」查看系统权限状态、个人信息收集清单与第三方信息共享清单。<br>2. 撤回权限授权：您可随时在手机系统「设置 → 隐私/应用权限管理」中关闭相机、位置、运动与健身、麦克风或通知权限。<br>3. 注销账号：所有登录用户均可通过「个人中心 → 注销账号」经短信验证后申请永久注销，我们将立即清空或不可逆匿名化您的全部个人健康档案、计划记录与绑定信息。"],
-            ["五、未成年人保护与联系我们", "运营主体与隐私保护专员联系方式", "哈宝主要面向成年心血管及慢病康复人群；若涉及未满 14 周岁未成年人使用，须在监护人知情同意并陪同下建档。如您对本隐私政策或个人信息保护有任何疑问、投诉或建议，可通过「个人中心 → 联系客服」或拨打客服热线 400-1666-199（08:00–21:00）联系哈瑞特医疗隐私保护团队，我们将在 15 个工作日内核实并回复。"],
-          ].map(([badge, title, body]) => `
-            <div class="island-card" style="padding:18px;border-radius:20px">
-              <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(16,84,224,.10);color:var(--blue);font-size:12.5px;font-weight:700">${badge}</span>
-              <div style="font-size:18px;font-weight:800;color:#1E293B;margin-top:10px">${title}</div>
-              <div style="font-size:15px;color:#334155;line-height:1.62;margin-top:8px">${body}</div>
-            </div>
-          `).join("")}
-        </div>
-      </div>`,
+    privacy: () => v00LegalDocPage("隐私政策", "哈宝隐私政策", [
+      ["一、信息收集", "我们仅收集您的手机号码，用于账号注册登录、短信验证及打卡提醒短信发送。"],
+      ["二、权限使用", "相机、相册、位置、运动、麦克风与通知权限仅在您使用对应功能时按需申请，可随时在系统设置中关闭。"],
+      ["三、信息保护", "您的数据采用加密方式传输与存储，未经您的明确授权，不会向任何第三方出售或提供。"],
+      ["四、用户权利", "您可随时查阅本政策及清单、更换绑定手机号或申请注销账号；如有疑问请致电 400-1666-199。"],
+    ]),
 
-    "service-terms": () => `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "服务协议")}
-        <div class="scroll px20" style="padding-top:12px;padding-bottom:32px;display:flex;flex-direction:column;gap:16px">
-          <div style="padding:18px;border-radius:20px;background:rgba(16,84,224,.07)">
-            <div style="display:flex;align-items:center;gap:8px;color:var(--blue);font-size:20px;font-weight:800">
-              ${I.doc}<span>哈宝用户服务协议</span>
-            </div>
-            <div style="font-size:13px;font-weight:600;color:var(--sec);margin-top:6px">生效日期：2026年10月29日 · 适用端：iOS / Android 通用</div>
-            <div style="font-size:15px;font-weight:500;color:#1E293B;line-height:1.55;margin-top:8px">欢迎您使用哈宝院外心肺康复管理软件及相关服务。本协议由您与哈瑞特医疗（哈宝团队）共同缔结，适用于 iOS 与 Android 客户端。请在使用前仔细阅读以下条款，特别是健康安全免责声明与账号管理规则。</div>
-          </div>
-          ${[
-            ["一、服务内容", "哈宝院外康复管理服务范围", "哈宝为心血管及慢病康复人群提供院外日程提醒（服药、测血压、运动、饮食、作息、复查）、体征记录、病历归档、集章鼓励以及 VIP 专属服务（哈宝医生在线咨询、家属多端共管、操作记录留痕与支架保险理赔协助）。"],
-            ["二、医疗安全提示", "非急诊诊疗声明与紧急呼救准则", "1. 辅助康复属性：哈宝及「哈宝医生」提供的健康建议、报告解读与康复计划旨在协助您执行出院医嘱与日常健康管理，不能替代医院急诊或线下面诊处置。<br>2. 危急症状立即呼救：若您或被守护患者出现剧烈胸痛、胸口压榨感不缓解、严重呼吸困难、大汗淋漓、晕厥、黑便或血压触发危急报警值（如 ≥180/110 mmHg），请立即停止一切活动并拨打 120 急救电话或前往就近医院急诊就医。"],
-            ["三、账号与家庭守护", "实名手机号登录与守护人协同规范", "1. 账号使用：您应使用本人合法拥有的手机号码注册登录，支持在「个人中心 → 更换手机号」安全换绑，并妥善保管短信验证码。<br>2. 家庭守护规范：添加守护家属须征得家人知情同意。代为打卡、修改计划将如实记录在「操作记录」中，便于家庭成员与康复团队协同核对。"],
-            ["四、VIP 会员与联系我们", "按年开通、家庭共享与客服渠道", "1. VIP 随患者档案生效：开通 VIP 会员后，绑定确认的守护家属在看护该患者时可自动共享协同权益，无需重复付费。<br>2. 恢复与咨询：您可在「个人中心 → VIP 会员」查看权益详情与有效期，或点击右上角「恢复购买」找回有效期内权益；如有任何服务疑问或投诉建议，请前往「个人中心 → 联系客服」或致电 400-1666-199。"],
-          ].map(([badge, title, body]) => `
-            <div class="island-card" style="padding:18px;border-radius:20px">
-              <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(16,84,224,.10);color:var(--blue);font-size:12.5px;font-weight:700">${badge}</span>
-              <div style="font-size:18px;font-weight:800;color:#1E293B;margin-top:10px">${title}</div>
-              <div style="font-size:15px;color:#334155;line-height:1.62;margin-top:8px">${body}</div>
-            </div>
-          `).join("")}
-        </div>
-      </div>`,
-
-    hardware: () => `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "硬件管理")}
-        <div class="scroll px20" style="padding-top:12px">
-          <p class="s15 fm t-sec" style="margin:0 4px 12px">血压计、手表各绑一台。绑定时扫包装上的二维码。</p>
-          <div class="col" style="gap:14px">
-            ${HW_KINDS.map((spec) => {
-              const d = hwBound(spec.k);
-              if (d) {
-                return `<div class="hw-card" style="cursor:default">
-                  <div class="well">${hwIcon(spec.icon)}</div>
-                  <div class="grow"><h4 class="s18 fb t">${spec.title}</h4><p class="s14 fm"><span class="t-green">已绑定</span><span class="t-sec"> · 编号 ${d.serial}</span></p></div>
-                  <button data-act="hwListUnbindAsk" data-k="${spec.k}" type="button" style="border:1px solid rgba(220,56,56,.26);background:rgba(220,56,56,.06);color:#D6363E;cursor:pointer;flex-shrink:0;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:700">解除绑定</button>
-                </div>`;
-              }
-              return `<button class="hw-card" data-act="openHw" data-k="${spec.k}" type="button">
-                <div class="well">${hwIcon(spec.icon)}</div>
-                <div class="grow"><h4 class="s18 fb t">${spec.title}</h4><p class="s14 fm"><span class="t-sec">未绑定</span></p></div>
-                <span class="hw-chip">${I.qr}<span>扫码绑定</span></span>
-              </button>`;
-            }).join("")}
-          </div>
-        </div>
-      </div>`,
-
-    "hardware-scan": () => hwScanHTML(),
+    "service-terms": () => v00LegalDocPage("用户服务协议", "哈宝用户服务协议", [
+      ["一、服务说明", "哈宝为您提供院外康复日程管理、日常体征记录、病历归档及健康提醒等辅助管理服务。"],
+      ["二、健康提示", "本应用内容仅供参考，不能替代医院面诊或急诊救治；出现胸痛、晕厥等紧急情况请立即拨打 120。"],
+      ["三、账号使用", "请使用本人合法手机号注册与登录，妥善保管验证码，并遵守平台相关使用规范。"],
+      ["四、联系我们", "如需咨询或反馈，请通过客服热线 400-1666-199 联系我们。"],
+    ]),
 
     "health-record": () => {
-      const age = S.age || 58;
-      // 注意 bmi() 返回的是已格式化字符串，这里要数值做分档
-      const bmiVal = S.weight / ((S.height / 100) ** 2);
-      const bmiWord = bmiVal < 18.5 ? "偏瘦" : bmiVal < 24 ? "正常" : bmiVal < 28 ? "偏胖" : "肥胖";
-      const bmiOk = bmiWord === "正常";
+      const editing = !!S.hrEditing;
+      const groupsFor = (key) => {
+        if (editing && S.hrDraft && Array.isArray(S.hrDraft[key])) {
+          const raw = S.hrDraft[key].filter((g) => g.pages > 0);
+          if (key === "baseline") return raw;
+          if (!raw.length) return [];
+          const byOrd = new Map();
+          let maxOrd = 0;
+          raw.forEach((g, idx) => {
+            const ord = g.ord || parseVisitOrd(g.title, idx + 1);
+            if (ord > maxOrd) maxOrd = ord;
+            byOrd.set(ord, g);
+          });
+          const out = [];
+          for (let ord = 1; ord <= maxOrd; ord++) {
+            out.push(byOrd.get(ord) || { title: visitTitleFromOrd(ord), ord, pages: 0 });
+          }
+          return out;
+        }
+        return key === "baseline" ? baselineBaseDisplayGroups() : visitBaseDisplayGroups();
+      };
       const section = (key) => {
         const src = ARCHIVE_DEMO[key];
-        const groups = key === "baseline"
-          ? baselineBaseDisplayGroups()
-          : visitBaseDisplayGroups();
+        const groups = groupsFor(key);
         const expanded = !!S.hrExpanded[key];
         const count = groups.reduce((s, g) => s + g.pages, 0);
-        const btnLabel = key === "baseline" ? "上传基础资料" : "上传复查资料";
         const btnKind = key === "baseline" ? "baseline" : "visit";
-        return `<div class="island-card" style="margin-top:16px;border-radius:22px;padding:18px;box-shadow:0 12px 20px rgba(16,84,224,.08)">
-          <div class="hr-src">
-            <button class="hr-src-head" data-act="toggleHr" data-k="${key}" type="button">
-              <span class="s18 fb t">${src.title}</span>
+        return `
+        <div class="v00-hr-sec-wrap">
+          <div class="v00-hr-sec-head">
+            <button class="v00-hr-sec-toggle" data-act="toggleHr" data-k="${key}" type="button">
+              <span class="s18 fb" style="color:#111827">${src.title}</span>
               ${count ? `<span class="s13 fm t-sec mono">${count} 张</span>` : ""}
-              <span class="grow"></span>
               <span class="hr-chev ${expanded ? "open" : ""}">${I.chevD}</span>
             </button>
-            ${expanded ? `
-              ${groups.length ? `${groups.map((g) => {
-                const gi = src.groups.findIndex((x) => x.title === g.title);
-                return `
-                <div class="hr-group">
+            ${editing ? `<button class="v00-hr-upload-link" data-act="pickArchive" data-kind="${btnKind}" type="button">${I.upload || I.cam}<span>上传</span></button>` : ""}
+          </div>
+          ${expanded ? `
+            <div class="island-card" style="padding:16px;border-radius:20px">
+              ${groups.length ? groups.map((g, gIdx) => `
+                <div class="hr-group" style="margin-top:0;${gIdx === groups.length - 1 ? "margin-bottom:0" : "margin-bottom:14px"}">
                   <div class="flex between" style="align-items:baseline">
-                    <span class="s16 fsb t">${g.title}</span>
-                    ${g.pages > 0 ? `<span class="s13 fm t-sec mono">${g.pages} 张</span>` : ""}
+                    <span class="s15 fsb" style="color:#111827">${g.title}</span>
+                    ${g.pages > 0 ? `<span class="s12 fm t-sec mono">${g.pages} 张</span>` : ""}
                   </div>
                   ${g.pages > 0 ? `
                   <div class="hr-grid">
@@ -19330,34 +19304,21 @@
                           <span class="hr-thumb-inner">${I.doc}</span>
                           <span class="hr-page-tag">第${i + 1}页</span>
                         </button>
-                        <button class="hr-thumb-del" data-act="delHrPage" data-k="${key}" data-gi="${gi}" data-pi="${i}" type="button" aria-label="删除${g.title}第${i + 1}页">×</button>
+                        ${editing ? `<button class="hr-thumb-del" data-act="delHrPage" data-k="${key}" data-title="${escAttr(g.title)}" data-pi="${i}" type="button" aria-label="删除${g.title}第${i + 1}页">×</button>` : ""}
                       </div>`).join("")}
-                  </div>` : key === "review" ? `
-                  <p class="s14 fm" style="margin:6px 0 4px;line-height:1.5;color:#c2410c">暂未上传${g.title}资料，可点击下方按钮补充上传。</p>` : `
-                  <p class="s14 fm t-sec" style="margin:6px 0 4px;line-height:1.5">暂未上传${g.title}，可点击下方按钮补充上传。</p>`}
-                </div>`;
-              }).join("")}` : `<p class="s15 fm t-sec">${src.empty}</p>`}
-              <button class="cta hr-upload" style="margin-top:16px" data-act="pickArchive" data-kind="${btnKind}" type="button">${I.cam}${btnLabel}</button>
-            ` : ""}
-          </div>
+                  </div>` : `
+                  <p class="s13 fm t-sec" style="margin:6px 0 4px;line-height:1.5">${editing ? `暂未上传${g.title}资料，可点击「上传」补充。` : `暂未上传${g.title}资料`}</p>`}
+                </div>`).join("") : `<p class="s14 fm t-sec" style="margin:0">${src.empty}</p>`}
+            </div>` : ""}
         </div>`;
       };
+      const rightNav = editing
+        ? `<button class="cap v00-save-cap" data-act="saveHr" type="button">保存</button>`
+        : `<button class="cap" data-act="editHr" type="button">${I.pencil}编辑</button>`;
       return `
       <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "健康档案", `<button class="cap" data-go="patient-edit" type="button">${I.pencil}编辑</button>`)}
-        <div class="scroll px20" style="padding-top:8px;padding-bottom:32px">
-          <div class="hero" style="border-radius:22px;padding-bottom:18px;box-shadow:0 12px 24px rgba(16,84,224,.14)">
-            <div class="hero-top">
-              <div class="avatar lg">${S.name.slice(0, 1)}</div>
-              <div><div class="s24 fb">${S.name}</div><div class="s13" style="opacity:.85">我　${S.gender}</div></div>
-            </div>
-            <div class="metrics">
-              <div><span>年龄</span><b>${age}<i>岁</i></b></div>
-              <div><span>身高</span><b>${S.height}<i>cm</i></b></div>
-              <div><span>体重</span><b>${S.weight}<i>kg</i></b></div>
-              <div><span>BMI</span><b class="${bmiOk ? "" : "t-amber"}">${bmiVal.toFixed(1)}<i>${bmiWord}</i></b></div>
-            </div>
-          </div>
+        ${navBar(v00Back("back"), "健康档案", rightNav)}
+        <div class="scroll px16" style="padding-top:10px;padding-bottom:44px">
           ${section("baseline")}
           ${section("review")}
         </div>
@@ -19366,19 +19327,31 @@
 
     "patient-edit": () => `
       <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "患者信息", `<button class="cap" data-act="savePatient" type="button">${I.check}保存</button>`)}
-        <div class="scroll px24" style="padding-top:20px">
-          <div class="field-label">姓名</div>
-          <input class="field" name="pname" value="${S.name}" />
-          <div class="field-label mt16">性别</div>
-          <div class="chips">
-            ${["男", "女"].map((g) => `<button class="chip ${S.gender === g ? "on" : ""}" data-act="pickGenderEdit" data-g="${g}" type="button">${g}</button>`).join("")}
-          </div>
-          <div class="field-label mt16">生日</div>
-          <div class="field">${S.birthday}</div>
-          <div class="flex gap12 mt16">
-            <div class="grow"><div class="field-label">身高</div><div class="field">${S.height} cm</div></div>
-            <div class="grow"><div class="field-label">体重</div><div class="field">${S.weight} kg</div></div>
+        ${navBar(v00Back("back"), "编辑信息", `<button class="nav-text blue" data-act="savePatient" type="button">保存</button>`)}
+        <div class="scroll px16" style="padding-top:12px;padding-bottom:32px">
+          <div class="v00-edit-list">
+            <div class="v00-edit-row">
+              <span class="lbl">姓名</span>
+              <input name="pname" value="${esc(S.name)}" placeholder="请输入姓名" />
+            </div>
+            <div class="v00-edit-row">
+              <span class="lbl">性别</span>
+              <div class="flex gap8">
+                ${["男", "女"].map((g) => `<button type="button" data-act="pickGenderEdit" data-g="${g}" style="border:0;padding:5px 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;${S.gender === g ? "background:#1677FF;color:#fff" : "background:#F3F4F6;color:#4B5563"}">${g}</button>`).join("")}
+              </div>
+            </div>
+            <div class="v00-edit-row">
+              <span class="lbl">出生日期</span>
+              <span class="s16 fb" style="color:#111827">${esc(S.birthday)}</span>
+            </div>
+            <div class="v00-edit-row">
+              <span class="lbl">身高</span>
+              <span class="s16 fb" style="color:#111827">${S.height} cm</span>
+            </div>
+            <div class="v00-edit-row">
+              <span class="lbl">体重</span>
+              <span class="s16 fb" style="color:#111827">${S.weight} kg</span>
+            </div>
           </div>
         </div>
       </div>`,
@@ -19565,7 +19538,8 @@
             <div style="display:flex;align-items:center;gap:12px">
               <div style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.20);border:1.2px solid rgba(255,255,255,.36);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;flex-shrink:0">${esc(selectedFamName.slice(0, 1))}</div>
               <div style="min-width:0;flex:1">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span style="font-size:18px;font-weight:800;color:#fff">${esc(selectedFamName)}</span>
                   <span style="font-size:11.5px;font-weight:700;padding:2.5px 9px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;display:inline-flex;align-items:center;gap:4.5px;white-space:nowrap"><i style="width:6px;height:6px;border-radius:50%;background:${statusDotColor};display:inline-block"></i>${statusPillText}</span>
                 </div>
                 <div style="font-size:13px;font-weight:500;color:rgba(255,255,255,.84);margin-top:4px;font-variant-numeric:tabular-nums">手机号 ${esc(ph)}</div>
@@ -19774,7 +19748,7 @@
 
         const famHasPlans = allFamTasks.length > 0;
         bottomDockHTML = (isUnbound || isPending) ? "" : `
-          <div class="px20 flex gap8" style="padding-bottom:28px">
+          <div class="v00-bottom-bar px20 flex gap8">
             <button class="cta grow" data-act="openProxyTaskEditor" type="button">
               ${famHasPlans ? `为${esc(selectedFamName)}添加计划` : `为${esc(selectedFamName)}排定基础康复计划`}
             </button>
@@ -19811,33 +19785,32 @@
         ? `到点与完成打卡时短信通知：${esc(guardianNames)}`
         : "尚未添加守护我的人，点按去添加";
       const gateActive = !!(S.notifySelf || (genHasFamily() && canNotifyGuardian && S.notifyFamily));
+      const detailHTML = S.notifySelf ? `
+        ${genHasFamily() ? `<div class="list-island" style="margin-bottom:16px">
+          ${rowToggle(famTitle, !!(canNotifyGuardian && S.notifyFamily && anyCat), "toggleFam", notifySys(I.two), "", famSub)}
+        </div>` : ""}
+        <div class="list-island">
+          ${rowToggle("全部打卡", gateActive && allCatsOn(), "toggleAll", notifySys(I.check, true))}
+          ${[
+            ["服药", "medication"],
+            ["运动", "exercise"],
+            ["测血压", "monitoring"],
+            ["作息", "rest"],
+            ["饮食", "diet"],
+            ["复查", "appointment"],
+          ].map(([t, cat]) => rowToggle(t, gateActive && !!S.cats[cat], "toggleCat", notifyCat(cat), cat)).join("")}
+          ${(S.customCats || []).map((c) =>
+            rowToggle(c.name, gateActive && !!S.cats[c.id], "toggleCat", notifySys(I[UNIFIED_CUSTOM_ICON], true), c.id)).join("")}
+        </div>
+      ` : `<div class="v00-notify-off-tip">开启短信通知后，可按计划类别接收免费短信打卡提醒</div>`;
       return `
       <div class="page">
         ${navBar(cap(I.chevL, "返回"), "打卡通知")}
         <div class="scroll px20" style="padding-top:12px;padding-bottom:24px">
-          <div class="notify-sms-banner">
-            <div class="notify-sms-ico">${I.chat}</div>
-            <div class="notify-sms-body">
-              <h4>通过短信发送打卡提醒</h4>
-              <p>到点免费发短信至 ${esc(maskedPhone)}</p>
-            </div>
+          <div class="list-island" style="margin-bottom:16px">
+            ${rowToggle("短信通知", !!S.notifySelf, "toggleSelf", notifySys(I.chat, !!S.notifySelf))}
           </div>
-          ${genHasFamily() ? `<div class="list-island" style="margin-bottom:16px">
-            ${rowToggle(famTitle, !!(canNotifyGuardian && S.notifyFamily && anyCat), "toggleFam", notifySys(I.two), "", famSub)}
-          </div>` : ""}
-          <div class="list-island" style="opacity:${gateActive ? "1" : "0.56"}">
-            ${rowToggle("全部打卡", gateActive && allCatsOn(), "toggleAll", notifySys(I.check, true))}
-            ${[
-              ["服药", "medication"],
-              ["运动", "exercise"],
-              ["测血压", "monitoring"],
-              ["作息", "rest"],
-              ["饮食", "diet"],
-              ["复查", "appointment"],
-            ].map(([t, cat]) => rowToggle(t, gateActive && !!S.cats[cat], "toggleCat", notifyCat(cat), cat)).join("")}
-            ${(S.customCats || []).map((c) =>
-              rowToggle(c.name, gateActive && !!S.cats[c.id], "toggleCat", notifySys(I[UNIFIED_CUSTOM_ICON], true), c.id)).join("")}
-          </div>
+          ${detailHTML}
         </div>
       </div>`;
     },
@@ -19905,21 +19878,27 @@
       yLabs += `<span style="top:${y}%">${Math.round(v)}</span>`;
     }
 
+    const hiIdx = n > 1 ? 1 : 0;
+    const bandW = n > 1 ? Math.max(24, 292 / (n - 1)) : 36;
+    const bandX = Math.max(0, xAt(hiIdx) - bandW / 2);
+    const hlBand = n > 0 ? `<rect x="${bandX.toFixed(1)}" y="${TOP}" width="${bandW.toFixed(1)}" height="${SPAN}" fill="rgba(22,119,255,0.08)" rx="2"/>` : "";
+
     const paths = series.map((s) => {
       const valid = s.values.map((v, i) => (v == null ? null : { v, i })).filter(Boolean);
       const pts = valid.map(({ v, i }) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(2)}`).join(" ");
-      return `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        ${valid.map(({ v, i }) => `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(2)}" r="4.3" fill="${s.color}"/>`).join("")}`;
+      return `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        ${valid.map(({ v, i }) => `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(2)}" r="3.8" fill="#fff" stroke="${s.color}" stroke-width="2.2"/>`).join("")}`;
     }).join("");
 
     return `<div class="chart-plot">
       <svg viewBox="0 0 ${W} 100" class="chart-svg" preserveAspectRatio="none">
-        <g class="chart-grid" stroke="${series[0].color}">${grid}</g>
+        ${hlBand}
+        <g class="chart-grid" stroke="#CBD5E1">${grid}</g>
         ${paths}
       </svg>
       <div class="chart-ylabs">${yLabs}</div>
     </div>
-    <div class="chart-xlabs">${xLabels.map((t) => `<span>${t}</span>`).join("")}</div>`;
+    <div class="chart-xlabs">${xLabels.map((t, i) => `<span style="${i === hiIdx ? "color:#1677FF;font-weight:700" : ""}">${t}</span>`).join("")}</div>`;
   }
 
   /// 确认页草稿种子（V10.312 康复基础日程）：首次与已入组同一套——作息 + 用药 + 测血压（解析补入，Demo 出院诊断含高血压）+ 复查，
@@ -22831,7 +22810,7 @@
     const cat = catOverride || currentTaskCat();
     if (gateOpen(cat)) return false;
     const isWatchingWard = !!(genHasFamily() && S.watchingWardName && S.watchingWardName !== S.currentPersonName);
-    const selfLabel = isWatchingWard ? `通知${activePersonName()}` : "通知自己";
+    const selfLabel = isWatchingWard ? `通知${activePersonName()}` : "短信通知";
     const isSelfOff = !S.notifySelf;
     openOverlay("confirm", {
       title: isSelfOff ? `请先打开${selfLabel}` : `请先打开${catName(cat)}通知`,
@@ -22959,74 +22938,84 @@
   }
 
   function walkSessionHTML() {
-    const src = MUSIC.find((m) => m.id === S.musicSrc) || MUSIC[0];
-    const track = TRACKS[S.track % TRACKS.length];
-    const srcIco = src.icon === "radio" ? I.radio : I.note;
-    const companion = `
-      <div class="sess-comp">
-        <div class="sess-comp-top">
-          <button class="src-chip" data-act="toggleMusicMenu" type="button">${srcIco}${src.title}${I.chevD}</button>
-          <button class="ai-chip ${S.aiOn ? "on" : ""}" data-act="toggleAi" type="button">${I.wave}AI 语音</button>
-        </div>
-        ${S.musicMenu ? `<div class="src-menu">
-          <div class="src-lab">音乐</div>
-          ${MUSIC.filter((m) => m.id !== "ximalaya").map((m) =>
-            `<button type="button" data-act="setMusic" data-src="${m.id}">${S.musicSrc === m.id ? I.check : I.note}${m.title}</button>`).join("")}
-          <div class="src-lab">广播</div>
-          <button type="button" data-act="setMusic" data-src="ximalaya">${S.musicSrc === "ximalaya" ? I.check : I.radio}喜马拉雅</button>
-        </div>` : ""}
-        <div class="sess-music">
-          <div class="sess-cover ${S.musicOn ? "on" : ""}">${srcIco}</div>
-          <div class="grow">
-            <div class="s17 fb t">${track[0]}</div>
-            <div class="s13 t-sec">${track[1]}</div>
-          </div>
-          <div class="sess-play">
-            <button class="play-btn sm" data-act="skipTrack" data-d="-1" type="button">${I.prev}</button>
-            <button class="play-btn lg" data-act="toggleMusic" type="button">${S.musicOn ? I.pause : I.play}</button>
-            <button class="play-btn sm" data-act="skipTrack" data-d="1" type="button">${I.next}</button>
-          </div>
-        </div>
+    const curIdx = S.track % TRACKS.length;
+    const track = TRACKS[curIdx];
+    const eqSvg = `<svg viewBox="0 0 16 14" fill="currentColor" aria-hidden="true"><rect x="1" y="6" width="2.2" height="7" rx="1"/><rect x="5" y="2" width="2.2" height="11" rx="1"/><rect x="9" y="5" width="2.2" height="8" rx="1"/><rect x="13" y="3.5" width="2.2" height="9.5" rx="1"/></svg>`;
+    const runningCtrls = `
+      <div class="v00-sess-controls">
+        <button class="v00-sess-ctrl-back" data-act="walkReturn" type="button">${I.chevL}<span>返回</span></button>
+        <button class="v00-sess-ctrl-pause" data-act="walkPause" type="button" aria-label="暂停">${I.pause}</button>
+        <button class="v00-sess-ctrl-120" data-act="dial120" type="button"><b>120</b><span>急救</span></button>
+      </div>`;
+    const pausedCtrls = `
+      <div class="v00-sess-controls" style="padding-top:4px">
+        <button class="v00-sess-ctrl-play" data-act="walkPause" type="button" aria-label="继续">${I.play}</button>
+        <button class="v00-sess-ctrl-hold" data-hold="2000" data-act="walkEnd" data-hold-hint="长按「结束」2 秒结束运动" data-hold-short="请长按 2 秒结束运动" type="button">
+          <svg class="v00-hold-svg" viewBox="0 0 60 60" aria-hidden="true">
+            <circle class="bg" cx="30" cy="30" r="26"/>
+            <circle class="fg" cx="30" cy="30" r="26"/>
+          </svg>
+          <span class="v00-hold-lbl"><span>长按</span><span>结束</span></span>
+        </button>
+        <button class="v00-sess-ctrl-120" data-act="dial120" type="button"><b>120</b><span>急救</span></button>
       </div>
-      <div class="sess-div"></div>`;
-    const metrics = `
-      <div class="sess-metrics">
-        <div><div class="val">0.42<small>km</small></div><div class="lab">散步距离</div></div>
-        <i></i>
-        <div><div class="val">620<small>步</small></div><div class="lab">步数</div></div>
-        <i></i>
-        <div><div class="val">08:12</div><div class="lab">用时</div></div>
-      </div>`;
-    const running = `
-      ${S.walkSheet ? companion : ""}
-      ${metrics}
-      <div class="sess-acts">
-        <button class="sess-side" data-act="walkReturn" type="button">返回</button>
-        <button class="sess-pause" data-act="walkPause" type="button">${I.pause}</button>
-        <button class="sess-120" data-act="dial120" type="button"><b>120</b><span>急救</span></button>
-      </div>`;
-    const paused = `
-      <div class="sess-pause-h">
-        <div class="sess-pause-t">${I.pause}已暂停</div>
-        <div class="sess-pause-read"><b>0.42</b><small>km</small><b class="dur">08:12</b></div>
-      </div>
-      <div class="hold-track"><span id="hold-hint">长按「结束」2 秒结束运动</span><i></i></div>
-      <div class="sess-acts">
-        <button class="sess-pause sm" data-act="walkPause" type="button">${I.play}<em>继续</em></button>
-        <button class="sess-end" data-hold="2000" data-act="walkEnd" data-hold-hint="松开手指可取消" type="button">结束</button>
-        <button class="sess-120" data-act="dial120" type="button"><b>120</b><span>急救</span></button>
-      </div>`;
+      <div id="hold-hint" class="v00-hold-hint">长按「结束」2 秒结束运动</div>`;
+    const playlistSheetHTML = S.musicMenu ? `
+      <div class="v00-playlist-scrim" data-act="toggleMusicMenu"></div>
+      <div class="v00-playlist-sheet" role="dialog" aria-label="歌单列表">
+        <div class="v00-playlist-head">
+          <span>歌单列表</span>
+          <button class="v00-playlist-close" data-act="toggleMusicMenu" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="v00-playlist-scroll">
+          ${TRACKS.map(([title, sub, grad], idx) => {
+            const on = idx === curIdx;
+            return `
+              <button class="v00-pl-row ${on ? "on" : ""}" data-act="pickTrack" data-i="${idx}" type="button">
+                <div class="v00-pl-cover" style="background:${grad}">${I.note}</div>
+                <div class="v00-pl-meta">
+                  <div class="v00-pl-title"><span>${esc(title)}</span>${on ? `<span class="v00-eq-bars">${eqSvg}</span>` : ""}</div>
+                  <div class="v00-pl-sub">${esc(sub)}</div>
+                </div>
+                ${on ? "" : `<span class="v00-pl-play">${I.play}</span>`}
+              </button>`;
+          }).join("")}
+        </div>
+      </div>` : "";
     return `
-      <div class="page sess-page">
-        <div class="map sess-map">${mapArt({ route: true })}</div>
-        <div class="walk-title">${I.walk}户外散步</div>
-        <div class="sess-stack">
-          <button class="sess-scope" data-act="sessRecenter" type="button">${I.scope}</button>
-          <div class="sess-sheet ${S.paused ? "paused" : ""} ${S.walkSheet ? "open" : "mini"}">
-            <div class="grab wide" data-act="toggleWalkSheet"></div>
-            ${S.paused ? paused : running}
+      <div class="page v00-sess-page">
+        <img class="v00-walk-map-img" src="${A.v00.mapBg}" alt="散步地图" />
+        <div class="v00-sess-back">${v00Back("walkReturn")}</div>
+        <div class="grow"></div>
+        <div class="v00-sess-drawer">
+          ${S.paused ? `
+            <div class="v00-paused-title">运动已暂停</div>
+          ` : `
+            <div class="v00-sess-chips">
+              <button class="v00-sess-chip ${S.musicMenu ? "on" : ""}" data-act="toggleMusicMenu" type="button">歌单</button>
+              <button class="v00-sess-chip ai ${S.aiOn ? "on" : ""}" data-act="toggleAi" type="button" aria-label="${S.aiOn ? "暂停AI语音" : "开始AI语音"}">${I.wave}<span>AI语音</span><span class="v00-ai-state">${S.aiOn ? I.pause : I.play}</span></button>
+            </div>
+            <div class="v00-sess-music">
+              <div class="v00-sess-cover" style="background:${track[2]}">${I.note}</div>
+              <div class="grow" style="min-width:0">
+                <div class="s16 fb" style="color:#111827">${esc(track[0])}</div>
+                <div class="s12 t-sec mt2">${esc(track[1])}</div>
+              </div>
+              <div class="flex center gap8">
+                <button class="v00-sess-mbtn" data-act="skipTrack" data-d="-1" type="button">${I.prev}</button>
+                <button class="v00-sess-mbtn lg" data-act="toggleMusic" type="button">${S.musicOn ? I.pause : I.play}</button>
+                <button class="v00-sess-mbtn" data-act="skipTrack" data-d="1" type="button">${I.next}</button>
+              </div>
+            </div>
+          `}
+          <div class="v00-sess-metrics">
+            <div><div class="val">0.42<small>km</small></div><div class="lab">总距离</div></div>
+            <div><div class="val">08:12</div><div class="lab">总时长</div></div>
+            <div><div class="val">620</div><div class="lab">步数</div></div>
           </div>
+          ${S.paused ? pausedCtrls : runningCtrls}
         </div>
+        ${playlistSheetHTML}
       </div>`;
   }
 
@@ -23056,22 +23045,23 @@
     const [km, steps, time, pathI] = card;
     const routes = WALK_ROUTES;
     const r = routes[pathI % 4];
-    return `<div class="walk-card">
-      <div class="walk-card-top">
-        <div class="walk-km"><b>${km}</b><small>km</small></div>
-        <div class="walk-meta">${I.shoe}${steps} 步</div>
-        <div class="walk-meta">${I.clock}${time}</div>
+    return `<div class="v00-wrec-card">
+      <div class="v00-wrec-top">
+        <div><div class="lbl">散步距离</div><div class="num">${km}<small>km</small></div></div>
+        <div><div class="lbl">步数</div><div class="num">${steps}</div></div>
+        <div><div class="lbl">时间</div><div class="num">${time}</div></div>
+        <button class="v00-wrec-share" data-act="shareWalk" data-km="${km}" data-steps="${steps}" data-time="${time}" data-path="${pathI}" type="button">${I.shareNodes}<span>分享</span></button>
       </div>
-      <div class="walk-cover">
-        <svg class="walk-route" viewBox="0 0 100 88" preserveAspectRatio="xMidYMid meet">
-          <path d="${r.d}" fill="none" stroke="#1054E0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="${r.s[0]}" cy="${r.s[1]}" r="6" fill="#fff"/><circle cx="${r.s[0]}" cy="${r.s[1]}" r="4.5" fill="#1AA64A"/>
-          <circle cx="${r.e[0]}" cy="${r.e[1]}" r="6" fill="#fff"/><circle cx="${r.e[0]}" cy="${r.e[1]}" r="4.5" fill="#F0644A"/>
+      <div class="v00-wrec-map">
+        <img src="${A.v00.mapBg}" alt="散步路线" />
+        <svg viewBox="0 0 100 88" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+          <path d="${r.d}" fill="none" stroke="#1677FF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="${r.s[0]}" cy="${r.s[1]}" r="7" fill="#16A34A" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="${r.e[0]}" cy="${r.e[1]}" r="7" fill="#1677FF" stroke="#fff" stroke-width="1.6"/>
         </svg>
       </div>
-      <div class="walk-acts">
-        <button class="walk-act" data-act="shareWalk" data-km="${km}" data-steps="${steps}" data-time="${time}" data-path="${pathI}" type="button">${I.share}分享</button>
-        <button class="walk-act del" data-act="delWalk" data-key="${esc(recKey)}" data-task-id="${esc(taskId)}" data-ymd="${esc(ymd)}" data-km="${km}" data-time="${time}" type="button">${I.trash}删除</button>
+      <div class="v00-wrec-foot">
+        <button class="v00-wrec-del" data-act="delWalk" data-key="${esc(recKey)}" data-task-id="${esc(taskId)}" data-ymd="${esc(ymd)}" data-km="${km}" data-time="${time}" type="button">${I.trash}<span>删除记录</span></button>
       </div>
     </div>`;
   }
@@ -23099,33 +23089,33 @@
 
   function typeGroup(title, sub, opts, rows) {
     const red = !!opts.red;
-    const icon = opts.icon || I.steth;
-    const chev = `<span class="type-chev">${I.chevR}</span>`;
+    const chev = `<span style="color:#9CA3AF">${I.chevR}</span>`;
     const rowHTML = rows.map((row) => {
       const [t, d, cat, actName, flags] = row;
       const special = !!(flags && flags.special);
       return `
-          <button class="type-row${special ? " special" : ""}" data-act="${actName}" data-c="${cat}" type="button">
-            <div class="b48 badge ${special || red ? "appt" : ""}"><img src="${A.task[cat]}" alt="" /></div>
-            <div class="grow"><h4>${t}</h4><p>${d}</p></div>
+          <button class="v00-type-card" data-act="${actName}" data-c="${cat}" type="button">
+            <div class="v00-type-ico" style="${special || red ? "background:#1677FF" : ""}">${(CAT_ICON[cat] || CAT_ICON.rest)()}</div>
+            <div class="grow" style="min-width:0"><h4 class="s17 fb" style="color:#111827">${t}</h4><p class="s13 t-sec mt2">${d}</p></div>
             ${chev}
           </button>`;
     }).join("");
     const saved = (S.customCats || []).map((c) => `
-          <button class="type-row" data-act="typeCustom" data-id="${c.id}" type="button">
-            <div class="b48 badge" style="background:${UNIFIED_CUSTOM_COLOR}">${I[UNIFIED_CUSTOM_ICON]}</div>
-            <div class="grow"><h4>${c.name}</h4><p>自建类别</p></div>
+          <button class="v00-type-card" data-act="typeCustom" data-id="${c.id}" type="button">
+            <div class="v00-type-ico" style="background:${UNIFIED_CUSTOM_COLOR}">${I[UNIFIED_CUSTOM_ICON]}</div>
+            <div class="grow" style="min-width:0"><h4 class="s17 fb" style="color:#111827">${c.name}</h4><p class="s13 t-sec mt2">自建类别</p></div>
             ${chev}
           </button>`).join("");
     const customRow = opts.includeCustom ? `${saved}
-          <button class="type-row" data-act="openTypeCustom" type="button">
-            <div class="b48 dash">${I.plus}</div>
-            <div class="grow"><h4>新建类别</h4></div>
+          <button class="v00-type-card dashed" data-act="openTypeCustom" type="button">
+            <div class="v00-type-ico">${I.pencil}</div>
+            <div class="grow" style="min-width:0"><h4 class="s17 fb" style="color:#111827">自定义</h4><p class="s13 t-sec mt2">自定义类别</p></div>
+            ${chev}
           </button>` : "";
     return `<div class="type-group">
-      <div class="type-h ${red ? "red" : ""}">${icon}${title}</div>
+      <div class="v00-type-group-title">${title}</div>
       ${sub ? `<div class="type-sub">${sub}</div>` : ""}
-      <div class="type-island ${red ? "red" : ""}">${rowHTML}${customRow}</div>
+      ${rowHTML}${customRow}
     </div>`;
   }
 
@@ -23417,7 +23407,7 @@
           ? `<button class="cap" type="button" style="opacity:.35" disabled aria-label="${past ? "历史计划，更新已锁定" : "本次已打卡，更新已锁定"}">${I.pencil}更新</button>`
           : `<button class="cap" data-act="editTask" type="button">${I.pencil}更新</button>`)
       : `<button class="cap" data-act="${mode === "add" ? "addTask" : "saveTask"}" type="button">${I.check}${mode === "add" ? (isConfirmEdit ? "保存" : "添加") : "确认"}</button>`;
-    const accent = editorAccent(d, done);
+    const accent = editorAccent(d, viewing && done);
     const lockTime = S.lockBlock && mode === "add";
     const lockRec = S.lockRecurrence && mode === "add";
     const chip = (opts) => optChip({ ...opts, viewing, accent });
@@ -23537,25 +23527,14 @@
         return opt ? opt[1] : "一年";
       })();
 
-      const liveTile = (idx, ico, label, val) => {
-        const on = modIdx === idx;
-        const bg = on ? accent.fg : "rgba(255,255,255,.92)";
-        const border = on ? "transparent" : `${accent.fg}24`;
-        const shadow = on ? `0 6px 14px ${accent.fg}36` : "0 2px 6px rgba(0,0,0,.03)";
-        const topFg = on ? "rgba(255,255,255,.92)" : "var(--secondary)";
-        const icoFg = on ? "rgba(255,255,255,.92)" : accent.fg;
-        const valFg = on ? "#fff" : accent.fg;
-        return `<button class="v02-live-tile ${on ? "on" : ""}" style="background:${bg};border-color:${border};box-shadow:${shadow}" data-act="v02PickMod" data-m="${idx}" type="button">
-          <div class="t-top" style="color:${topFg}"><span style="color:${icoFg};display:inline-flex">${ico}</span><span>${label}</span></div>
-          <div class="t-val" style="color:${valFg}">${esc(val)}</div>
-        </button>`;
-      };
-
+      const edTabs = [
+        [0, "事项内容"],
+        [1, "时刻与提醒"],
+        [2, "周期与日期"],
+      ];
       const liveSwitcher = `
-        <div class="v02-live-tiles">
-          ${liveTile(0, I.doc, "事项内容", contentPrimary)}
-          ${liveTile(1, I.bell, "时刻与提醒", timePrimary)}
-          ${liveTile(2, I.cal, "周期与日期", schedPrimary)}
+        <div class="v00-ed-tabs">
+          ${edTabs.map(([idx, lab]) => `<button class="v00-ed-tab ${modIdx === idx ? "on" : ""}" data-act="v02PickMod" data-m="${idx}" type="button">${lab}</button>`).join("")}
         </div>`;
 
       const modHead = (ico, text, rightHTML = "") => `
@@ -23846,30 +23825,79 @@
           ` : ""}
         </div>`;
 
-      const activeStageHTML = modIdx === 0 ? contentCard : modIdx === 1 ? timeAndRemindCard : scheduleCard;
-
-      let bottomDockHTML = "";
-      if (mode === "view" && !hideRemindDelete) {
+      if (viewing) {
         const persisted = findEditableTask(S.taskId);
         const isRec = persisted ? persisted.cycle !== false : !!d.cycle;
-        bottomDockHTML = `<div class="v02-bottom-dock">${isRec
-          ? `<div class="duo-del-col">
-              <button class="del-plan" style="margin-top:0;width:100%" data-act="delToday" type="button">${I.trash}删除本次计划</button>
-              <button class="del-plan" style="margin-top:0;width:100%" data-act="delAll" type="button">${I.trash}删除本次和后续计划</button>
-            </div>`
-          : `<button class="del-plan" style="margin-top:0;width:100%" data-act="delTask" type="button">${I.trash}删除计划</button>`}</div>`;
-      } else if (viewing && done && (S.proxyTargetPersonName ? (S.taskOccurrence || S.calSelYMD || toYMD(demoDate())) === toYMD(demoDate()) : !past)) {
-        bottomDockHTML = `<div class="v02-bottom-dock"><button class="cta-ghost" style="color:${accent.fg};background:${accent.muted};margin-top:0" data-act="undoCheckIn" type="button">${I.undo}取消本次打卡</button></div>`;
-      } else if (isConfirmEdit) {
-        bottomDockHTML = `<div class="v02-bottom-dock"><button class="del-plan" style="margin-top:0;width:100%" data-act="delDraftInEditor" type="button">${I.trash}删除计划</button></div>`;
+        const canUndo = done && (S.proxyTargetPersonName ? (S.taskOccurrence || S.calSelYMD || toYMD(demoDate())) === toYMD(demoDate()) : !past);
+        const editNavBtn = updateLocked
+          ? `<button class="nav-text" type="button" style="opacity:.4" disabled>编辑</button>`
+          : `<button class="nav-text blue" data-act="editTask" type="button">编辑</button>`;
+        const viewBpHTML = isBPMonitoringTask(d) ? `
+          <div class="sec-label" style="margin-top:8px">今日血压</div>
+          <div class="v00-view-bp">
+            <div><div class="lbl">收缩压 (mmHg)</div><div class="val ${done ? "" : "empty"}">${done ? (S.sys ?? 126) : "—"}</div></div>
+            <div><div class="lbl">舒张压 (mmHg)</div><div class="val ${done ? "" : "empty"}">${done ? (S.dia ?? 80) : "—"}</div></div>
+            <div><div class="lbl">心率 (bpm)</div><div class="val ${done ? "" : "empty"}">${done ? (S.hr ?? 72) : "—"}</div></div>
+          </div>` : "";
+        const viewDateRows = !d.cycle
+          ? `<div class="v00-kv-row"><span class="k">执行日期</span><span class="v">${esc(planDateLabel(d.onceDate, true))}</span></div>
+             <div class="v00-kv-row"><span class="k">今天日期</span><span class="v">${esc(planDateLabel(occYmd, true))}</span></div>`
+          : `<div class="v00-kv-row"><span class="k">开始日期</span><span class="v">${esc(planDateLabel(d.onceDate, true))}</span></div>
+             <div class="v00-kv-row"><span class="k">今天日期</span><span class="v">${esc(planDateLabel(occYmd, true))}</span></div>
+             <div class="v00-kv-row"><span class="k">结束日期</span><span class="v">${esc(planDateLabel(endYmd, true))}</span></div>`;
+        let viewDockHTML = "";
+        if (canUndo) {
+          viewDockHTML = `<div class="v00-bottom-bar"><button class="cta-ghost" data-act="undoCheckIn" type="button">取消打卡</button></div>`;
+        } else if (!hideRemindDelete) {
+          viewDockHTML = `<div class="v00-bottom-bar">${isRec
+            ? `<div class="flex gap10">
+                <button class="del-plan" style="flex:1;font-size:14px" data-act="delToday" type="button">${I.trash}删除本次计划</button>
+                <button class="del-plan" style="flex:1;font-size:14px" data-act="delAll" type="button">${I.trash}删除本次和后续</button>
+              </div>`
+            : `<button class="del-plan" data-act="delTask" type="button">${I.trash}删除计划</button>`}</div>`;
+        }
+        return `<div class="page">
+          ${navBar(v00Back("back"), "查看计划", editNavBtn)}
+          <div class="scroll px16 grow" style="padding-top:10px;padding-bottom:24px">
+            <div class="v00-view-card">
+              <div class="v00-sec-bar">事项内容${isBaselineRoutineDetail ? `<span class="diff-badge routine-badge" style="margin-left:auto">基础作息</span>` : ""}</div>
+              <div class="v00-kv-row"><span class="k">事项名称</span><span class="v">${esc(contentPrimary)}</span></div>
+              <div class="v00-kv-row"><span class="k">补充备注</span><span class="v">${trimmedNote ? esc(trimmedNote) : "暂无"}</span></div>
+              ${viewBpHTML}
+            </div>
+            <div class="v00-view-card">
+              <div class="v00-sec-bar">时刻与提醒</div>
+              <div class="v00-kv-row"><span class="k">提醒时间</span><span class="v">${pad(d.hour)}:${pad(d.min)}</span></div>
+              <div class="v00-kv-row"><span class="k">打卡时间</span><span class="v">${done ? "已打卡 07:18" : "未打卡"}</span></div>
+              <div class="v00-kv-row"><span class="k">时间段</span><span class="v">${blkObj.title} ${blkObj.range}</span></div>
+              ${v02SwitchRows.length ? `<div class="mt8" style="background:#F8FAFC;border-radius:12px;padding:0 12px">${v02SwitchRows.join("")}</div>` : lockedRemindStatusHTML}
+            </div>
+            <div class="v00-view-card">
+              <div class="v00-sec-bar">周期与日期</div>
+              <div class="v00-kv-row"><span class="k">计划类型</span><span class="v">${d.cycle ? "循环计划" : "单日计划"}</span></div>
+              ${d.cycle ? `<div class="v00-kv-row"><span class="k">循环规则</span><span class="v">${esc(viewRecurrenceSummary)}</span></div>` : ""}
+              <div class="v00-date-tint">${viewDateRows}</div>
+              <div class="v00-kv-row"><span class="k">持续时间</span><span class="v">${esc(viewDurationSummary)}</span></div>
+            </div>
+          </div>
+          ${viewDockHTML}
+        </div>`;
       }
 
-      return `<div class="page editor-page" style="--accent:${accent.fg}">
-        ${navBar(left.replace('data-act="back"', mode === "edit" ? 'data-act="cancelEdit"' : mode === "add" ? 'data-act="cancelAdd"' : 'data-act="back"'), title, right)}
-        <div class="v02-stage-page" id="v02-stage-swipe">
-          ${liveSwitcher}
+      const activeStageHTML = modIdx === 0 ? contentCard : modIdx === 1 ? timeAndRemindCard : scheduleCard;
+      const editTitle = mode === "edit" ? "编辑计划" : (isConfirmEdit ? "编辑计划" : (S.addTitle || "添加计划"));
+      const editBackAct = mode === "edit" ? "cancelEdit" : "cancelAdd";
+
+      return `<div class="page editor-page" style="--accent:#1677FF">
+        ${navBar(v00Back(editBackAct), editTitle)}
+        ${liveSwitcher}
+        <div class="scroll px16 grow" id="v02-stage-swipe" style="padding-bottom:20px">
           ${activeStageHTML}
-          ${bottomDockHTML}
+        </div>
+        <div class="v00-bottom-bar">
+          ${isBaselineRoutineDetail ? `<div class="v00-ed-tip">基础计划仅支持修改补充备注和提醒时间</div>` : ""}
+          <button class="cta" data-act="${mode === "add" ? "addTask" : "saveTask"}" type="button">确定</button>
+          ${isConfirmEdit ? `<div class="v00-del-links"><button class="v00-del-link" data-act="delDraftInEditor" type="button">${I.trash}删除计划</button></div>` : ""}
         </div>
       </div>`;
     }
@@ -25117,7 +25145,7 @@
             <div class="stamp-share-ribbon-title">日程详情</div>
             <div class="stamp-share-user-row">
               <div class="stamp-share-user">
-                <span class="stamp-share-avatar">${esc(userName.slice(0, 1))}</span>
+                <img class="stamp-share-avatar" src="${A.v00.avatar3d}" alt="${esc(userName)}" style="object-fit:cover" />
                 <span class="stamp-share-uname">${esc(userName)}</span>
               </div>
               <span class="stamp-share-card-pill"><i></i>哈宝健康卡</span>
@@ -25296,7 +25324,7 @@
         <button id="open-prd" class="prd-entry-btn" type="button" title="查看产品需求文档 (PRD)">
           ${I.doc}
           <span>查看 PRD</span>
-          <span class="prd-entry-badge">V0.1 · V0.0</span>
+          <span class="prd-entry-badge">V0.0</span>
         </button>
       `;
       simRow.insertAdjacentElement("afterend", row);
@@ -25555,8 +25583,6 @@
     "family-add": "03-界面/家属管理.md",
     family: "03-界面/家属管理.md",
     notify: "03-界面/打卡通知.md",
-    hardware: "03-界面/硬件管理.md",
-    "hardware-scan": "03-界面/硬件管理.md",
     activity: "03-界面/操作记录.md",
     questionnaire: "03-界面/随访问卷.md",
     "q-progress": "03-界面/随访问卷.md",
@@ -25584,12 +25610,12 @@
   }
   const prdState = {
     open: false,
-    ver: "V0.1",
+    ver: "V0.0",
     docId: null,
     q: "",
   };
   function prdData() {
-    return window.HABAO_PRD || { generatedAt: "", versions: ["V0.1", "V0.0", "总纲"], docs: [] };
+    return window.HABAO_PRD || { generatedAt: "", versions: ["V0.0"], docs: [] };
   }
   function ensurePrdUI() {
     if ($("#prd-backdrop")) return;
@@ -25670,14 +25696,13 @@
       return;
     }
     prdState.open = true;
-    const preferVer = S.gen === "0.0" ? "V0.0" : "V0.1";
+    const preferVer = "V0.0";
     let target = null;
     if (relOrId) {
       target = docs.find((d) => d.id === relOrId)
         || docs.find((d) => d.id === `${prdState.ver}/${relOrId}`)
         || docs.find((d) => d.id === `${preferVer}/${relOrId}`)
-        || docs.find((d) => d.id === `V0.1/${relOrId}`)
-        || docs.find((d) => d.id === `V0.0/${relOrId}`);
+        || docs.find((d) => d.id.endsWith(`/${relOrId}`));
     }
     if (!target && prdState.docId) {
       target = docs.find((d) => d.id === prdState.docId);
@@ -25895,11 +25920,12 @@
     }
 
     function phoneScale() {
-      const wrap = $("#phone-wrap");
-      if (!wrap) return 1;
-      const w = wrap.offsetWidth || 454;
-      const r = wrap.getBoundingClientRect();
-      return r.width > 0 ? r.width / w : 1;
+      const ds = $("#phone-wrap")?.dataset.scale;
+      if (ds) return +ds || 1;
+      const phone = $(".phone");
+      if (!phone) return 1;
+      const r = phone.getBoundingClientRect();
+      return r.width > 0 ? r.width / 454 : 1;
     }
 
     screen.addEventListener("pointerdown", (e) => {
@@ -25951,13 +25977,27 @@
     }, true);
   }
 
+  const _qp = new URLSearchParams(location.search);
+  const _qMode = _qp.get("mode");
+  if (_qMode === "login") { S.loggedIn = false; S.enrolled = false; S.screen = "onboard-login"; S.stack = ["onboard-login"]; }
+  else if (_qMode === "new") { S.loggedIn = true; S.enrolled = false; }
+  else if (_qMode === "demo") { S.loggedIn = true; S.enrolled = true; }
+  if (_qp.get("vip") === "0") {
+    S.vip = false;
+    S.vipByPerson = { ...(S.vipByPerson || {}), [S.currentPersonName || "李建国"]: false };
+  }
+  const _qScreen = _qp.get("screen");
+  if (_qScreen && screens[_qScreen]) {
+    S.screen = _qScreen;
+    S.stack = _qScreen === "home" ? ["home"] : ["home", _qScreen];
+  }
   ensureCareGraph();
   ensureChangelogUI();
   initPhoneDragScroll();
   render();
-  if (new URLSearchParams(location.search).get("changelog") === "1") {
+  if (_qp.get("changelog") === "1") {
     openChangelog(null);
-  } else if (new URLSearchParams(location.search).get("prd") === "1") {
+  } else if (_qp.get("prd") === "1") {
     openPrd(null);
   }
 })();
