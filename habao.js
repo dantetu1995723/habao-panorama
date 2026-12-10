@@ -11657,7 +11657,6 @@
       // 查看计划 · 本次提醒：只压提醒，不动任务与打卡（对齐 RehabPlanStore.setMuted）
       // 总闸关着时拨不开：弹窗引导去个人中心，而不是留一行小字（真机 blockIfGateClosed）
       muteToday() {
-        if (blockedByGate()) return;
         const id = S.taskId;
         S.mutedToday[id] = !S.mutedToday[id];
         render();
