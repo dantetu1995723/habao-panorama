@@ -11667,12 +11667,7 @@
       // 添加 / 编辑计划 · 本次提醒：只压这一次，同样写进草稿
       draftMuteToday() {
         if (!S.draft) return;
-        const cat = taskCatKey(S.draft);
-        // 显示为关（已被静音、或总闸关着）时点它＝想打开
-        const shown = gateOpen(cat) && !S.draft.muteFirst;
-        if (!shown && blockedByGate(cat)) return;
-        // 开关方向是「开 = 会提醒」，而 muteFirst 记的是反过来的「静音」
-        S.draft.muteFirst = shown;
+        S.draft.muteFirst = !S.draft.muteFirst;
         render();
       },
       // 查看计划 · 家属通知：系列级一档（V10.52）。闸＝通知家属 × 已绑定 × 类别；
@@ -23667,9 +23662,11 @@
                   <span style="font-size:calc(14px * var(--fs));font-weight:600;font-variant-numeric:tabular-nums;opacity:.85">${blkObj.range}</span>
                 </div>`
               : `<div class="v02-grid4 tight">${BLOCKS.map(periodChip).join("")}</div>`)}
-          ${v02SwitchRows.length ? `
-            <div class="sec-label">到点提醒</div>
-            <div class="v02-remind-box" style="background:${accent.muted}">${v02SwitchRows.join("")}</div>` : lockedRemindStatusHTML}
+          ${!hideRemindDelete ? `
+            <div class="v00-ed-remind-row">
+              <span class="v00-ed-remind-lbl">到点推送通知</span>
+              <button class="toggle ${!d.muteFirst ? "on" : ""}" data-act="draftMuteToday" type="button"><i></i></button>
+            </div>` : ""}
         </div>`;
 
       // 模块三：周期与日期（计划类型 + 执行日期/起止日期 + 持续时长 + 循环规则）
@@ -23870,7 +23867,7 @@
               <div class="v00-kv-row"><span class="k">提醒时间</span><span class="v">${pad(d.hour)}:${pad(d.min)}</span></div>
               <div class="v00-kv-row"><span class="k">打卡时间</span><span class="v">${done ? "已打卡 07:18" : "未打卡"}</span></div>
               <div class="v00-kv-row"><span class="k">时间段</span><span class="v">${blkObj.title} ${blkObj.range}</span></div>
-              ${v02SwitchRows.length ? `<div class="mt8" style="background:#F8FAFC;border-radius:12px;padding:0 12px">${v02SwitchRows.join("")}</div>` : lockedRemindStatusHTML}
+              <div class="v00-kv-row"><span class="k">到点提醒（本次提醒）</span><span class="v">${(!hideRemindDelete && !done && !S.mutedToday[S.taskId || "t1"]) ? "开启" : "关闭"}</span></div>
             </div>
             <div class="v00-view-card">
               <div class="v00-sec-bar">周期与日期</div>
