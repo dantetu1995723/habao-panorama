@@ -3400,20 +3400,20 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 .v00-dp-tabs.expanded {
-  margin-bottom: 2px;
+  margin-bottom: 14px;
 }
 .v00-dp-tab {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  height: 62px;
-  border-radius: 12px;
-  border: 1.5px solid transparent;
+  gap: 3px;
+  height: 58px;
+  border-radius: 10px;
+  border: 1px solid transparent;
   background: #F4F5F7;
   cursor: pointer;
 }
@@ -3429,19 +3429,41 @@
   font-variant-numeric: tabular-nums;
 }
 .v00-dp-tab.on {
-  background: #EFF6FF;
+  background: #EBF3FF;
   border-color: #1677FF;
 }
 .v00-dp-tab.on .t,
 .v00-dp-tab.on .v {
   color: #1677FF;
 }
+.v00-dp-quicks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.v00-dp-quick {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #F4F5F7;
+  color: #111827;
+  font-size: calc(13.5px * var(--fs));
+  font-weight: 500;
+  cursor: pointer;
+}
+.v00-dp-quick.on {
+  background: #EBF3FF;
+  border-color: #1677FF;
+  color: #1677FF;
+  font-weight: 600;
+}
 .v00-wheel-box {
   position: relative;
   height: 132px;
   overflow: hidden;
   user-select: none;
-  margin: 0 0 16px;
+  margin: 4px 0 18px;
 }
 .v00-wheel-band {
   position: absolute;
