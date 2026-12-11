@@ -9746,8 +9746,18 @@
     if (!yearCol || !monthCol || !dayCol) return;
 
     const od = S.overlayData || {};
+    const today = od.minYmd || toYMD(demoDate());
+    const minBoundYmd = (od.cycle && od.activeTab === "end")
+      ? (od.startYmd && od.startYmd > today ? od.startYmd : today)
+      : today;
+    const minDt = parseYMD(minBoundYmd);
+    const minY = minDt.getFullYear();
+    const minM = minDt.getMonth() + 1;
+    const minD = minDt.getDate();
+
     const tabKey = od.cycle && od.activeTab === "end" ? "endYmd" : "startYmd";
-    const curYmd = od[tabKey] || od.startYmd || toYMD(demoDate());
+    const rawYmd = od[tabKey] || od.startYmd || minBoundYmd;
+    const curYmd = rawYmd < minBoundYmd ? minBoundYmd : rawYmd;
     const initDt = parseYMD(curYmd);
     const state = {
       y: initDt.getFullYear(),
@@ -9767,11 +9777,21 @@
     };
 
     const commitState = () => {
+      const startM = state.y === minY ? minM : 1;
+      if (state.m < startM) state.m = startM;
+      const startD = (state.y === minY && state.m === minM) ? minD : 1;
       const maxD = daysInYM(state.y, state.m);
+      if (state.d < startD) state.d = startD;
       if (state.d > maxD) state.d = maxD;
       const nextYmd = `${state.y}-${pad(state.m)}-${pad(state.d)}`;
       if (S.overlayData) {
         S.overlayData[tabKey] = nextYmd;
+        if (tabKey === "startYmd" && S.overlayData.cycle && S.overlayData.endYmd && S.overlayData.endYmd < nextYmd) {
+          S.overlayData.endYmd = nextYmd;
+          S.overlayData.quickDur = null;
+          const endEl = document.getElementById("v00-dp-end-val");
+          if (endEl) endEl.textContent = `${state.y}年${state.m}月${state.d}日`;
+        }
         if (tabKey === "endYmd" && !syncingInit && nextYmd !== initYmd) {
           S.overlayData.quickDur = null;
           document.querySelectorAll(".v00-dp-quick.on").forEach((b) => b.classList.remove("on"));
@@ -9792,18 +9812,39 @@
       });
     };
 
+    const rebuildMonths = () => {
+      const startM = state.y === minY ? minM : 1;
+      if (state.m < startM) state.m = startM;
+      const expectedCount = 12 - startM + 1;
+      const curItems = monthCol.querySelectorAll(".v00-wheel-item");
+      const firstVal = curItems.length ? Number(curItems[0].dataset.val) : -1;
+      if (curItems.length !== expectedCount || firstVal !== startM) {
+        monthCol.innerHTML = Array.from({ length: expectedCount }, (_, i) => {
+          const m = startM + i;
+          return `<div class="v00-wheel-item${m === state.m ? " on" : ""}" data-val="${m}">${m}月</div>`;
+        }).join("");
+        attachItemClicks(monthCol, "m");
+      }
+      monthCol.scrollTop = (state.m - startM) * ITEM_H;
+      syncColActive(monthCol, state.m);
+    };
+
     const rebuildDays = () => {
+      const startD = (state.y === minY && state.m === minM) ? minD : 1;
       const maxD = daysInYM(state.y, state.m);
+      if (state.d < startD) state.d = startD;
       if (state.d > maxD) state.d = maxD;
-      const prevCount = dayCol.querySelectorAll(".v00-wheel-item").length;
-      if (prevCount !== maxD) {
-        dayCol.innerHTML = Array.from({ length: maxD }, (_, i) => {
-          const day = i + 1;
+      const expectedCount = maxD - startD + 1;
+      const curItems = dayCol.querySelectorAll(".v00-wheel-item");
+      const firstVal = curItems.length ? Number(curItems[0].dataset.val) : -1;
+      if (curItems.length !== expectedCount || firstVal !== startD) {
+        dayCol.innerHTML = Array.from({ length: expectedCount }, (_, i) => {
+          const day = startD + i;
           return `<div class="v00-wheel-item${day === state.d ? " on" : ""}" data-val="${day}">${day}日</div>`;
         }).join("");
-        attachItemClicks(dayCol, "day");
+        attachItemClicks(dayCol, "d");
       }
-      dayCol.scrollTop = (state.d - 1) * ITEM_H;
+      dayCol.scrollTop = (state.d - startD) * ITEM_H;
       syncColActive(dayCol, state.d);
     };
 
@@ -9815,7 +9856,10 @@
       const changed = state[kind] !== val;
       state[kind] = val;
       syncColActive(col, val);
-      if ((kind === "y" || kind === "m") && changed) {
+      if (kind === "y" && changed) {
+        rebuildMonths();
+        rebuildDays();
+      } else if (kind === "m" && changed) {
         rebuildDays();
       }
       commitState();
@@ -11704,20 +11748,27 @@
         if (!S.draft) return;
         syncDraftInputs();
         const d = S.draft;
+        const today = toYMD(demoDate());
         if (!d.cycle) {
           if (S.lockRecurrence && S.screen === "task-add") return;
+          const rawStart = d.onceDate || today;
           openOverlay("planDateSheet", {
             cycle: false,
             activeTab: "start",
-            startYmd: d.onceDate || toYMD(demoDate()),
+            minYmd: today,
+            origStartYmd: null,
+            startYmd: rawStart < today ? today : rawStart,
             endYmd: "",
             quickDur: null,
           });
           return;
         }
         const showOcc = S.screen === "task-edit" && d.cycle;
-        const startYmd = (showOcc ? (d.occurrence || d.onceDate) : d.onceDate) || toYMD(demoDate());
-        const endYmd = resolvedDraftEndYmd(d, startYmd);
+        const rawStart = (showOcc ? (d.occurrence || d.onceDate) : d.onceDate) || today;
+        const startYmd = rawStart < today ? today : rawStart;
+        const rawEnd = resolvedDraftEndYmd(d, startYmd);
+        const endYmd = rawEnd < startYmd ? startYmd : rawEnd;
+        const origStartYmd = (showOcc && d.onceDate && d.onceDate < today) ? d.onceDate : null;
         let quickDur = null;
         if (endYmd === addMonthsMinusOneDay(startYmd, 3) || d.duration === "threeMonths") quickDur = "3m";
         else if (endYmd === addMonthsMinusOneDay(startYmd, 6) || d.duration === "sixMonths") quickDur = "6m";
@@ -11725,6 +11776,8 @@
         openOverlay("planDateSheet", {
           cycle: true,
           activeTab: "start",
+          minYmd: today,
+          origStartYmd,
           startYmd,
           endYmd,
           quickDur,
@@ -12733,6 +12786,10 @@
           const defaultStart = defaultNewPlanStartYmd(orig);
           S.draft.occurrence = defaultStart;
           if (!S.draft.cycle) S.draft.onceDate = defaultStart;
+          else if (orig?.onceDate && defaultStart > orig.onceDate && !S.draft.endDate) {
+            const origEnd = resolvedDraftEndYmd(S.draft, orig.onceDate);
+            if (origEnd >= defaultStart) S.draft.endDate = origEnd;
+          }
         }
         go("task-edit", "replace");
       },
@@ -24048,14 +24105,21 @@
         <button class="v00-sched-btn ${d.cycle ? "on" : ""}" ${lockTypeBtn ? "disabled" : 'data-act="draftCycle" data-v="1"'} type="button">循环计划</button>
       </div>`;
 
+      const todayYmd = toYMD(demoDate());
+      const effectiveStart = d.cycle
+        ? ((anchor && anchor > todayYmd) ? anchor : todayYmd)
+        : ((d.onceDate && d.onceDate > todayYmd) ? d.onceDate : todayYmd);
       const execDateLocked = isBaselineRoutineDetail || (!d.cycle && lockStart);
       const execDateText = d.cycle
-        ? `${fmtSlash(anchor || d.onceDate)}–${fmtSlash(endYmd)}`
-        : fmtOnceCN(d.onceDate);
+        ? `${fmtSlash(effectiveStart)}–${fmtSlash(endYmd < effectiveStart ? effectiveStart : endYmd)}`
+        : fmtOnceCN(effectiveStart);
+      const execDateHintHTML = (mode === "edit" && d.cycle && d.onceDate && effectiveStart > d.onceDate)
+        ? `<div class="v00-sched-date-hint">原计划始于 ${fmtSlash(d.onceDate)}，今日前记录不受影响</div>`
+        : "";
       const execDateRowHTML = `<button class="v00-sched-date-row" ${execDateLocked ? "disabled" : 'data-act="openPlanDateSheet"'} type="button">
         <span class="v00-sched-date-lbl">执行日期</span>
         <span class="v00-sched-date-val"><span>${execDateText}</span>${I.chevR}</span>
-      </button>`;
+      </button>${execDateHintHTML}`;
 
       const cUnit = (d.intervalUnit === "week" || d.intervalUnit === "month") ? d.intervalUnit : "day";
       const cCount = clampRuleInterval(d.intervalCount, cUnit);
@@ -24992,15 +25056,33 @@
         const dt = parseYMD(ymd);
         return `${dt.getFullYear()}年${dt.getMonth() + 1}月${dt.getDate()}日`;
       };
-      const wheelYmd = (od.cycle && od.activeTab === "end")
-        ? (od.endYmd || od.startYmd || toYMD(demoDate()))
-        : (od.startYmd || toYMD(demoDate()));
+      const fmtSlashShort = (ymd) => {
+        const dt = parseYMD(ymd);
+        return `${dt.getFullYear()}/${dt.getMonth() + 1}/${dt.getDate()}`;
+      };
+      const today = od.minYmd || toYMD(demoDate());
+      const minBoundYmd = (od.cycle && od.activeTab === "end")
+        ? (od.startYmd && od.startYmd > today ? od.startYmd : today)
+        : today;
+      const minDt = parseYMD(minBoundYmd);
+      const minY = minDt.getFullYear();
+      const minM = minDt.getMonth() + 1;
+      const minD = minDt.getDate();
+
+      const rawWheelYmd = (od.cycle && od.activeTab === "end")
+        ? (od.endYmd || minBoundYmd)
+        : (od.startYmd || minBoundYmd);
+      const wheelYmd = rawWheelYmd < minBoundYmd ? minBoundYmd : rawWheelYmd;
       const dt = parseYMD(wheelYmd);
       const curY = dt.getFullYear();
       const curM = dt.getMonth() + 1;
       const curD = dt.getDate();
+      const startM = curY === minY ? minM : 1;
+      const startD = (curY === minY && curM === minM) ? minD : 1;
       const maxD = new Date(curY, curM, 0).getDate();
-      const years = Array.from({ length: 11 }, (_, i) => 2025 + i);
+      const years = Array.from({ length: 11 }, (_, i) => minY + i);
+      const months = Array.from({ length: 12 - startM + 1 }, (_, i) => startM + i);
+      const days = Array.from({ length: maxD - startD + 1 }, (_, i) => startD + i);
       return `
       <div class="scrim bottom" data-act="close">
         <div class="sheet v00-dp-sheet" onclick="event.stopPropagation()">
@@ -25016,6 +25098,7 @@
                 <span class="v" id="v00-dp-end-val">${fmtTabCN(od.endYmd)}</span>
               </button>
             </div>
+            ${od.origStartYmd ? `<div class="v00-dp-hint">原计划始于 ${fmtSlashShort(od.origStartYmd)}，今日前记录不受影响</div>` : ""}
             ${od.activeTab === "end" ? `
               <div class="v00-dp-quicks">
                 <button class="v00-dp-quick ${od.quickDur === "3m" ? "on" : ""}" data-act="planDateQuick" data-q="3m" type="button">3个月</button>
@@ -25030,10 +25113,10 @@
                 ${years.map((y) => `<div class="v00-wheel-item${y === curY ? " on" : ""}" data-val="${y}">${y}年</div>`).join("")}
               </div>
               <div class="v00-wheel-col" data-wheel="month">
-                ${Array.from({ length: 12 }, (_, i) => i + 1).map((m) => `<div class="v00-wheel-item${m === curM ? " on" : ""}" data-val="${m}">${m}月</div>`).join("")}
+                ${months.map((m) => `<div class="v00-wheel-item${m === curM ? " on" : ""}" data-val="${m}">${m}月</div>`).join("")}
               </div>
               <div class="v00-wheel-col" data-wheel="day">
-                ${Array.from({ length: maxD }, (_, i) => i + 1).map((day) => `<div class="v00-wheel-item${day === curD ? " on" : ""}" data-val="${day}">${day}日</div>`).join("")}
+                ${days.map((day) => `<div class="v00-wheel-item${day === curD ? " on" : ""}" data-val="${day}">${day}日</div>`).join("")}
               </div>
             </div>
           </div>

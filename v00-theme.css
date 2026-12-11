@@ -3534,4 +3534,17 @@
   font-weight: 600;
   cursor: pointer;
 }
+.v00-sched-date-hint {
+  font-size: calc(12px * var(--fs));
+  color: #9CA3AF;
+  margin: 6px 0 2px;
+  line-height: 1.4;
+}
+.v00-dp-hint {
+  text-align: center;
+  font-size: calc(12px * var(--fs));
+  color: #9CA3AF;
+  margin: -6px 0 12px;
+  line-height: 1.4;
+}
 
