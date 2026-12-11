@@ -11270,8 +11270,61 @@
       draftRule() {
         if (!S.draft) return;
         syncDraftInputs();
-        S.draft.rule = el.dataset.r;
+        const r = el.dataset.r;
+        const prevRule = S.draft.rule;
+        if (r === "custom") {
+          const d = S.draft;
+          if (!(d.rule === "custom" || d.didCustomizeRule)) {
+            let unit = "day";
+            let count = 2;
+            if (d.cat === "appointment" || prevRule === "monthly") {
+              unit = "month";
+              count = 3;
+            } else if (prevRule === "weekly") {
+              unit = "week";
+              count = 2;
+            }
+            d.intervalUnit = unit;
+            d.intervalCount = count;
+          } else {
+            const unit = (d.intervalUnit === "week" || d.intervalUnit === "month") ? d.intervalUnit : "day";
+            d.intervalUnit = unit;
+            d.intervalCount = clampRuleInterval(d.intervalCount, unit);
+          }
+          d.didCustomizeRule = true;
+        }
+        S.draft.rule = r;
         const opts = durationOpts(S.draft.rule, S.draft.intervalUnit);
+        if (S.draft.duration && !opts.some(([id]) => id === S.draft.duration)) {
+          S.draft.duration = "oneYear";
+          S.draft.endDate = null;
+          S.draft.customDays = null;
+        }
+        render();
+      },
+      draftCustomStep() {
+        if (!S.draft) return;
+        syncDraftInputs();
+        const dir = +el.dataset.dir || 0;
+        const u = (S.draft.intervalUnit === "week" || S.draft.intervalUnit === "month") ? S.draft.intervalUnit : "day";
+        const next = clampRuleInterval((S.draft.intervalCount || 2) + dir, u);
+        if (next === S.draft.intervalCount && S.draft.rule === "custom") return;
+        S.draft.intervalUnit = u;
+        S.draft.intervalCount = next;
+        S.draft.didCustomizeRule = true;
+        S.draft.rule = "custom";
+        render();
+      },
+      draftCustomUnit() {
+        if (!S.draft) return;
+        syncDraftInputs();
+        const u = el.dataset.u;
+        if (u !== "day" && u !== "week" && u !== "month") return;
+        S.draft.intervalUnit = u;
+        S.draft.intervalCount = clampRuleInterval(S.draft.intervalCount || 2, u);
+        S.draft.didCustomizeRule = true;
+        S.draft.rule = "custom";
+        const opts = durationOpts("custom", u);
         if (S.draft.duration && !opts.some(([id]) => id === S.draft.duration)) {
           S.draft.duration = "oneYear";
           S.draft.endDate = null;
@@ -23741,82 +23794,75 @@
         return customRuleDisplayName(d.intervalCount, d.intervalUnit);
       })();
 
-      const planTypeHTML = isBaselineRoutineDetail
-        ? `<div class="flex gap8">
-            ${chip({ selected: !d.cycle, label: "单日计划", icon: I.cal, act: "", extra: 'data-v="0"', locked: true })}
-            ${chip({ selected: d.cycle, label: "循环计划", icon: I.cycle, act: "", extra: 'data-v="1"', locked: true })}
-          </div>`
-        : ((viewing || lockRec)
-          ? `<div class="v02-active-chip" style="background:${accent.muted};color:${accent.fg}">
-              <span style="display:inline-flex;opacity:.85">${d.cycle ? I.cycle : I.cal}</span>
-              <span style="font-size:calc(15px * var(--fs));font-weight:700">${d.cycle ? "循环计划" : "单日计划"}</span>
-            </div>`
-          : `<div class="flex gap8">
-              ${chip({ selected: !d.cycle, label: "单日计划", icon: I.cal, act: "draftCycle", extra: 'data-v="0"', locked: lockRec })}
-              ${chip({ selected: d.cycle, label: "循环计划", icon: I.cycle, act: "draftCycle", extra: 'data-v="1"', locked: lockRec })}
-            </div>`);
+      const fmtOnceCN = (ymd) => {
+        const dt = parseYMD(ymd || toYMD(demoDate()));
+        return `${dt.getFullYear()}年${dt.getMonth() + 1}月${dt.getDate()}日`;
+      };
+      const fmtSlash = (ymd) => {
+        const dt = parseYMD(ymd || toYMD(demoDate()));
+        return `${dt.getFullYear()}/${dt.getMonth() + 1}/${dt.getDate()}`;
+      };
 
-      const durationHTML = isBaselineRoutineDetail
-        ? `<div class="v02-grid4">${durationOpts(d.rule, d.intervalUnit).map(([id, lab]) =>
-            chip({ selected: d.duration === id, label: lab, act: "", extra: `data-d="${id}"`, compact: true, locked: true })).join("")}
-            <label class="opt-chip compact v02-flex-days-chip${isCustomDurSelected ? " on" : ""}" style="background:${isCustomDurSelected ? accent.fg : "rgba(130,142,165,.10)"};color:${isCustomDurSelected ? "#fff" : "rgba(130,142,165,.50)"};border-color:${isCustomDurSelected ? "transparent" : "rgba(130,142,165,.24)"}">
-              <input id="flex-dur-days" class="v02-flex-days-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" value="${totalDurationDays}" aria-label="灵活持续天数" disabled readonly />
-              <span class="v02-flex-days-unit">天</span>
-            </label>
-          </div>`
-        : (viewing
-          ? `<div class="v02-active-chip" style="background:${accent.muted};color:${accent.fg}">
-              <span style="display:inline-flex;opacity:.85">${I.clock}</span>
-              <span style="font-size:calc(15px * var(--fs));font-weight:700;font-variant-numeric:tabular-nums">${esc(viewDurationSummary)}</span>
-            </div>`
-          : `<div class="v02-grid4">${durationOpts(d.rule, d.intervalUnit).map(([id, lab]) =>
-              chip({ selected: d.duration === id, label: lab, act: "draftDur", extra: `data-d="${id}"`, compact: true })).join("")}
-              <label class="opt-chip compact v02-flex-days-chip${isCustomDurSelected ? " on" : ""}" style="background:${isCustomDurSelected ? accent.fg : accent.muted};color:${isCustomDurSelected ? "#fff" : accent.fg};border-color:${isCustomDurSelected ? "transparent" : `${accent.fg}60`}">
-                <input id="flex-dur-days" class="v02-flex-days-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" value="${totalDurationDays}" aria-label="灵活持续天数" />
-                <span class="v02-flex-days-unit">天</span>
-              </label>
-            </div>`);
+      const lockTypeBtn = isBaselineRoutineDetail || lockRec;
+      const planTypeHTML = `<div class="v00-sched-grid2">
+        <button class="v00-sched-btn ${!d.cycle ? "on" : ""}" ${lockTypeBtn ? "disabled" : 'data-act="draftCycle" data-v="0"'} type="button">单日计划</button>
+        <button class="v00-sched-btn ${d.cycle ? "on" : ""}" ${lockTypeBtn ? "disabled" : 'data-act="draftCycle" data-v="1"'} type="button">循环计划</button>
+      </div>`;
 
-      const recurrenceHTML = isBaselineRoutineDetail
-        ? `<div class="v02-grid4">${[["daily", "每日"], ["weekly", "每周"], ["monthly", "每月"]].map(([r, lab]) =>
-            chip({ selected: d.rule === r, label: lab, act: "", extra: `data-r="${r}"`, compact: true, locked: true })).join("")}
-            ${chip({ selected: d.rule === "custom", label: d.rule === "custom" ? customRuleDisplayName(d.intervalCount, d.intervalUnit) : "自定义", act: "", compact: true, locked: true })}
+      const execDateAct = d.cycle ? "openSeriesEnd" : "openOnceDate";
+      const execDateLocked = isBaselineRoutineDetail || (!d.cycle && lockStart);
+      const execDateText = d.cycle
+        ? `${fmtSlash(anchor || d.onceDate)}–${fmtSlash(endYmd)}`
+        : fmtOnceCN(d.onceDate);
+      const execDateRowHTML = `<button class="v00-sched-date-row" ${execDateLocked ? "disabled" : `data-act="${execDateAct}"`} type="button">
+        <span class="v00-sched-date-lbl">执行日期</span>
+        <span class="v00-sched-date-val"><span>${execDateText}</span>${I.chevR}</span>
+      </button>`;
+
+      const cUnit = (d.intervalUnit === "week" || d.intervalUnit === "month") ? d.intervalUnit : "day";
+      const cCount = clampRuleInterval(d.intervalCount, cUnit);
+      const cUnitLabel = cUnit === "week" ? "周" : (cUnit === "month" ? "月" : "天");
+      const canStepDown = clampRuleInterval(cCount - 1, cUnit) < cCount;
+      const canStepUp = clampRuleInterval(cCount + 1, cUnit) > cCount;
+
+      const recurrenceHTML = `
+        <div class="v00-sched-grid3">
+          ${[["daily", "每日"], ["weekly", "每周"], ["monthly", "每月"]].map(([r, lab]) =>
+            `<button class="v00-sched-btn ${d.rule === r ? "on" : ""}" ${isBaselineRoutineDetail ? "disabled" : `data-act="draftRule" data-r="${r}"`} type="button">${lab}</button>`
+          ).join("")}
+        </div>
+        ${d.rule === "weekly" ? `<div class="v00-wk-grid7">${weekdays.map(([n, lab]) =>
+          `<button class="v00-wk-chip ${(d.weekdays || []).includes(n) ? "on" : ""}" ${isBaselineRoutineDetail ? "disabled" : `data-act="draftWeek" data-w="${n}"`} type="button">周${lab}</button>`
+        ).join("")}</div>` : ""}
+        ${d.rule === "monthly" ? `<div class="month-day-grid mt8">${Array.from({ length: 31 }, (_, i) => i + 1).map((day) =>
+          chip({ selected: (d.monthDays || []).includes(day), label: String(day), act: isBaselineRoutineDetail ? "" : "draftMonthDay", extra: `data-d="${day}"`, compact: true, locked: isBaselineRoutineDetail })).join("")}
+          ${chip({ selected: (d.monthDays || []).includes(0), label: "月末", act: isBaselineRoutineDetail ? "" : "draftMonthDay", extra: 'data-d="0"', compact: true, locked: isBaselineRoutineDetail })}</div>
+          <div class="month-day-hint">${monthDayDynamicNote(d.monthDays || [])}</div>` : ""}
+        <div class="v00-sched-grid3" style="margin-top:10px">
+          <button class="v00-sched-btn ${d.rule === "custom" ? "on" : ""}" ${isBaselineRoutineDetail ? "disabled" : 'data-act="draftRule" data-r="custom"'} type="button">自定义</button>
+        </div>
+        ${d.rule === "custom" ? `<div class="v00-custom-inline">
+          <div class="v00-custom-stepper">
+            <button class="v00-custom-step-btn" ${(isBaselineRoutineDetail || !canStepDown) ? "disabled" : 'data-act="draftCustomStep" data-dir="-1"'} type="button">−</button>
+            <span class="v00-custom-lbl">每</span>
+            <span class="v00-custom-num">${cCount}</span>
+            <span class="v00-custom-lbl">${cUnitLabel}</span>
+            <button class="v00-custom-step-btn" ${(isBaselineRoutineDetail || !canStepUp) ? "disabled" : 'data-act="draftCustomStep" data-dir="1"'} type="button">+</button>
           </div>
-          ${d.rule === "weekly" ? `<div class="flex gap6 mt10">${weekdays.map(([n, lab]) =>
-            chip({ selected: (d.weekdays || []).includes(n), label: lab, act: "", extra: `data-w="${n}"`, compact: true, locked: true })).join("")}</div>` : ""}
-          ${d.rule === "monthly" ? `<div class="month-day-grid mt8">${Array.from({ length: 31 }, (_, i) => i + 1).map((day) =>
-            chip({ selected: (d.monthDays || []).includes(day), label: String(day), act: "", extra: `data-d="${day}"`, compact: true, locked: true })).join("")}
-            ${chip({ selected: (d.monthDays || []).includes(0), label: "月末", act: "", extra: 'data-d="0"', compact: true, locked: true })}</div>
-            <div class="month-day-hint">${monthDayDynamicNote(d.monthDays || [])}</div>` : ""}`
-        : (viewing
-          ? `<div class="v02-active-chip" style="background:${accent.muted};color:${accent.fg}">
-              <span style="display:inline-flex;opacity:.85">${I.cycle}</span>
-              <span style="font-size:calc(15px * var(--fs));font-weight:700">${esc(viewRecurrenceSummary)}</span>
-            </div>`
-          : `<div class="v02-grid4">${[["daily", "每日"], ["weekly", "每周"], ["monthly", "每月"]].map(([r, lab]) =>
-              chip({ selected: d.rule === r, label: lab, act: "draftRule", extra: `data-r="${r}"`, compact: true })).join("")}
-              ${chip({ selected: d.rule === "custom", label: d.rule === "custom" ? customRuleDisplayName(d.intervalCount, d.intervalUnit) : "自定义", act: "openCustomRule", compact: true })}
-            </div>
-            ${d.rule === "weekly" ? `<div class="flex gap6 mt10">${weekdays.map(([n, lab]) =>
-              chip({ selected: (d.weekdays || []).includes(n), label: lab, act: "draftWeek", extra: `data-w="${n}"`, compact: true })).join("")}</div>` : ""}
-            ${d.rule === "monthly" ? `<div class="month-day-grid mt8">${Array.from({ length: 31 }, (_, i) => i + 1).map((day) =>
-              chip({ selected: (d.monthDays || []).includes(day), label: String(day), act: "draftMonthDay", extra: `data-d="${day}"`, compact: true })).join("")}
-              ${chip({ selected: (d.monthDays || []).includes(0), label: "月末", act: "draftMonthDay", extra: 'data-d="0"', compact: true })}</div>
-              <div class="month-day-hint">${monthDayDynamicNote(d.monthDays || [])}</div>` : ""}`);
+          <div class="v00-custom-units">
+            ${[["day", "天"], ["week", "周"], ["month", "月"]].map(([u, uLab]) =>
+              `<button class="v00-custom-unit-btn ${cUnit === u ? "on" : ""}" ${isBaselineRoutineDetail ? "disabled" : `data-act="draftCustomUnit" data-u="${u}"`} type="button">${uLab}</button>`
+            ).join("")}
+          </div>
+        </div>` : ""}`;
 
       const scheduleCard = `
         <div class="v02-editor-card">
-          ${modHead(I.cal, "周期与日期", routineBadgeHTML)}
-          <div class="sec-label" style="margin-top:0">计划类型</div>
+          <div class="v00-sched-sec-lbl" style="margin-top:0">计划类型</div>
           ${planTypeHTML}
-          <div class="sec-label">${d.cycle ? "起止日期" : "执行日期"}</div>
-          <div class="v02-dates-list" style="background:${accent.muted}">
-            ${datesRowsHTML}
-          </div>
+          ${execDateRowHTML}
           ${d.cycle ? `
-            <div class="sec-label">持续时长</div>
-            ${durationHTML}
-            <div class="sec-label">循环规则</div>
+            <div class="v00-sched-sec-lbl">循环规则</div>
             ${recurrenceHTML}
           ` : ""}
         </div>`;
