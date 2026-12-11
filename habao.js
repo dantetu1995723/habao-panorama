@@ -207,27 +207,27 @@
   const SEED = [
     // V10.312：origin:"baseline" = 来自「康复基础日程」整套（作息 / 用药 / 复查 / 测血压等）；无此标记即手建计划
     // V10.320：起床是一天计划的第一个条目（07:00）；晨起测血压对齐临床规范排在起床后静坐测量（07:10）
-    { id: "t0", title: "起床", h: 7, m: 0, cat: "rest", note: "晨起舒展放松，保持室内空气流通", origin: "baseline", routineSkeleton: true },
-    { id: "t1", title: "起床测血压", h: 7, m: 10, cat: "monitoring", note: "依据出院记录，确诊高血压3级，晨起静坐5分钟后测量", origin: "baseline" },
-    { id: "t2", title: "晨起温水", h: 7, m: 15, cat: "diet", note: "200–300 ml 温水" },
-    { id: "t3", title: "早餐", h: 7, m: 30, cat: "diet", note: "低盐低脂，搭配粗粮", origin: "baseline", routineSkeleton: true },
-    { id: "t4", title: "服用阿司匹林肠溶片", h: 8, m: 0, cat: "medication", note: "依据出院记录，阿司匹林肠溶片每日用药一次", origin: "baseline" },
-    { id: "t5", title: "服用美托洛尔缓释片", h: 8, m: 30, cat: "medication", note: "依据出院记录，美托洛尔缓释片每日用药一次", origin: "baseline" },
-    { id: "t6", title: "晨间散步", h: 9, m: 0, cat: "exercise", note: "匀速步行，心率 ≤ 110 bpm" },
-    { id: "t7", title: "上肢康复操", h: 10, m: 0, cat: "exercise", note: "坐姿弹力带训练 · 2 组 × 10 次" },
+    { id: "t0", title: "起床", h: 7, m: 0, cat: "rest", note: "晨起舒展放松，保持室内空气流通", origin: "baseline", routineSkeleton: true, onceDate: "2026-09-07" },
+    { id: "t1", title: "起床测血压", h: 7, m: 10, cat: "monitoring", note: "依据出院记录，确诊高血压3级，晨起静坐5分钟后测量", origin: "baseline", onceDate: "2026-09-07" },
+    { id: "t2", title: "晨起温水", h: 7, m: 15, cat: "diet", note: "200–300 ml 温水", onceDate: "2026-09-07" },
+    { id: "t3", title: "早餐", h: 7, m: 30, cat: "diet", note: "低盐低脂，搭配粗粮", origin: "baseline", routineSkeleton: true, onceDate: "2026-09-07" },
+    { id: "t4", title: "服用阿司匹林肠溶片", h: 8, m: 0, cat: "medication", note: "依据出院记录，阿司匹林肠溶片每日用药一次", origin: "baseline", onceDate: "2026-09-07" },
+    { id: "t5", title: "服用美托洛尔缓释片", h: 8, m: 30, cat: "medication", note: "依据出院记录，美托洛尔缓释片每日用药一次", origin: "baseline", onceDate: "2026-09-07" },
+    { id: "t6", title: "晨间散步", h: 9, m: 0, cat: "exercise", note: "匀速步行，心率 ≤ 110 bpm", onceDate: "2026-09-07" },
+    { id: "t7", title: "上肢康复操", h: 10, m: 0, cat: "exercise", note: "坐姿弹力带训练 · 2 组 × 10 次", onceDate: "2026-09-07" },
     { id: "t8", title: "上午加餐", h: 10, m: 30, cat: "diet", note: "一份水果 / 坚果", cycle: false },
-    { id: "t9", title: "午餐", h: 12, m: 0, cat: "diet", note: "午餐控盐 · 每日盐摄入 < 5g · 多蔬菜", origin: "baseline", routineSkeleton: true },
-    { id: "t10", title: "午休", h: 13, m: 0, cat: "rest", note: "保持安静环境，避免手机", origin: "baseline", routineSkeleton: true },
-    { id: "t11", title: "测心率", h: 14, m: 0, cat: "monitoring", note: "记录静息心率与自觉症状" },
-    { id: "t12", title: "下午散步", h: 15, m: 0, cat: "exercise", note: "选择平坦路面，注意防滑" },
-    { id: "t13", title: "饮水提醒", h: 16, m: 0, cat: "diet", note: "累计饮水 ≥ 800 ml（全天 1.5–2 L）" },
-    { id: "t14", title: "晚餐", h: 18, m: 0, cat: "diet", note: "七分饱 · 少油少盐", origin: "baseline", routineSkeleton: true },
-    { id: "t15", title: "晚间散步", h: 19, m: 0, cat: "exercise", note: "饭后半小时 · 慢速" },
-    { id: "t16", title: "服用阿托伐他汀钙片", h: 21, m: 0, cat: "medication", note: "依据出院记录，阿托伐他汀钙片每晚用药一次", origin: "baseline" },
-    { id: "t17", title: "放松冥想", h: 21, m: 30, cat: "rest", note: "深呼吸练习 · 478 呼吸法" },
-    { id: "t18", title: "准备入睡", h: 22, m: 0, cat: "rest", note: "关闭屏幕，调暗灯光" },
-    { id: "t18_routine", title: "上床睡觉", h: 22, m: 0, cat: "rest", note: "保持卧室安静避光，规律入睡", origin: "baseline", routineSkeleton: true },
-    { id: "t19", title: "心内科复查", h: 9, m: 0, cat: "appointment", note: "依据出院记录，每月复查一次，带齐近期血压/心率记录", origin: "baseline" },
+    { id: "t9", title: "午餐", h: 12, m: 0, cat: "diet", note: "午餐控盐 · 每日盐摄入 < 5g · 多蔬菜", origin: "baseline", routineSkeleton: true, onceDate: "2026-09-07" },
+    { id: "t10", title: "午休", h: 13, m: 0, cat: "rest", note: "保持安静环境，避免手机", origin: "baseline", routineSkeleton: true, onceDate: "2026-09-07" },
+    { id: "t11", title: "测心率", h: 14, m: 0, cat: "monitoring", note: "记录静息心率与自觉症状", onceDate: "2026-09-07" },
+    { id: "t12", title: "下午散步", h: 15, m: 0, cat: "exercise", note: "选择平坦路面，注意防滑", onceDate: "2026-09-07" },
+    { id: "t13", title: "饮水提醒", h: 16, m: 0, cat: "diet", note: "累计饮水 ≥ 800 ml（全天 1.5–2 L）", onceDate: "2026-09-07" },
+    { id: "t14", title: "晚餐", h: 18, m: 0, cat: "diet", note: "七分饱 · 少油少盐", origin: "baseline", routineSkeleton: true, onceDate: "2026-09-07" },
+    { id: "t15", title: "晚间散步", h: 19, m: 0, cat: "exercise", note: "饭后半小时 · 慢速", onceDate: "2026-09-07" },
+    { id: "t16", title: "服用阿托伐他汀钙片", h: 21, m: 0, cat: "medication", note: "依据出院记录，阿托伐他汀钙片每晚用药一次", origin: "baseline", onceDate: "2026-09-07" },
+    { id: "t17", title: "放松冥想", h: 21, m: 30, cat: "rest", note: "深呼吸练习 · 478 呼吸法", onceDate: "2026-09-07" },
+    { id: "t18", title: "准备入睡", h: 22, m: 0, cat: "rest", note: "关闭屏幕，调暗灯光", onceDate: "2026-09-07" },
+    { id: "t18_routine", title: "上床睡觉", h: 22, m: 0, cat: "rest", note: "保持卧室安静避光，规律入睡", origin: "baseline", routineSkeleton: true, onceDate: "2026-09-07" },
+    { id: "t19", title: "心内科复查", h: 9, m: 0, cat: "appointment", note: "依据出院记录，每月复查一次，带齐近期血压/心率记录", origin: "baseline", onceDate: "2026-09-07" },
   ];
   // 真机模拟：SEED 是 const 绑定、内容可变；冷启动时从这份快照还原
   const SEED0 = SEED.map((t) => ({ ...t }));
@@ -11775,9 +11775,9 @@
         const endYmd = rawEnd < minEnd ? minEnd : rawEnd;
         const quickBase = startYmd > today ? startYmd : today;
         let quickDur = null;
-        if (endYmd === addMonthsMinusOneDay(quickBase, 3) || d.duration === "threeMonths") quickDur = "3m";
-        else if (endYmd === addMonthsMinusOneDay(quickBase, 6) || d.duration === "sixMonths") quickDur = "6m";
-        else if (endYmd === addMonthsMinusOneDay(quickBase, 12) || d.duration === "oneYear") quickDur = "1y";
+        if (endYmd === addMonthsMinusOneDay(quickBase, 3)) quickDur = "3m";
+        else if (endYmd === addMonthsMinusOneDay(quickBase, 6)) quickDur = "6m";
+        else if (endYmd === addMonthsMinusOneDay(quickBase, 12)) quickDur = "1y";
         openOverlay("planDateSheet", {
           cycle: true,
           isEdit,
