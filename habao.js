@@ -9163,6 +9163,7 @@
     bindEdgeBack();
     bindWheelCols();
     bindMonthWheel();
+    bindPlanDateWheel();
     const draft = document.getElementById("chat-draft");
     if (draft) {
       draft.oninput = () => { S.chatDraft = draft.value; syncConsultSend(); };
@@ -9718,6 +9719,149 @@
 
     setupCol(yearCol, "year");
     setupCol(monthCol, "month");
+  }
+
+  function addMonthsMinusOneDay(ymd, months) {
+    const dt = parseYMD(ymd || toYMD(demoDate()));
+    return toYMD(new Date(dt.getFullYear(), dt.getMonth() + months, dt.getDate() - 1));
+  }
+
+  function bindPlanDateWheel() {
+    const box = document.getElementById("v00-date-wheel-box");
+    if (!box) return;
+    const ITEM_H = 44;
+    const yearCol = box.querySelector('.v00-wheel-col[data-wheel="year"]');
+    const monthCol = box.querySelector('.v00-wheel-col[data-wheel="month"]');
+    const dayCol = box.querySelector('.v00-wheel-col[data-wheel="day"]');
+    if (!yearCol || !monthCol || !dayCol) return;
+
+    const od = S.overlayData || {};
+    const tabKey = od.cycle && od.activeTab === "end" ? "endYmd" : "startYmd";
+    const curYmd = od[tabKey] || od.startYmd || toYMD(demoDate());
+    const initDt = parseYMD(curYmd);
+    const state = {
+      y: initDt.getFullYear(),
+      m: initDt.getMonth() + 1,
+      d: initDt.getDate(),
+    };
+
+    const daysInYM = (y, m) => new Date(y, m, 0).getDate();
+    const syncColActive = (col, val) => {
+      col.querySelectorAll(".v00-wheel-item").forEach((el) => {
+        el.classList.toggle("on", Number(el.dataset.val) === val);
+      });
+    };
+
+    const commitState = () => {
+      const maxD = daysInYM(state.y, state.m);
+      if (state.d > maxD) state.d = maxD;
+      const nextYmd = `${state.y}-${pad(state.m)}-${pad(state.d)}`;
+      if (S.overlayData) {
+        S.overlayData[tabKey] = nextYmd;
+        if (tabKey === "endYmd") {
+          S.overlayData.quickDur = null;
+          document.querySelectorAll(".v00-dp-quick.on").forEach((b) => b.classList.remove("on"));
+        }
+      }
+      const valEl = document.getElementById(tabKey === "endYmd" ? "v00-dp-end-val" : "v00-dp-start-val");
+      if (valEl) valEl.textContent = `${state.y}年${state.m}月${state.d}日`;
+    };
+
+    const attachItemClicks = (col, kind) => {
+      col.querySelectorAll(".v00-wheel-item").forEach((item, idx) => {
+        item.onclick = (e) => {
+          e.stopPropagation();
+          if (col._dragMoved) return;
+          col.scrollTo({ top: idx * ITEM_H, behavior: "smooth" });
+          applyIndex(col, kind, idx);
+        };
+      });
+    };
+
+    const rebuildDays = () => {
+      const maxD = daysInYM(state.y, state.m);
+      if (state.d > maxD) state.d = maxD;
+      const prevCount = dayCol.querySelectorAll(".v00-wheel-item").length;
+      if (prevCount !== maxD) {
+        dayCol.innerHTML = Array.from({ length: maxD }, (_, i) => {
+          const day = i + 1;
+          return `<div class="v00-wheel-item${day === state.d ? " on" : ""}" data-val="${day}">${day}日</div>`;
+        }).join("");
+        attachItemClicks(dayCol, "day");
+      }
+      dayCol.scrollTop = (state.d - 1) * ITEM_H;
+      syncColActive(dayCol, state.d);
+    };
+
+    const applyIndex = (col, kind, idx) => {
+      const items = col.querySelectorAll(".v00-wheel-item");
+      if (!items.length) return;
+      const clamped = Math.min(Math.max(idx, 0), items.length - 1);
+      const val = Number(items[clamped].dataset.val);
+      const changed = state[kind] !== val;
+      state[kind] = val;
+      syncColActive(col, val);
+      if ((kind === "y" || kind === "m") && changed) {
+        rebuildDays();
+      }
+      commitState();
+    };
+
+    const setupCol = (col, kind) => {
+      const items = Array.from(col.querySelectorAll(".v00-wheel-item"));
+      const curVal = state[kind];
+      const initIdx = Math.max(0, items.findIndex((el) => Number(el.dataset.val) === curVal));
+      col.scrollTop = initIdx * ITEM_H;
+      syncColActive(col, Number(items[initIdx]?.dataset.val));
+      attachItemClicks(col, kind);
+
+      let snapTimer = null;
+      col.onscroll = () => {
+        const idx = Math.round(col.scrollTop / ITEM_H);
+        applyIndex(col, kind, idx);
+        clearTimeout(snapTimer);
+        snapTimer = setTimeout(() => {
+          const targetIdx = Math.round(col.scrollTop / ITEM_H);
+          const targetTop = targetIdx * ITEM_H;
+          if (Math.abs(col.scrollTop - targetTop) > 1) {
+            col.scrollTo({ top: targetTop, behavior: "smooth" });
+          }
+        }, 90);
+      };
+
+      let dragging = false;
+      let startY = 0;
+      let startScroll = 0;
+      col.onpointerdown = (e) => {
+        dragging = true;
+        col._dragMoved = false;
+        startY = e.clientY;
+        startScroll = col.scrollTop;
+        col.style.scrollSnapType = "none";
+        col.setPointerCapture(e.pointerId);
+      };
+      col.onpointermove = (e) => {
+        if (!dragging) return;
+        const dy = e.clientY - startY;
+        if (Math.abs(dy) > 4) col._dragMoved = true;
+        col.scrollTop = startScroll - dy;
+      };
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        col.style.scrollSnapType = "";
+        const idx = Math.round(col.scrollTop / ITEM_H);
+        col.scrollTo({ top: idx * ITEM_H, behavior: "smooth" });
+        applyIndex(col, kind, idx);
+        setTimeout(() => { col._dragMoved = false; }, 0);
+      };
+      col.onpointerup = endDrag;
+      col.onpointercancel = endDrag;
+    };
+
+    setupCol(yearCol, "y");
+    setupCol(monthCol, "m");
+    setupCol(dayCol, "d");
   }
 
   function bindLongPresses() {
@@ -11531,6 +11675,77 @@
         const nums = [...set].filter((x) => x !== 0).sort((a, b) => a - b);
         S.draft.monthDays = set.has(0) ? nums.concat(0) : nums;
         render();
+      },
+      openPlanDateSheet() {
+        if (!S.draft) return;
+        syncDraftInputs();
+        const d = S.draft;
+        if (!d.cycle) {
+          if (S.lockRecurrence && S.screen === "task-add") return;
+          openOverlay("planDateSheet", {
+            cycle: false,
+            activeTab: "start",
+            startYmd: d.onceDate || toYMD(demoDate()),
+            endYmd: "",
+            quickDur: null,
+          });
+          return;
+        }
+        const showOcc = S.screen === "task-edit" && d.cycle;
+        const startYmd = (showOcc ? (d.occurrence || d.onceDate) : d.onceDate) || toYMD(demoDate());
+        const endYmd = resolvedDraftEndYmd(d, startYmd);
+        let quickDur = null;
+        if (endYmd === addMonthsMinusOneDay(startYmd, 3) || d.duration === "threeMonths") quickDur = "3m";
+        else if (endYmd === addMonthsMinusOneDay(startYmd, 6) || d.duration === "sixMonths") quickDur = "6m";
+        else if (endYmd === addMonthsMinusOneDay(startYmd, 12) || d.duration === "oneYear") quickDur = "1y";
+        openOverlay("planDateSheet", {
+          cycle: true,
+          activeTab: "start",
+          startYmd,
+          endYmd,
+          quickDur,
+        });
+      },
+      planDateTab() {
+        if (!S.overlayData) return;
+        S.overlayData.activeTab = el.dataset.tab === "end" ? "end" : "start";
+        render();
+      },
+      planDateQuick() {
+        if (!S.overlayData) return;
+        const q = el.dataset.q;
+        const months = q === "3m" ? 3 : q === "6m" ? 6 : q === "1y" ? 12 : 0;
+        if (!months) return;
+        const base = S.overlayData.startYmd || toYMD(demoDate());
+        S.overlayData.endYmd = addMonthsMinusOneDay(base, months);
+        S.overlayData.quickDur = q;
+        S.overlayData.activeTab = "end";
+        render();
+      },
+      confirmPlanDateSheet() {
+        if (!S.draft || !S.overlayData) { closeOverlay(); return; }
+        const od = S.overlayData;
+        if (!od.cycle) {
+          S.draft.onceDate = od.startYmd || S.draft.onceDate || toYMD(demoDate());
+        } else {
+          const startYmd = od.startYmd || toYMD(demoDate());
+          let endYmd = od.endYmd || startYmd;
+          if (endYmd < startYmd) endYmd = startYmd;
+          if (S.screen === "task-edit") S.draft.occurrence = startYmd;
+          else S.draft.onceDate = startYmd;
+          const diffDays = Math.max(1, Math.round((parseYMD(endYmd) - parseYMD(startYmd)) / 86400000) + 1);
+          S.draft.endDate = endYmd;
+          S.draft.customDays = diffDays;
+          S.draft.touchedDuration = true;
+          if (od.quickDur === "3m") S.draft.duration = "threeMonths";
+          else if (od.quickDur === "6m") S.draft.duration = "sixMonths";
+          else if (od.quickDur === "1y") S.draft.duration = "oneYear";
+          else {
+            const matched = durationOpts(S.draft.rule, S.draft.intervalUnit).find(([id]) => durationDayCount(id) === diffDays);
+            S.draft.duration = matched ? matched[0] : null;
+          }
+        }
+        closeOverlay();
       },
       openOnceDate() {
         if (!S.draft || (S.lockRecurrence && S.screen === "task-add")) return;
@@ -23809,12 +24024,11 @@
         <button class="v00-sched-btn ${d.cycle ? "on" : ""}" ${lockTypeBtn ? "disabled" : 'data-act="draftCycle" data-v="1"'} type="button">循环计划</button>
       </div>`;
 
-      const execDateAct = d.cycle ? "openSeriesEnd" : "openOnceDate";
       const execDateLocked = isBaselineRoutineDetail || (!d.cycle && lockStart);
       const execDateText = d.cycle
         ? `${fmtSlash(anchor || d.onceDate)}–${fmtSlash(endYmd)}`
         : fmtOnceCN(d.onceDate);
-      const execDateRowHTML = `<button class="v00-sched-date-row" ${execDateLocked ? "disabled" : `data-act="${execDateAct}"`} type="button">
+      const execDateRowHTML = `<button class="v00-sched-date-row" ${execDateLocked ? "disabled" : 'data-act="openPlanDateSheet"'} type="button">
         <span class="v00-sched-date-lbl">执行日期</span>
         <span class="v00-sched-date-val"><span>${execDateText}</span>${I.chevR}</span>
       </button>`;
@@ -24743,6 +24957,65 @@
           <div class="dp-foot">
             <button type="button" data-act="calToday"${todayBlocked ? " disabled" : ""}>回到今天</button>
             <button class="ok" type="button" data-act="calDone">完成</button>
+          </div>
+        </div>
+      </div>`;
+    },
+    planDateSheet: () => {
+      const od = S.overlayData || {};
+      const fmtTabCN = (ymd) => {
+        if (!ymd) return "—年—月—日";
+        const dt = parseYMD(ymd);
+        return `${dt.getFullYear()}年${dt.getMonth() + 1}月${dt.getDate()}日`;
+      };
+      const wheelYmd = (od.cycle && od.activeTab === "end")
+        ? (od.endYmd || od.startYmd || toYMD(demoDate()))
+        : (od.startYmd || toYMD(demoDate()));
+      const dt = parseYMD(wheelYmd);
+      const curY = dt.getFullYear();
+      const curM = dt.getMonth() + 1;
+      const curD = dt.getDate();
+      const maxD = new Date(curY, curM, 0).getDate();
+      const years = Array.from({ length: 11 }, (_, i) => 2025 + i);
+      return `
+      <div class="scrim bottom" data-act="close">
+        <div class="sheet v00-dp-sheet" onclick="event.stopPropagation()">
+          <div class="v00-dp-title">选择日期</div>
+          ${od.cycle ? `
+            <div class="v00-dp-tabs">
+              <button class="v00-dp-tab ${od.activeTab === "start" ? "on" : ""}" data-act="planDateTab" data-tab="start" type="button">
+                <span class="t">开始日期</span>
+                <span class="v" id="v00-dp-start-val">${fmtTabCN(od.startYmd)}</span>
+              </button>
+              <button class="v00-dp-tab ${od.activeTab === "end" ? "on" : ""}" data-act="planDateTab" data-tab="end" type="button">
+                <span class="t">结束日期</span>
+                <span class="v" id="v00-dp-end-val">${fmtTabCN(od.endYmd)}</span>
+              </button>
+            </div>
+            ${od.activeTab === "end" ? `
+              <div class="v00-dp-quicks">
+                <button class="v00-dp-quick ${od.quickDur === "3m" ? "on" : ""}" data-act="planDateQuick" data-q="3m" type="button">3个月</button>
+                <button class="v00-dp-quick ${od.quickDur === "6m" ? "on" : ""}" data-act="planDateQuick" data-q="6m" type="button">6个月</button>
+                <button class="v00-dp-quick ${od.quickDur === "1y" ? "on" : ""}" data-act="planDateQuick" data-q="1y" type="button">一年</button>
+              </div>` : ""}
+          ` : ""}
+          <div class="v00-wheel-box" id="v00-date-wheel-box">
+            <div class="v00-wheel-band"></div>
+            <div class="v00-wheel-cols">
+              <div class="v00-wheel-col" data-wheel="year">
+                ${years.map((y) => `<div class="v00-wheel-item${y === curY ? " on" : ""}" data-val="${y}">${y}年</div>`).join("")}
+              </div>
+              <div class="v00-wheel-col" data-wheel="month">
+                ${Array.from({ length: 12 }, (_, i) => i + 1).map((m) => `<div class="v00-wheel-item${m === curM ? " on" : ""}" data-val="${m}">${m}月</div>`).join("")}
+              </div>
+              <div class="v00-wheel-col" data-wheel="day">
+                ${Array.from({ length: maxD }, (_, i) => i + 1).map((day) => `<div class="v00-wheel-item${day === curD ? " on" : ""}" data-val="${day}">${day}日</div>`).join("")}
+              </div>
+            </div>
+          </div>
+          <div class="v00-dp-foot">
+            <button class="v00-dp-cancel" data-act="close" type="button">取消</button>
+            <button class="v00-dp-ok" data-act="confirmPlanDateSheet" type="button">确定</button>
           </div>
         </div>
       </div>`;
