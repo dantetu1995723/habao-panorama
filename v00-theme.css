@@ -3534,17 +3534,44 @@
   font-weight: 600;
   cursor: pointer;
 }
-.v00-sched-date-hint {
-  font-size: calc(12px * var(--fs));
-  color: #9CA3AF;
-  margin: 6px 0 2px;
-  line-height: 1.4;
+.v00-sched-date-group {
+  margin-top: 12px;
+  border-bottom: 1px solid #F3F4F6;
 }
-.v00-dp-hint {
-  text-align: center;
+.v00-sched-date-group .v00-sched-date-row {
+  margin-top: 0;
+  border-bottom: 0;
+  padding: 12px 0 14px;
+}
+.v00-sched-orig-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #F7F8FA;
+  color: #6B7280;
+  font-size: calc(12.5px * var(--fs));
+  font-weight: 500;
+}
+.v00-sched-orig-bar .v {
+  font-variant-numeric: tabular-nums;
+  color: #6B7280;
+}
+.v00-dp-orig-wrap {
+  display: flex;
+  justify-content: center;
+  margin: -8px 0 14px;
+}
+.v00-dp-orig-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #F5F7FA;
+  color: #6B7280;
   font-size: calc(12px * var(--fs));
-  color: #9CA3AF;
-  margin: -6px 0 12px;
-  line-height: 1.4;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 

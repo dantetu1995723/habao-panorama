@@ -11749,35 +11749,42 @@
         syncDraftInputs();
         const d = S.draft;
         const today = toYMD(demoDate());
+        const isEdit = S.screen === "task-edit";
         if (!d.cycle) {
           if (S.lockRecurrence && S.screen === "task-add") return;
           const rawStart = d.onceDate || today;
           openOverlay("planDateSheet", {
             cycle: false,
+            isEdit,
             activeTab: "start",
             minYmd: today,
-            origStartYmd: null,
+            origStartYmd: "",
+            origEndYmd: "",
             startYmd: rawStart < today ? today : rawStart,
             endYmd: "",
             quickDur: null,
           });
           return;
         }
-        const showOcc = S.screen === "task-edit" && d.cycle;
-        const rawStart = (showOcc ? (d.occurrence || d.onceDate) : d.onceDate) || today;
+        const showOcc = isEdit && d.cycle;
+        const orig = isEdit ? findEditableTask(S.taskId) : null;
+        const origStartYmd = orig ? (orig.onceDate || today) : (d.onceDate || today);
+        const origEndYmd = orig ? resolvedTaskEndYmd(orig) : resolvedDraftEndYmd(d, origStartYmd);
+        const rawStart = (showOcc ? (d.occurrence || defaultNewPlanStartYmd(orig)) : d.onceDate) || today;
         const startYmd = rawStart < today ? today : rawStart;
         const rawEnd = resolvedDraftEndYmd(d, startYmd);
         const endYmd = rawEnd < startYmd ? startYmd : rawEnd;
-        const origStartYmd = (showOcc && d.onceDate && d.onceDate < today) ? d.onceDate : null;
         let quickDur = null;
         if (endYmd === addMonthsMinusOneDay(startYmd, 3) || d.duration === "threeMonths") quickDur = "3m";
         else if (endYmd === addMonthsMinusOneDay(startYmd, 6) || d.duration === "sixMonths") quickDur = "6m";
         else if (endYmd === addMonthsMinusOneDay(startYmd, 12) || d.duration === "oneYear") quickDur = "1y";
         openOverlay("planDateSheet", {
           cycle: true,
+          isEdit,
           activeTab: "start",
           minYmd: today,
           origStartYmd,
+          origEndYmd,
           startYmd,
           endYmd,
           quickDur,
@@ -11785,7 +11792,11 @@
       },
       planDateTab() {
         if (!S.overlayData) return;
-        S.overlayData.activeTab = el.dataset.tab === "end" ? "end" : "start";
+        const nextTab = el.dataset.tab === "end" ? "end" : "start";
+        S.overlayData.activeTab = nextTab;
+        if (nextTab === "end" && (!S.overlayData.endYmd || S.overlayData.endYmd < S.overlayData.startYmd)) {
+          S.overlayData.endYmd = S.overlayData.startYmd;
+        }
         render();
       },
       planDateQuick() {
@@ -24109,17 +24120,30 @@
       const effectiveStart = d.cycle
         ? ((anchor && anchor > todayYmd) ? anchor : todayYmd)
         : ((d.onceDate && d.onceDate > todayYmd) ? d.onceDate : todayYmd);
+      const effEndYmd = endYmd < effectiveStart ? effectiveStart : endYmd;
       const execDateLocked = isBaselineRoutineDetail || (!d.cycle && lockStart);
-      const execDateText = d.cycle
-        ? `${fmtSlash(effectiveStart)}–${fmtSlash(endYmd < effectiveStart ? effectiveStart : endYmd)}`
-        : fmtOnceCN(effectiveStart);
-      const execDateHintHTML = (mode === "edit" && d.cycle && d.onceDate && effectiveStart > d.onceDate)
-        ? `<div class="v00-sched-date-hint">原计划始于 ${fmtSlash(d.onceDate)}，今日前记录不受影响</div>`
-        : "";
-      const execDateRowHTML = `<button class="v00-sched-date-row" ${execDateLocked ? "disabled" : 'data-act="openPlanDateSheet"'} type="button">
-        <span class="v00-sched-date-lbl">执行日期</span>
-        <span class="v00-sched-date-val"><span>${execDateText}</span>${I.chevR}</span>
-      </button>${execDateHintHTML}`;
+      let execDateRowHTML = "";
+      if (mode === "edit" && d.cycle) {
+        const origStartYmd = t.onceDate || d.onceDate || todayYmd;
+        const origEndYmd = resolvedTaskEndYmd(t);
+        execDateRowHTML = `
+          <div class="v00-sched-date-group">
+            <div class="v00-sched-orig-bar">
+              <span>原周期</span>
+              <span class="v">${fmtSlash(origStartYmd)}–${fmtSlash(origEndYmd)}</span>
+            </div>
+            <button class="v00-sched-date-row" ${execDateLocked ? "disabled" : 'data-act="openPlanDateSheet"'} type="button">
+              <span class="v00-sched-date-lbl">新周期</span>
+              <span class="v00-sched-date-val"><span>${fmtSlash(effectiveStart)}–${fmtSlash(effEndYmd)}</span>${I.chevR}</span>
+            </button>
+          </div>`;
+      } else {
+        const execDateText = d.cycle ? `${fmtSlash(effectiveStart)}–${fmtSlash(effEndYmd)}` : fmtOnceCN(effectiveStart);
+        execDateRowHTML = `<button class="v00-sched-date-row" ${execDateLocked ? "disabled" : 'data-act="openPlanDateSheet"'} type="button">
+          <span class="v00-sched-date-lbl">执行日期</span>
+          <span class="v00-sched-date-val"><span>${execDateText}</span>${I.chevR}</span>
+        </button>`;
+      }
 
       const cUnit = (d.intervalUnit === "week" || d.intervalUnit === "month") ? d.intervalUnit : "day";
       const cCount = clampRuleInterval(d.intervalCount, cUnit);
@@ -25083,22 +25107,23 @@
       const years = Array.from({ length: 11 }, (_, i) => minY + i);
       const months = Array.from({ length: 12 - startM + 1 }, (_, i) => startM + i);
       const days = Array.from({ length: maxD - startD + 1 }, (_, i) => startD + i);
+      const isEditCycle = !!(od.cycle && od.isEdit);
       return `
       <div class="scrim bottom" data-act="close">
         <div class="sheet v00-dp-sheet" onclick="event.stopPropagation()">
           <div class="v00-dp-title">选择日期</div>
+          ${isEditCycle ? `<div class="v00-dp-orig-wrap"><span class="v00-dp-orig-pill">原周期 ${fmtSlashShort(od.origStartYmd)}–${fmtSlashShort(od.origEndYmd)} · 今日前记录不变</span></div>` : ""}
           ${od.cycle ? `
             <div class="v00-dp-tabs">
               <button class="v00-dp-tab ${od.activeTab === "start" ? "on" : ""}" data-act="planDateTab" data-tab="start" type="button">
-                <span class="t">开始日期</span>
+                <span class="t">${isEditCycle ? "新开始" : "开始日期"}</span>
                 <span class="v" id="v00-dp-start-val">${fmtTabCN(od.startYmd)}</span>
               </button>
               <button class="v00-dp-tab ${od.activeTab === "end" ? "on" : ""}" data-act="planDateTab" data-tab="end" type="button">
-                <span class="t">结束日期</span>
+                <span class="t">${isEditCycle ? "新结束" : "结束日期"}</span>
                 <span class="v" id="v00-dp-end-val">${fmtTabCN(od.endYmd)}</span>
               </button>
             </div>
-            ${od.origStartYmd ? `<div class="v00-dp-hint">原计划始于 ${fmtSlashShort(od.origStartYmd)}，今日前记录不受影响</div>` : ""}
             ${od.activeTab === "end" ? `
               <div class="v00-dp-quicks">
                 <button class="v00-dp-quick ${od.quickDur === "3m" ? "on" : ""}" data-act="planDateQuick" data-q="3m" type="button">3个月</button>
