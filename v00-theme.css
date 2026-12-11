@@ -3384,8 +3384,10 @@
 }
 .v00-dp-sheet {
   border-radius: 22px 22px 0 0;
-  padding: 20px 18px 26px;
-  background: #FFFFFF;
+  padding: 20px 18px 30px;
+  background: #FFFFFF !important;
+  position: relative;
+  z-index: 2;
 }
 .v00-dp-title {
   text-align: center;

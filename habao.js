@@ -9675,6 +9675,7 @@
 
       let snapTimer = null;
       col.onscroll = () => {
+        if (syncingInit) return;
         const idx = Math.round(col.scrollTop / ITEM_H);
         applyIndex(col, kind, idx);
         clearTimeout(snapTimer);
@@ -9688,29 +9689,38 @@
       };
 
       let dragging = false;
+      let captured = false;
       let startY = 0;
       let startScroll = 0;
       col.onpointerdown = (e) => {
         dragging = true;
+        captured = false;
         col._dragMoved = false;
         startY = e.clientY;
         startScroll = col.scrollTop;
         col.style.scrollSnapType = "none";
-        col.setPointerCapture(e.pointerId);
       };
       col.onpointermove = (e) => {
         if (!dragging) return;
         const dy = e.clientY - startY;
-        if (Math.abs(dy) > 4) col._dragMoved = true;
-        col.scrollTop = startScroll - dy;
+        if (Math.abs(dy) > 4) {
+          col._dragMoved = true;
+          if (!captured) {
+            captured = true;
+            try { col.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        }
+        if (col._dragMoved) col.scrollTop = startScroll - dy;
       };
       const endDrag = () => {
         if (!dragging) return;
         dragging = false;
         col.style.scrollSnapType = "";
-        const idx = Math.round(col.scrollTop / ITEM_H);
-        col.scrollTo({ top: idx * ITEM_H, behavior: "smooth" });
-        applyIndex(col, kind, idx);
+        if (col._dragMoved) {
+          const idx = Math.round(col.scrollTop / ITEM_H);
+          col.scrollTo({ top: idx * ITEM_H, behavior: "smooth" });
+          applyIndex(col, kind, idx);
+        }
         setTimeout(() => { col._dragMoved = false; }, 0);
       };
       col.onpointerup = endDrag;
@@ -9745,6 +9755,10 @@
       d: initDt.getDate(),
     };
 
+    const initYmd = `${state.y}-${pad(state.m)}-${pad(state.d)}`;
+    let syncingInit = true;
+    setTimeout(() => { syncingInit = false; }, 160);
+
     const daysInYM = (y, m) => new Date(y, m, 0).getDate();
     const syncColActive = (col, val) => {
       col.querySelectorAll(".v00-wheel-item").forEach((el) => {
@@ -9758,7 +9772,7 @@
       const nextYmd = `${state.y}-${pad(state.m)}-${pad(state.d)}`;
       if (S.overlayData) {
         S.overlayData[tabKey] = nextYmd;
-        if (tabKey === "endYmd") {
+        if (tabKey === "endYmd" && !syncingInit && nextYmd !== initYmd) {
           S.overlayData.quickDur = null;
           document.querySelectorAll(".v00-dp-quick.on").forEach((b) => b.classList.remove("on"));
         }
@@ -9817,6 +9831,7 @@
 
       let snapTimer = null;
       col.onscroll = () => {
+        if (syncingInit) return;
         const idx = Math.round(col.scrollTop / ITEM_H);
         applyIndex(col, kind, idx);
         clearTimeout(snapTimer);
@@ -9830,29 +9845,38 @@
       };
 
       let dragging = false;
+      let captured = false;
       let startY = 0;
       let startScroll = 0;
       col.onpointerdown = (e) => {
         dragging = true;
+        captured = false;
         col._dragMoved = false;
         startY = e.clientY;
         startScroll = col.scrollTop;
         col.style.scrollSnapType = "none";
-        col.setPointerCapture(e.pointerId);
       };
       col.onpointermove = (e) => {
         if (!dragging) return;
         const dy = e.clientY - startY;
-        if (Math.abs(dy) > 4) col._dragMoved = true;
-        col.scrollTop = startScroll - dy;
+        if (Math.abs(dy) > 4) {
+          col._dragMoved = true;
+          if (!captured) {
+            captured = true;
+            try { col.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        }
+        if (col._dragMoved) col.scrollTop = startScroll - dy;
       };
       const endDrag = () => {
         if (!dragging) return;
         dragging = false;
         col.style.scrollSnapType = "";
-        const idx = Math.round(col.scrollTop / ITEM_H);
-        col.scrollTo({ top: idx * ITEM_H, behavior: "smooth" });
-        applyIndex(col, kind, idx);
+        if (col._dragMoved) {
+          const idx = Math.round(col.scrollTop / ITEM_H);
+          col.scrollTo({ top: idx * ITEM_H, behavior: "smooth" });
+          applyIndex(col, kind, idx);
+        }
         setTimeout(() => { col._dragMoved = false; }, 0);
       };
       col.onpointerup = endDrag;
