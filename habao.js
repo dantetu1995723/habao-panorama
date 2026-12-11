@@ -24122,28 +24122,11 @@
         : ((d.onceDate && d.onceDate > todayYmd) ? d.onceDate : todayYmd);
       const effEndYmd = endYmd < effectiveStart ? effectiveStart : endYmd;
       const execDateLocked = isBaselineRoutineDetail || (!d.cycle && lockStart);
-      let execDateRowHTML = "";
-      if (mode === "edit" && d.cycle) {
-        const origStartYmd = t.onceDate || d.onceDate || todayYmd;
-        const origEndYmd = resolvedTaskEndYmd(t);
-        execDateRowHTML = `
-          <div class="v00-sched-date-group">
-            <div class="v00-sched-orig-bar">
-              <span>原周期</span>
-              <span class="v">${fmtSlash(origStartYmd)}–${fmtSlash(origEndYmd)}</span>
-            </div>
-            <button class="v00-sched-date-row" ${execDateLocked ? "disabled" : 'data-act="openPlanDateSheet"'} type="button">
-              <span class="v00-sched-date-lbl">新周期</span>
-              <span class="v00-sched-date-val"><span>${fmtSlash(effectiveStart)}–${fmtSlash(effEndYmd)}</span>${I.chevR}</span>
-            </button>
-          </div>`;
-      } else {
-        const execDateText = d.cycle ? `${fmtSlash(effectiveStart)}–${fmtSlash(effEndYmd)}` : fmtOnceCN(effectiveStart);
-        execDateRowHTML = `<button class="v00-sched-date-row" ${execDateLocked ? "disabled" : 'data-act="openPlanDateSheet"'} type="button">
-          <span class="v00-sched-date-lbl">执行日期</span>
-          <span class="v00-sched-date-val"><span>${execDateText}</span>${I.chevR}</span>
-        </button>`;
-      }
+      const execDateText = d.cycle ? `${fmtSlash(effectiveStart)}–${fmtSlash(effEndYmd)}` : fmtOnceCN(effectiveStart);
+      const execDateRowHTML = `<button class="v00-sched-date-row" ${execDateLocked ? "disabled" : 'data-act="openPlanDateSheet"'} type="button">
+        <span class="v00-sched-date-lbl">执行日期</span>
+        <span class="v00-sched-date-val"><span>${execDateText}</span>${I.chevR}</span>
+      </button>`;
 
       const cUnit = (d.intervalUnit === "week" || d.intervalUnit === "month") ? d.intervalUnit : "day";
       const cCount = clampRuleInterval(d.intervalCount, cUnit);
@@ -25112,17 +25095,39 @@
       <div class="scrim bottom" data-act="close">
         <div class="sheet v00-dp-sheet" onclick="event.stopPropagation()">
           <div class="v00-dp-title">选择日期</div>
-          ${isEditCycle ? `<div class="v00-dp-orig-wrap"><span class="v00-dp-orig-pill">原周期 ${fmtSlashShort(od.origStartYmd)}–${fmtSlashShort(od.origEndYmd)} · 今日前记录不变</span></div>` : ""}
           ${od.cycle ? `
             <div class="v00-dp-tabs">
-              <button class="v00-dp-tab ${od.activeTab === "start" ? "on" : ""}" data-act="planDateTab" data-tab="start" type="button">
-                <span class="t">${isEditCycle ? "新开始" : "开始日期"}</span>
-                <span class="v" id="v00-dp-start-val">${fmtTabCN(od.startYmd)}</span>
-              </button>
-              <button class="v00-dp-tab ${od.activeTab === "end" ? "on" : ""}" data-act="planDateTab" data-tab="end" type="button">
-                <span class="t">${isEditCycle ? "新结束" : "结束日期"}</span>
-                <span class="v" id="v00-dp-end-val">${fmtTabCN(od.endYmd)}</span>
-              </button>
+              ${isEditCycle ? `
+                <button class="v00-dp-tab compare ${od.activeTab === "start" ? "on" : ""}" data-act="planDateTab" data-tab="start" type="button">
+                  <div class="v00-dp-tab-main">
+                    <div class="v00-dp-tab-head"><span class="v00-dp-badge new">新</span><span class="t">开始日期</span></div>
+                    <span class="v" id="v00-dp-start-val">${fmtTabCN(od.startYmd)}</span>
+                  </div>
+                  <div class="v00-dp-tab-orig">
+                    <span class="v00-dp-badge old">原</span>
+                    <span class="ov">${fmtSlashShort(od.origStartYmd)}</span>
+                  </div>
+                </button>
+                <button class="v00-dp-tab compare ${od.activeTab === "end" ? "on" : ""}" data-act="planDateTab" data-tab="end" type="button">
+                  <div class="v00-dp-tab-main">
+                    <div class="v00-dp-tab-head"><span class="v00-dp-badge new">新</span><span class="t">结束日期</span></div>
+                    <span class="v" id="v00-dp-end-val">${fmtTabCN(od.endYmd)}</span>
+                  </div>
+                  <div class="v00-dp-tab-orig">
+                    <span class="v00-dp-badge old">原</span>
+                    <span class="ov">${fmtSlashShort(od.origEndYmd)}</span>
+                  </div>
+                </button>
+              ` : `
+                <button class="v00-dp-tab ${od.activeTab === "start" ? "on" : ""}" data-act="planDateTab" data-tab="start" type="button">
+                  <span class="t">开始日期</span>
+                  <span class="v" id="v00-dp-start-val">${fmtTabCN(od.startYmd)}</span>
+                </button>
+                <button class="v00-dp-tab ${od.activeTab === "end" ? "on" : ""}" data-act="planDateTab" data-tab="end" type="button">
+                  <span class="t">结束日期</span>
+                  <span class="v" id="v00-dp-end-val">${fmtTabCN(od.endYmd)}</span>
+                </button>
+              `}
             </div>
             ${od.activeTab === "end" ? `
               <div class="v00-dp-quicks">
