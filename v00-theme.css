@@ -2223,38 +2223,46 @@
   cursor: pointer;
 }
 
-/* 操作记录（V0.0 清晰黑白+蓝胶囊） */
+/* 操作记录（V0.0 图1极简时间线 + 蓝字高亮） */
+.v00-ev-hl {
+  color: #1677FF;
+  font-weight: 500;
+}
+.v00-notice-line .v00-ev-hl {
+  color: #1677FF;
+  font-weight: 600;
+}
 .op-card {
-  background: #FFFFFF !important;
-  border-radius: 16px !important;
-  padding: 13px 15px !important;
-  box-shadow: 0 3px 12px rgba(17, 24, 39, 0.04) !important;
-  border: 1px solid #EEF2F7 !important;
+  background: transparent !important;
+  border-radius: 8px !important;
+  padding: 2px 2px 6px !important;
+  box-shadow: none !important;
+  border: 0 !important;
 }
 .op-card h4,
 .op-detail,
 .op-plain {
-  color: #111827 !important;
-  font-size: calc(15px * var(--fs)) !important;
-}
-.op-how {
-  background: #EFF6FF !important;
-  color: #1677FF !important;
-  border-radius: 999px !important;
+  display: block !important;
+  color: #1F2937 !important;
+  font-size: calc(14.5px * var(--fs)) !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  word-break: break-word;
 }
 .op-block {
   position: relative;
   padding-left: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 .op-block::before {
   content: "";
   position: absolute;
   left: 4px;
-  top: 18px;
-  bottom: -14px;
-  width: 1px;
-  background: #E5E7EB;
+  top: 16px;
+  bottom: -12px;
+  width: 0;
+  background: transparent;
+  border-left: 1px dashed #D1D5DB;
 }
 .op-block:last-child::before { display: none; }
 .op-block-head {

@@ -5593,7 +5593,7 @@
       role: "family",
       actor: actorName,
       actorId: bond ? bond.id : null,
-      targetName: includeTargetInSentence ? targetName : "",
+      targetName: targetName,
       action,
       place: place || "家属管理",
       how: String(how || "").trim(),
@@ -7103,18 +7103,16 @@
       </div>`;
   }
   function v00ProxyNoticeItemHTML(r) {
-    const sender = esc(r.senderName || "家属");
-    const title = esc(String(r.taskSnapshot?.title || "康复计划").trim());
-    const place = `<span class="v00-notice-link">“家属管理”</span>`;
-    if (r.kind === "checkIn") return `“${sender}”家属，在${place}帮我打卡了“${title}”`;
-    if (r.kind === "undoCheckIn") return `“${sender}”家属，在${place}帮我取消了“${title}”打卡`;
-    if (r.kind === "createPlan") return `“${sender}”家属，在${place}帮我添加了“${title}”`;
-    if (r.kind === "firstCreatePlan") return `“${sender}”家属，在${place}帮我排定了基础康复计划`;
-    if (r.kind === "refreshMedicationPlan") return `“${sender}”家属，在${place}帮我更新了基础康复计划`;
-    if (r.kind === "updatePlan") return `“${sender}”家属，在${place}帮我修改了“${title}”`;
-    if (r.kind === "deleteOnce") return `“${sender}”家属，在${place}帮我移除了当次“${title}”`;
-    if (r.kind === "deletePlan") return `“${sender}”家属，在${place}帮我删除了“${title}”`;
-    return `“${sender}”家属，在${place}操作了“${title}”`;
+    const cur = S.currentPersonName || "李建国";
+    const meta = proxyActivityMeta(r);
+    return formatUnifiedEventHTML({
+      actor: r.senderName || "家属",
+      targetName: r.recipientName || cur,
+      place: "家属管理",
+      action: meta.action,
+      how: meta.how,
+      kind: r.kind,
+    }, cur);
   }
   function careNoticeModalHTML() {
     if (S.screen !== "home") return "";
@@ -7128,7 +7126,7 @@
         iconSVG: v00NoticeFamilySVG(),
         halo: true,
         title: "家属绑定邀请",
-        bodyHTML: `<p class="v00-notice-line">“${esc(sender)}”发起了家属绑定，请去<span class="v00-notice-link">“家属管理”</span>页面操作绑定</p>`,
+        bodyHTML: `<p class="v00-notice-line">${formatUnifiedEventHTML({ actor: sender, targetName: cur, place: "添加家属", action: "发起了家属绑定" }, cur, { appendBindGuide: true })}</p>`,
         leftLabel: "拒绝",
         leftAct: "rejectCareBond",
         leftId: curBond.id,
@@ -7137,29 +7135,13 @@
         rightId: curBond.id,
       });
     }
-    const unshownUnbound = unshownUnboundBondsFor(cur);
-    if (unshownUnbound.length > 0) {
-      const itemsHTML = unshownUnbound
-        .map((b) => `<p class="v00-notice-line">“${esc(b.unboundByName || bondOtherName(b, cur))}”已解除与你的家属绑定关系</p>`)
-        .join("");
-      return v00NoticeModalShell({
-        iconSVG: v00NoticeBellSVG(),
-        title: "家属解绑通知",
-        bodyHTML: `<div class="v00-notice-list">${itemsHTML}</div>`,
-        leftLabel: "取消",
-        leftAct: "dismissHomeUnboundPopup",
-        rightLabel: "去查看",
-        rightAct: "goFamilyManageFromUnboundPopup",
-        rightId: unshownUnbound[0].id,
-      });
-    }
     const unshownExInvites = unshownExerciseInviteRequestsFor(cur);
     if (unshownExInvites.length > 0) {
       const curInvite = unshownExInvites[0];
       return v00NoticeModalShell({
         iconSVG: v00NoticeBellSVG(),
         title: "运动计划体测提醒",
-        bodyHTML: `<p class="v00-notice-line">“${esc(curInvite.senderName || "家属")}”在<span class="v00-notice-link">“家属管理”</span>提醒了你完成运动体测</p>`,
+        bodyHTML: `<p class="v00-notice-line">${formatUnifiedEventHTML({ actor: curInvite.senderName || "家属", targetName: cur, place: "家属管理", action: "提醒了", how: "完成运动体测", kind: "inviteExerciseTest" }, cur)}</p>`,
         leftLabel: "取消",
         leftAct: "declineHomeExerciseInvite",
         rightLabel: "去创建",
@@ -7173,7 +7155,7 @@
       return v00NoticeModalShell({
         iconSVG: v00NoticeBellSVG(),
         title: "运动打卡提醒",
-        bodyHTML: `<p class="v00-notice-line">“${esc(curRemind.senderName || "家属")}”在<span class="v00-notice-link">“家属管理”</span>提醒你完成“${esc(title)}”打卡</p>`,
+        bodyHTML: `<p class="v00-notice-line">${formatUnifiedEventHTML({ actor: curRemind.senderName || "家属", targetName: cur, place: "家属管理", action: "提醒了", how: title, kind: "remind" }, cur)}</p>`,
         leftLabel: "稍后打卡",
         leftAct: "deferHomeExerciseRemind",
         rightLabel: "去打卡",
@@ -14035,7 +14017,14 @@
         const other = bondOtherName(bond, me.name);
         const rel = bondRelationForViewer(bond, me.name);
         syncLegacyListsFromBonds();
-        logFamilyCollaborateOp(me.name, other, "发起了家属绑定", "添加家属", `${other}（${rel}）`, { includeTarget: false, entryId: bond.id });
+        logFamilyCollaborateOp({
+          entryId: bond.id,
+          actorName: me.name,
+          targetName: other,
+          action: "发起了家属绑定",
+          place: "添加家属",
+          how: `${other}（${rel}）`,
+        });
         toast(`已重新向${other}发送绑定请求`);
         render();
       },
@@ -14068,11 +14057,12 @@
         const actor = S.currentPersonName || "李建国";
         const other = bondOtherName(bond, actor);
         const rel = bondRelationForViewer(bond, actor);
+        const bondIdx = S.careBonds.findIndex((b) => String(b.id) === String(bid));
         bond.confirmed = false;
         bond.status = "unbound";
         bond.unboundByName = actor;
         bond.unacknowledgedBindFor = [];
-        bond.unacknowledgedUnbindFor = [other];
+        bond.unacknowledgedUnbindFor = [];
         bond.unboundPopupShownFor = [];
         (S.careProxyRequests || []).forEach((r) => {
           const betweenPair = (r.senderName === actor && r.recipientName === other)
@@ -14088,8 +14078,8 @@
           action: "解除了家属绑定",
           place: "家属管理",
           how: `${other}（${rel}）`,
-          includeTargetInSentence: false,
         });
+        if (bondIdx !== -1) S.careBonds.splice(bondIdx, 1);
         syncLegacyListsFromBonds();
         const remainingConfirmed = confirmedFamilyBondsFor(actor);
         if (S.selectedProxyFamilyName === other || !remainingConfirmed.some((b) => bondOtherName(b, actor) === S.selectedProxyFamilyName)) {
@@ -23017,59 +23007,98 @@
       : "";
     return `<span class="op-name">${I.person}<span>${esc(name)}</span>${roleTag}</span>`;
   }
-  function opSentence(op) {
-    const actor = opActorName(op);
-    const act = opActionName(op);
-    const target = genIsV01() ? opResolvedTarget(op) : "";
-    let headline = "";
-    if (opIsDirectTargetVerb(act) && target) {
-      headline = op.place ? `${actor}在${op.place}${act}${target}` : `${actor}${act}${target}`;
-    } else if (target) {
-      headline = op.place ? `${actor}在${op.place}帮${target}${act}` : `${actor}帮${target}${act}`;
-    } else {
-      headline = op.place ? `${actor}在${op.place}${act}` : `${actor}${act}`;
+  function formatUnifiedEventHTML(evt, viewerName, opts = {}) {
+    const plain = !!opts.plain;
+    const viewer = viewerName || S.currentPersonName || S.name || "李建国";
+    const actorRaw = opActorName(evt);
+    const actor = (!actorRaw || actorRaw === "我" || actorRaw === "本人") ? viewer : actorRaw;
+    const act = opActionName(evt);
+    const place = String(evt.place || "").trim();
+    const how = opHowText(evt);
+    const kind = evt.kind || "";
+    let target = String(evt.targetName || "").trim();
+    if (target === "我" || target === "本人") target = viewer;
+    const hl = (txt) => {
+      const s = esc(txt);
+      return plain ? s : `<span class="v00-ev-hl">${s}</span>`;
+    };
+    const fmtItemTitle = (raw) => {
+      const clean = String(raw || "").trim();
+      if (!clean) return "";
+      const m = clean.match(/^(.+?)(（.+）)$/);
+      if (m) return `「${esc(m[1].trim())}」${esc(m[2])}`;
+      return `「${esc(clean)}」`;
+    };
+    const isSelfActor = actor === viewer;
+    const actorText = isSelfActor ? `${viewer}（我）` : actor;
+    const actorHTML = hl(actorText);
+    const placeHTML = place ? `在${hl(place)}` : "";
+
+    if (act === "发起了家属绑定" || act === "同意了家属绑定" || act === "解除了家属绑定") {
+      const fallbackOther = String(how || "").split("（")[0].trim();
+      const other = (target && target !== actor) ? target : (fallbackOther || viewer);
+      if (act === "发起了家属绑定") {
+        if (isSelfActor) return `${actorHTML}在${hl(place || "添加家属")}向${hl(other)}发起了家属绑定`;
+        const base = `${actorHTML}向我发起了家属绑定`;
+        return opts.appendBindGuide ? `${base}，请去${hl("家属管理")}页面操作绑定` : base;
+      }
+      if (act === "同意了家属绑定") {
+        return isSelfActor
+          ? `${actorHTML}在${hl(place || "家属管理")}同意了与${hl(other)}的家属绑定`
+          : `${actorHTML}同意了与我的家属绑定`;
+      }
+      return isSelfActor
+        ? `${actorHTML}在${hl(place || "家属管理")}解除了与${hl(other)}的家属绑定`
+        : `${actorHTML}解除了与我的家属绑定`;
     }
-    const how = opHowText(op);
-    return { headline, how, summary: how ? `${headline} ${how}` : headline };
+
+    const effTarget = (target && target !== actor) ? target : (act === "提醒了" ? opResolvedTarget(evt) : "");
+    const targetHTML = effTarget ? (effTarget === viewer ? "我" : hl(effTarget)) : "";
+
+    if (act === "提醒了" || kind === "inviteExerciseTest" || kind === "remind") {
+      const usePlace = `在${hl(place || "家属管理")}`;
+      if (kind === "inviteExerciseTest" || how === "完成运动体测") {
+        return `${actorHTML}${usePlace}提醒${targetHTML || "我"}完成运动体测`;
+      }
+      return `${actorHTML}${usePlace}提醒${targetHTML || "我"}完成${fmtItemTitle(how || "运动计划")}打卡`;
+    }
+
+    if (effTarget && effTarget !== actor) {
+      const usePlace = `在${hl(place || "家属管理")}`;
+      if (act === "打卡了") return `${actorHTML}${usePlace}帮${targetHTML}打卡了${fmtItemTitle(how)}`;
+      if (act === "取消了打卡") return `${actorHTML}${usePlace}帮${targetHTML}取消了${fmtItemTitle(how)}打卡`;
+      if (act === "新建了计划" || act === "添加了") return `${actorHTML}${usePlace}帮${targetHTML}添加了${fmtItemTitle(how)}`;
+      if (act === "修改了计划") return `${actorHTML}${usePlace}帮${targetHTML}修改了${fmtItemTitle(how)}`;
+      if (act === "删除了这一次") return `${actorHTML}${usePlace}帮${targetHTML}删除了当次${fmtItemTitle(how)}`;
+      if (act === "删除了计划") return `${actorHTML}${usePlace}帮${targetHTML}删除了${fmtItemTitle(how)}`;
+      if (act === "排定了基础康复计划" || act === "更新了基础康复计划") return `${actorHTML}${usePlace}帮${targetHTML}${esc(act)}`;
+      return `${actorHTML}${usePlace}帮${targetHTML}${esc(act)}${fmtItemTitle(how)}`;
+    }
+
+    if (act === "打卡了" || act === "完成复查打卡") return `${actorHTML}${placeHTML}打卡了${fmtItemTitle(how)}`;
+    if (act === "取消了打卡") return `${actorHTML}${placeHTML}取消了${fmtItemTitle(how)}打卡`;
+    if (act === "新建了计划") return `${actorHTML}${placeHTML}添加了${fmtItemTitle(how)}`;
+    if (act === "修改了计划") return `${actorHTML}${placeHTML}修改了${fmtItemTitle(how)}`;
+    if (act === "删除了这一次") return `${actorHTML}${placeHTML}删除了当次${fmtItemTitle(how)}`;
+    if (act === "删除了计划") return `${actorHTML}${placeHTML}删除了${fmtItemTitle(how)}`;
+    if (act === "排定了基础康复计划" || act === "更新了基础康复计划" || act === "生成了运动计划" || act === "完成了散步") {
+      return `${actorHTML}${placeHTML}${esc(act)}${how ? `（${esc(how)}）` : ""}`;
+    }
+    return `${actorHTML}${placeHTML}${esc(act)}${how ? `（${esc(how)}）` : ""}`;
+  }
+  function opSentence(op) {
+    const plain = formatUnifiedEventHTML(op, S.currentPersonName || S.name || "李建国", { plain: true });
+    return { headline: plain, how: "", summary: plain };
   }
   function esc(s) {
     return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   }
-  /// 5W1H 一句话特殊化
+  /// 统一极简文本一句式（人名与界面蓝字高亮，与通知弹窗逐字一致）
   function opHeadlineHTML(op) {
-    const actor = opActorName(op);
-    const act = opActionName(op);
-    const actorUnbound = genIsV01() && opIsPersonUnbound(actor);
-    const name = `${opPersonChipHTML(actor, op)}${actorUnbound ? `<span class="op-unbound">已解绑</span>` : ""}`;
-    const placePart = op.place ? `<span class="op-plain">在</span><span class="op-place">${esc(op.place)}</span>` : "";
-    const target = genIsV01() ? opResolvedTarget(op) : "";
-    const targetUnbound = genIsV01() && target && opIsPersonUnbound(target);
-    const targetChip = target ? `${opPersonChipHTML(target, op)}${targetUnbound ? `<span class="op-unbound">已解绑</span>` : ""}` : "";
-    let middlePart = `<span class="op-plain">${esc(act)}</span>`;
-    if (opIsDirectTargetVerb(act) && target) {
-      middlePart = `<span class="op-plain">${esc(act)}</span>${targetChip}`;
-    } else if (target) {
-      middlePart = `<span class="op-plain">帮</span>${targetChip}<span class="op-plain">${esc(act)}</span>`;
-    }
-    const how = opHowText(op);
-    const howBadge = how ? `<span class="op-how">${esc(how)}</span>` : "";
-    return `${name}${placePart}${middlePart}${howBadge}`;
+    return formatUnifiedEventHTML(op, S.currentPersonName || S.name || "李建国");
   }
   function opText(op) {
-    const actor = opActorName(op);
-    const actorRole = genIsV01() ? `（${opIdentityFor(actor, op)}）` : "";
-    const act = opActionName(op);
-    const target = genIsV01() ? opResolvedTarget(op) : "";
-    const targetRole = target && genIsV01() ? `（${opIdentityFor(target, op)}）` : "";
-    const placePart = op.place ? `在${op.place}` : "";
-    const how = opHowText(op);
-    if (opIsDirectTargetVerb(act) && target) {
-      return `${actor}${actorRole}${placePart}${act}${target}${targetRole} ${how}`;
-    }
-    if (target) {
-      return `${actor}${actorRole}${placePart}帮${target}${targetRole}${act} ${how}`;
-    }
-    return `${actor}${actorRole}${placePart}${act} ${how}`;
+    return formatUnifiedEventHTML(op, S.currentPersonName || S.name || "李建国", { plain: true });
   }
   function opHM(at) {
     const d = new Date(at);
