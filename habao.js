@@ -23015,15 +23015,14 @@
       if (m) return `「${esc(m[1].trim())}」${esc(m[2])}`;
       return `「${esc(clean)}」`;
     };
-    const isSelfActor = actor === viewer;
-    const actorText = isSelfActor ? `${viewer}（我）` : actor;
-    const actorHTML = hl(actorText);
+    const personHTML = (name) => hl(name === viewer ? `${viewer}（我）` : name);
+    const actorHTML = personHTML(actor);
     const placeHTML = place ? `在${hl(place)}` : "";
 
     if (act === "发起了家属绑定" || act === "同意了家属绑定" || act === "解除了家属绑定") {
       const fallbackOther = String(how || "").split("（")[0].trim();
       const other = (target && target !== actor) ? target : (fallbackOther || viewer);
-      const bindTargetHTML = other === viewer ? "我" : hl(other);
+      const bindTargetHTML = personHTML(other);
       const bindPlace = place || (act === "发起了家属绑定" ? "添加家属" : "家属管理");
       const bindVerb = act === "发起了家属绑定" ? "申请绑定" : (act === "同意了家属绑定" ? "同意绑定" : "解除绑定");
       const sentence = `${actorHTML}在${hl(bindPlace)}${bindVerb}${bindTargetHTML}`;
@@ -23033,7 +23032,7 @@
     }
 
     const effTarget = (target && target !== actor) ? target : (act === "提醒了" ? opResolvedTarget(evt) : "");
-    const targetHTML = effTarget ? (effTarget === viewer ? "我" : hl(effTarget)) : "";
+    const targetHTML = effTarget ? personHTML(effTarget) : hl(`${viewer}（我）`);
 
     const ACTION_PHRASE = {
       "打卡了": "打卡了",
@@ -23051,9 +23050,9 @@
     if (act === "提醒了" || kind === "inviteExerciseTest" || kind === "remind") {
       const usePlace = `在${hl(place || "家属管理")}`;
       if (kind === "inviteExerciseTest" || how === "完成运动体测") {
-        return `${actorHTML}${usePlace}提醒${targetHTML || "我"}完成运动体测`;
+        return `${actorHTML}${usePlace}提醒${targetHTML}完成运动体测`;
       }
-      return `${actorHTML}${usePlace}提醒${targetHTML || "我"}完成${fmtItemTitle(how || "运动计划")}`;
+      return `${actorHTML}${usePlace}提醒${targetHTML}完成${fmtItemTitle(how || "运动计划")}`;
     }
 
     if (effTarget && effTarget !== actor) {
