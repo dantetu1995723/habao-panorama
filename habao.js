@@ -19236,7 +19236,7 @@
             }).join("")}
             ${S.opDropped ? `<div class="op-foot-note">更早的记录不再保留（最多 300 条）</div>` : ""}
           </div>`;
-      return `<div class="page v00-op-page">
+      return `<div class="page v00-clean-page v00-op-page">
         <div class="v00-clean-nav">${navBar(v00Back("back"), "操作记录")}</div>
         <div class="scroll px20 grow" style="padding-top:14px;padding-bottom:40px"><div id="op-body">${inner}</div></div>
       </div>`;
