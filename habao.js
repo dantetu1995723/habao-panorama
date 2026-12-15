@@ -5257,8 +5257,16 @@
   function unshownExerciseRemindRequestsFor(personName) {
     return unshownPopupProxyRequestsFor(personName).filter((r) => r.kind === "remind");
   }
+  const RECEIPT_PROXY_KINDS = new Set([
+    "rejectExerciseInvite",
+    "acceptExerciseInvite",
+    "completeExerciseRemind",
+    "deferExerciseRemind",
+  ]);
   function unshownNormalPopupProxyRequestsFor(personName) {
-    return unshownPopupProxyRequestsFor(personName).filter((r) => r.kind !== "inviteExerciseTest" && r.kind !== "remind");
+    return unshownPopupProxyRequestsFor(personName).filter(
+      (r) => r.kind !== "inviteExerciseTest" && r.kind !== "remind" && !RECEIPT_PROXY_KINDS.has(r.kind)
+    );
   }
   function hasRemindedProxyTaskFor(taskId, senderName, recipientName, ymd) {
     ensureCareGraph();
@@ -5274,6 +5282,7 @@
       reqYMD(r) === String(dayYMD)
     ));
     if (!reminds.length) return false;
+    if (reminds.every((r) => !!r.recipientPopupShown)) return false;
     const lastCreatedAt = reminds.reduce((m, r) => Math.max(m, r.createdAt || 0), 0);
     const settled = (S.careProxyRequests || []).some((r) => {
       if ((r.createdAt || 0) <= lastCreatedAt) return false;
@@ -5331,18 +5340,7 @@
     });
   }
   function completePendingExerciseRemindIfNeeded(completed) {
-    const ctx = S.pendingExerciseRemindContext;
-    if (!ctx) return;
     S.pendingExerciseRemindContext = null;
-    const responder = S.currentPersonName || "李建国";
-    if (!ctx.senderName || ctx.senderName === responder) return;
-    sendExerciseRemindReceiptFor({
-      responderName: responder,
-      reminderName: ctx.senderName,
-      task: ctx.task,
-      completed: !!completed,
-      deferredFromPopup: false,
-    });
   }
   function unseenProxyRequestsFor(personName) {
     ensureCareGraph();
@@ -5842,21 +5840,7 @@
     });
   }
   function completePendingExerciseInviteIfNeeded({ created, tasks, reasonNote }) {
-    const senders = Array.isArray(S.pendingExerciseInviteSenders) ? S.pendingExerciseInviteSenders.slice() : [];
-    if (!senders.length) return;
     S.pendingExerciseInviteSenders = null;
-    const responder = S.currentPersonName || "李建国";
-    senders.forEach((sender) => {
-      if (sender && sender !== responder) {
-        sendExerciseInviteReceiptFor({
-          responderName: responder,
-          inviterName: sender,
-          created: !!created,
-          tasks: tasks || [],
-          reasonNote: reasonNote || "",
-        });
-      }
-    });
   }
   function familyLiveTasksFor(personName, ymd = toYMD(demoDate())) {
     ensureCareGraph();
@@ -7132,10 +7116,6 @@
     if (r.kind === "updatePlan") return `“${sender}”家属，在${place}帮我修改了“${title}”`;
     if (r.kind === "deleteOnce") return `“${sender}”家属，在${place}帮我移除了当次“${title}”`;
     if (r.kind === "deletePlan") return `“${sender}”家属，在${place}帮我删除了“${title}”`;
-    if (r.kind === "rejectExerciseInvite") return `“${sender}”拒绝了创建运动计划体测的通知邀请`;
-    if (r.kind === "acceptExerciseInvite") return `“${sender}”完成了运动计划体测并创建了运动计划`;
-    if (r.kind === "completeExerciseRemind") return `“${sender}”已完成你提醒的“${title}”打卡`;
-    if (r.kind === "deferExerciseRemind") return `“${sender}”回复稍后完成“${title}”打卡`;
     return `“${sender}”家属，在${place}操作了“${title}”`;
   }
   function careNoticeModalHTML() {
@@ -14412,24 +14392,9 @@
       },
       declineHomeExerciseInvite() {
         const cur = S.currentPersonName || "李建国";
-        const invites = unshownPopupProxyRequestsFor(cur).filter((r) => r.kind === "inviteExerciseTest");
-        const senders = [];
-        invites.forEach((r) => {
-          if (r.senderName && !senders.includes(r.senderName)) senders.push(r.senderName);
-        });
         S.pendingExerciseInviteSenders = null;
         acknowledgeExerciseInvitePopupRequestsFor(cur);
-        senders.forEach((sender) => {
-          sendExerciseInviteReceiptFor({
-            responderName: cur,
-            inviterName: sender,
-            created: false,
-          });
-        });
         render();
-        if (senders.length) {
-          toast(`已向${senders.join("、")}回执「暂不创建运动计划」`);
-        }
       },
       deferHomeExerciseRemind() {
         const cur = S.currentPersonName || "李建国";
@@ -14437,15 +14402,7 @@
         if (!req) return;
         S.pendingExerciseRemindContext = null;
         acknowledgeExerciseRemindRequestFor(req.id, cur);
-        sendExerciseRemindReceiptFor({
-          responderName: cur,
-          reminderName: req.senderName,
-          task: req.taskSnapshot,
-          completed: false,
-          deferredFromPopup: true,
-        });
         render();
-        toast(`已向${req.senderName}回执「稍后打卡」`);
       },
       goHomeExerciseFromRemind() {
         const cur = S.currentPersonName || "李建国";
@@ -17642,7 +17599,7 @@
         <div class="v00-ex-remind-body">
           <div class="v00-ex-remind-art">${v00WalkFigureSVG()}</div>
           <h2 class="v00-ex-remind-heading">“提醒${esc(famName)}完成运动体测”</h2>
-          <p class="v00-ex-remind-desc">运动计划需由${esc(famName)}本人完成体测后生成<br>发送提醒后，${esc(famName)}打开首页弹窗可选择「去创建」或<br>「不创建」，结果将自动回执给你并记入操作记录</p>
+          <p class="v00-ex-remind-desc">运动计划需由${esc(famName)}本人完成体测后生成<br>发送提醒后，${esc(famName)}打开首页弹窗可选择「去创建」或<br>「取消」，完成体测后即可生成专属运动计划</p>
         </div>
         <div class="v00-ex-remind-foot">
           <button class="v00-ex-btn ghost" data-act="back" type="button">暂不提醒</button>
