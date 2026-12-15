@@ -5261,7 +5261,7 @@
   ]);
   function unshownNormalPopupProxyRequestsFor(personName) {
     return unshownPopupProxyRequestsFor(personName).filter(
-      (r) => r.kind !== "inviteExerciseTest" && r.kind !== "remind" && !RECEIPT_PROXY_KINDS.has(r.kind)
+      (r) => r.kind !== "inviteExerciseTest" && !RECEIPT_PROXY_KINDS.has(r.kind)
     );
   }
   function hasRemindedProxyTaskFor(taskId, senderName, recipientName, ymd) {
@@ -5357,9 +5357,9 @@
     ensureCareGraph();
     const nm = personName || S.currentPersonName || "李建国";
     const unshown = unshownPopupProxyRequestsFor(nm);
-    const hasRemainingSpecial = unshown.some((r) => r.kind === "inviteExerciseTest" || r.kind === "remind");
+    const hasRemainingSpecial = unshown.some((r) => r.kind === "inviteExerciseTest");
     S.careProxyRequests.forEach((r) => {
-      if (r.recipientName === nm && r.kind !== "inviteExerciseTest" && r.kind !== "remind") {
+      if (r.recipientName === nm && r.kind !== "inviteExerciseTest") {
         r.recipientPopupShown = true;
         r.recipientManageSeen = true;
       }
@@ -7146,20 +7146,6 @@
         leftAct: "declineHomeExerciseInvite",
         rightLabel: "去创建",
         rightAct: "ackHomeProxyPopupAndTest",
-      });
-    }
-    const unshownExReminds = unshownExerciseRemindRequestsFor(cur);
-    if (unshownExReminds.length > 0) {
-      const curRemind = unshownExReminds[0];
-      const title = curRemind.taskSnapshot?.title || "运动计划";
-      return v00NoticeModalShell({
-        iconSVG: v00NoticeBellSVG(),
-        title: "运动打卡提醒",
-        bodyHTML: `<p class="v00-notice-line">${formatUnifiedEventHTML({ actor: curRemind.senderName || "家属", targetName: cur, place: "家属管理", action: "提醒了", how: title, kind: "remind" }, cur)}</p>`,
-        leftLabel: "稍后打卡",
-        leftAct: "deferHomeExerciseRemind",
-        rightLabel: "去打卡",
-        rightAct: "goHomeExerciseFromRemind",
       });
     }
     const unshownProxy = unshownNormalPopupProxyRequestsFor(cur);
@@ -23055,34 +23041,36 @@
     const effTarget = (target && target !== actor) ? target : (act === "提醒了" ? opResolvedTarget(evt) : "");
     const targetHTML = effTarget ? (effTarget === viewer ? "我" : hl(effTarget)) : "";
 
+    const ACTION_PHRASE = {
+      "打卡了": "打卡了",
+      "完成复查打卡": "打卡了",
+      "取消了打卡": "取消打卡",
+      "新建了计划": "添加了",
+      "添加了": "添加了",
+      "修改了计划": "修改了",
+      "删除了这一次": "删除了当次",
+      "删除了计划": "删除了",
+      "排定了基础康复计划": "排定了基础康复计划",
+      "更新了基础康复计划": "更新了基础康复计划",
+    };
+
     if (act === "提醒了" || kind === "inviteExerciseTest" || kind === "remind") {
       const usePlace = `在${hl(place || "家属管理")}`;
       if (kind === "inviteExerciseTest" || how === "完成运动体测") {
         return `${actorHTML}${usePlace}提醒${targetHTML || "我"}完成运动体测`;
       }
-      return `${actorHTML}${usePlace}提醒${targetHTML || "我"}完成${fmtItemTitle(how || "运动计划")}打卡`;
+      return `${actorHTML}${usePlace}提醒${targetHTML || "我"}完成${fmtItemTitle(how || "运动计划")}`;
     }
 
     if (effTarget && effTarget !== actor) {
       const usePlace = `在${hl(place || "家属管理")}`;
-      if (act === "打卡了") return `${actorHTML}${usePlace}帮${targetHTML}打卡了${fmtItemTitle(how)}`;
-      if (act === "取消了打卡") return `${actorHTML}${usePlace}帮${targetHTML}取消了${fmtItemTitle(how)}打卡`;
-      if (act === "新建了计划" || act === "添加了") return `${actorHTML}${usePlace}帮${targetHTML}添加了${fmtItemTitle(how)}`;
-      if (act === "修改了计划") return `${actorHTML}${usePlace}帮${targetHTML}修改了${fmtItemTitle(how)}`;
-      if (act === "删除了这一次") return `${actorHTML}${usePlace}帮${targetHTML}删除了当次${fmtItemTitle(how)}`;
-      if (act === "删除了计划") return `${actorHTML}${usePlace}帮${targetHTML}删除了${fmtItemTitle(how)}`;
-      if (act === "排定了基础康复计划" || act === "更新了基础康复计划") return `${actorHTML}${usePlace}帮${targetHTML}${esc(act)}`;
-      return `${actorHTML}${usePlace}帮${targetHTML}${esc(act)}${fmtItemTitle(how)}`;
+      const verb = ACTION_PHRASE[act] || act;
+      const tail = (act === "排定了基础康复计划" || act === "更新了基础康复计划") ? "" : fmtItemTitle(how);
+      return `${actorHTML}${usePlace}帮${targetHTML}${esc(verb)}${tail}`;
     }
 
-    if (act === "打卡了" || act === "完成复查打卡") return `${actorHTML}${placeHTML}打卡了${fmtItemTitle(how)}`;
-    if (act === "取消了打卡") return `${actorHTML}${placeHTML}取消了${fmtItemTitle(how)}打卡`;
-    if (act === "新建了计划") return `${actorHTML}${placeHTML}添加了${fmtItemTitle(how)}`;
-    if (act === "修改了计划") return `${actorHTML}${placeHTML}修改了${fmtItemTitle(how)}`;
-    if (act === "删除了这一次") return `${actorHTML}${placeHTML}删除了当次${fmtItemTitle(how)}`;
-    if (act === "删除了计划") return `${actorHTML}${placeHTML}删除了${fmtItemTitle(how)}`;
-    if (act === "排定了基础康复计划" || act === "更新了基础康复计划" || act === "生成了运动计划" || act === "完成了散步") {
-      return `${actorHTML}${placeHTML}${esc(act)}${how ? `（${esc(how)}）` : ""}`;
+    if (ACTION_PHRASE[act] && act !== "排定了基础康复计划" && act !== "更新了基础康复计划") {
+      return `${actorHTML}${placeHTML}${esc(ACTION_PHRASE[act])}${fmtItemTitle(how)}`;
     }
     return `${actorHTML}${placeHTML}${esc(act)}${how ? `（${esc(how)}）` : ""}`;
   }
