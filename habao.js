@@ -7139,23 +7139,6 @@
         rightId: curBond.id,
       });
     }
-    const unshownAccepted = unshownAcceptedBindBondsFor(cur);
-    if (unshownAccepted.length > 0) {
-      const itemsHTML = unshownAccepted
-        .map((b) => `<p class="v00-notice-line">“${esc(bondOtherName(b, cur))}”已同意与你绑定互为家属</p>`)
-        .join("");
-      return v00NoticeModalShell({
-        iconSVG: v00NoticeFamilySVG(),
-        halo: true,
-        title: "家属绑定已确认",
-        bodyHTML: `<div class="v00-notice-list">${itemsHTML}</div>`,
-        leftLabel: "取消",
-        leftAct: "dismissHomeAcceptedPopup",
-        rightLabel: "去查看",
-        rightAct: "goFamilyManageFromAcceptedPopup",
-        rightId: unshownAccepted[0].id,
-      });
-    }
     const unshownUnbound = unshownUnboundBondsFor(cur);
     if (unshownUnbound.length > 0) {
       const itemsHTML = unshownUnbound
