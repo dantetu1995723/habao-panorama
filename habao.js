@@ -4096,7 +4096,7 @@
     careBonds: [
       { id: "b1", guardianName: "王芳", guardianPhone: "139****2210", guardianPhoneRaw: "13900132210", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "配偶", confirmed: true, initiatedBy: "ward" },
       { id: "b2", guardianName: "李建国", guardianPhone: "138****5678", guardianPhoneRaw: "13800135678", wardName: "张桂兰", wardPhone: "137****9021", wardPhoneRaw: "13700139021", relation: "父母", confirmed: true, initiatedBy: "guardian" },
-      { id: "b3", guardianName: "李明", guardianPhone: "136****8899", guardianPhoneRaw: "13600138899", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "子女", confirmed: false, status: "pending", initiatedByName: "李明", initiatedBy: "guardian", hasUnreadAcceptReturn: false, incomingPopupShown: true },
+      { id: "b3", guardianName: "李明", guardianPhone: "136****8899", guardianPhoneRaw: "13600138899", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "父母", confirmed: false, status: "pending", initiatedByName: "李明", initiatedBy: "guardian", hasUnreadAcceptReturn: false, incomingPopupShown: true },
     ],
     pendingPersonPopups: {},
     careSheetDraft: { name: "", phone: "", rel: "配偶" },
@@ -4979,7 +4979,7 @@
       S.careBonds = [
         { id: "b1", guardianName: "王芳", guardianPhone: "139****2210", guardianPhoneRaw: "13900132210", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "配偶", confirmed: true, status: "confirmed", initiatedByName: "李建国", initiatedBy: "ward", hasUnreadAcceptReturn: false },
         { id: "b2", guardianName: "张桂兰", guardianPhone: "137****9021", guardianPhoneRaw: "13700139021", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "父母", confirmed: true, status: "confirmed", initiatedByName: "李建国", initiatedBy: "ward", hasUnreadAcceptReturn: false },
-        { id: "b3", guardianName: "李明", guardianPhone: "136****8899", guardianPhoneRaw: "13600138899", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "子女", confirmed: false, status: "pending", initiatedByName: "李明", initiatedBy: "guardian", hasUnreadAcceptReturn: false, incomingPopupShown: true },
+        { id: "b3", guardianName: "李明", guardianPhone: "136****8899", guardianPhoneRaw: "13600138899", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "父母", confirmed: false, status: "pending", initiatedByName: "李明", initiatedBy: "guardian", hasUnreadAcceptReturn: false, incomingPopupShown: true },
       ];
     } else {
       S.careBonds.forEach((b) => {
