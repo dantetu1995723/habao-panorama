@@ -4129,4 +4129,13 @@
   border: 0;
   box-shadow: 0 6px 16px rgba(22, 119, 255, 0.25);
 }
+.v00-prof-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF4048;
+  display: inline-block;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
 

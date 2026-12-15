@@ -4993,6 +4993,10 @@
           b.status = "pending";
           b.unacknowledgedBindFor = [];
         }
+        if (b.status === "confirmed") {
+          b.unacknowledgedBindFor = [];
+          b.hasUnreadAcceptReturn = false;
+        }
       });
     }
     if (!S.currentPersonName) S.currentPersonName = "李建国";
@@ -5070,7 +5074,7 @@
     return !!(b && Array.isArray(b.unacknowledgedUnbindFor) && b.unacknowledgedUnbindFor.includes(viewerName));
   }
   function bondNeedsBindOrUnbindAck(b, viewerName) {
-    return bondNeedsIncomingConfirm(b, viewerName) || bondNeedsBindAck(b, viewerName) || bondNeedsUnbindAck(b, viewerName);
+    return bondNeedsIncomingConfirm(b, viewerName) || bondNeedsUnbindAck(b, viewerName);
   }
   function familyAddListBondsFor(personName) {
     ensureCareGraph();
@@ -5165,8 +5169,11 @@
         if (!focusOther) focusOther = bondOtherName(b, nm);
         if (!Array.isArray(b.unboundPopupShownFor)) b.unboundPopupShownFor = [];
         if (!b.unboundPopupShownFor.includes(nm)) b.unboundPopupShownFor.push(nm);
+        b.unacknowledgedUnbindFor = b.unacknowledgedUnbindFor.filter((x) => x !== nm);
       }
     });
+    S.careBonds = S.careBonds.filter((b) => !(b.status === "unbound" && (!b.unacknowledgedUnbindFor || b.unacknowledgedUnbindFor.length === 0)));
+    syncLegacyListsFromBonds();
     S.bindUnboundPopupPage = 0;
     if (focusOther) {
       S.selectedProxyFamilyName = focusOther;
@@ -5180,12 +5187,11 @@
     if (idx === -1) return null;
     const b = S.careBonds[idx];
     if (b.status === "pending" && bondNeedsIncomingConfirm(b, nm)) {
-      const req = b.initiatedByName || (b.initiatedBy === "guardian" ? b.guardianName : b.wardName);
       b.confirmed = true;
       b.status = "confirmed";
-      b.hasUnreadAcceptReturn = true;
-      b.unacknowledgedBindFor = req ? [req] : [];
-      b.acceptedPopupShown = false;
+      b.hasUnreadAcceptReturn = false;
+      b.unacknowledgedBindFor = [];
+      b.acceptedPopupShown = true;
       syncLegacyListsFromBonds();
       const other = bondOtherName(b, nm);
       const rel = bondRelationForViewer(b, nm);
@@ -5217,22 +5223,12 @@
     if (S.famIsAdding) return null;
     const nm = personName || S.currentPersonName || "李建国";
     const confirmed = confirmedFamilyBondsFor(nm);
-    if (confirmed.length) {
-      if (S.selectedProxyFamilyName) {
-        const hit = confirmed.find((b) => bondOtherName(b, nm) === S.selectedProxyFamilyName);
-        if (hit) return hit;
-      }
-      return confirmed[0];
-    }
-    const manageable = manageableFamilyBondsFor(nm);
-    if (!manageable.length) return null;
+    if (!confirmed.length) return null;
     if (S.selectedProxyFamilyName) {
-      const hit = manageable.find((b) => bondOtherName(b, nm) === S.selectedProxyFamilyName);
+      const hit = confirmed.find((b) => bondOtherName(b, nm) === S.selectedProxyFamilyName);
       if (hit) return hit;
     }
-    const unack = manageable.find((b) => bondNeedsBindOrUnbindAck(b, nm));
-    if (unack) return unack;
-    return manageable[0];
+    return confirmed[0];
   }
   function resolvedSelectedFamilyNameFor(personName) {
     const nm = personName || S.currentPersonName || "李建国";
@@ -6025,7 +6021,9 @@
     });
   }
   function occupiedFamilySlotsFor(personName) {
-    return familyAddListBondsFor(personName).length;
+    ensureCareGraph();
+    const nm = personName || S.currentPersonName || "李建国";
+    return S.careBonds.filter((b) => bondInvolves(b, nm) && (b.status === "confirmed" || bondIsOutgoingPending(b, nm))).length;
   }
   function pendingFamilyEventCountFor(personName) {
     return unacknowledgedBindOrUnbindBondsFor(personName).length;
@@ -8589,6 +8587,16 @@
       completePendingExerciseRemindIfNeeded(false);
     }
   }
+  const PROXY_FLOW_SCREENS = new Set([
+    "task-view", "task-edit", "task-add", "select-type", "proxy-exercise-invite",
+    "first-rest", "ocr-capture", "ocr-group", "ocr-detail", "ocr-parsed", "confirm-plan",
+  ]);
+  function clearProxyFlowIfOutside(screenId) {
+    if (!PROXY_FLOW_SCREENS.has(screenId)) {
+      S.proxyTargetPersonName = null;
+      S.proxyIsFirstCreate = false;
+    }
+  }
   function back() {
     // V10.49：离开复查报告页即撤掉复诊打卡形态
     S.reportReturnHome = false;
@@ -8605,6 +8613,7 @@
       S.screen = S.loggedIn ? "home" : "onboard-login";
       S.frames = [{ id: S.screen, how: "root" }];
       S.overlay = null;
+      clearProxyFlowIfOutside(S.screen);
       settlePendingExerciseRemindIfExitedWalk();
       render();
       return;
@@ -8612,6 +8621,7 @@
     S.frames.pop();
     S.screen = topFrame().id;
     S.overlay = null;
+    clearProxyFlowIfOutside(S.screen);
     settlePendingExerciseRemindIfExitedWalk();
     render();
   }
@@ -8619,6 +8629,8 @@
   function backFamily() {
     const toNotify = S.famFillJump && S.family.length > 0;
     S.famFillJump = false;
+    S.proxyTargetPersonName = null;
+    S.proxyIsFirstCreate = false;
     back();
     if (toNotify) go("notify", "cover");
   }
@@ -8710,6 +8722,7 @@
     S.screen = topFrame().id;
     S.overlay = null;
     S.chatMenu = false;
+    clearProxyFlowIfOutside(S.screen);
     settlePendingExerciseRemindIfExitedWalk();
     render();
   }
@@ -13796,12 +13809,14 @@
         if (!p) return;
         S.currentPersonName = p.name;
         S.watchingWardName = null;
+        S.proxyTargetPersonName = null;
+        S.proxyIsFirstCreate = false;
+        S.famDraftName = "";
+        S.famDraftPhone = "";
+        S.famRel = "";
         (S.careBonds || []).forEach((b) => {
           if (bondNeedsIncomingConfirm(b, p.name)) {
             b.incomingPopupShown = false;
-          }
-          if (bondNeedsBindAck(b, p.name)) {
-            b.acceptedPopupShown = false;
           }
           if (b.status === "unbound" && Array.isArray(b.unacknowledgedUnbindFor) && b.unacknowledgedUnbindFor.includes(p.name)) {
             if (Array.isArray(b.unboundPopupShownFor)) {
@@ -13954,9 +13969,9 @@
         const rel = bondRelationForViewer(bond, viewer);
         bond.confirmed = true;
         bond.status = "confirmed";
-        bond.hasUnreadAcceptReturn = true;
-        bond.unacknowledgedBindFor = requester ? [requester] : [];
-        bond.acceptedPopupShown = false;
+        bond.hasUnreadAcceptReturn = false;
+        bond.unacknowledgedBindFor = [];
+        bond.acceptedPopupShown = true;
         syncLegacyListsFromBonds();
         if (!S.selectedProxyFamilyName || !confirmedFamilyBondsFor(viewer).some((b) => bondOtherName(b, viewer) === S.selectedProxyFamilyName)) {
           S.selectedProxyFamilyName = requester;
@@ -14059,6 +14074,14 @@
         bond.unacknowledgedBindFor = [];
         bond.unacknowledgedUnbindFor = [other];
         bond.unboundPopupShownFor = [];
+        (S.careProxyRequests || []).forEach((r) => {
+          const betweenPair = (r.senderName === actor && r.recipientName === other)
+            || (r.senderName === other && r.recipientName === actor);
+          if (betweenPair) {
+            r.recipientPopupShown = true;
+            r.recipientManageSeen = true;
+          }
+        });
         logFamilyCollaborateOp({
           actorName: actor,
           targetName: other,
@@ -15564,8 +15587,15 @@
         ));
 
         const activeForMe = S.careBonds.filter((b) => b.status !== "rejected" && b.status !== "unbound" && bondInvolves(b, me.name));
-        if (activeForMe.some((b) => bondOtherName(b, me.name) === name || bondOtherPhoneRaw(b, me.name) === phone)) {
-          toast("该手机号已绑定");
+        const dupBond = activeForMe.find((b) => bondOtherName(b, me.name) === name || bondOtherPhoneRaw(b, me.name) === phone);
+        if (dupBond) {
+          if (dupBond.status === "confirmed") {
+            toast("该家属已绑定");
+          } else if (bondNeedsIncomingConfirm(dupBond, me.name)) {
+            toast("对方已向你发起绑定，请前往「家属管理」同意");
+          } else {
+            toast("已向对方发起绑定，请等待对方确认");
+          }
           return;
         }
         if (occupiedFamilySlotsFor(me.name) >= 5) {
@@ -15584,13 +15614,14 @@
           toast("对方已满 5 位家属");
           return;
         }
-        const masked = phone.replace(/^(\d{3})\d{4}(\d{4})$/, "$1****$2");
+        const targetPhoneRaw = targetP.phoneRaw || phone;
+        const targetPhoneMasked = targetP.phone || targetPhoneRaw.replace(/^(\d{3})\d{4}(\d{4})$/, "$1****$2");
         const newBondId = `b${Date.now()}`;
         S.careBonds.unshift({
           id: newBondId,
           guardianName: targetP.name,
-          guardianPhone: masked,
-          guardianPhoneRaw: phone,
+          guardianPhone: targetPhoneMasked,
+          guardianPhoneRaw: targetPhoneRaw,
           wardName: me.name,
           wardPhone: me.phone,
           wardPhoneRaw: me.phoneRaw,
@@ -19369,7 +19400,8 @@
         .filter((p) => p.name !== curPerson.name)
         .reduce((sum, p) => sum + pendingFamilyEventCountFor(p.name), 0);
       const vipLockTail = isVip ? "" : `<span style="color:#9CA3AF;font-size:13px;margin-right:2px">开通vip展示</span>`;
-      const famCount = (myGuardiansList(curPerson.name).length + myWardsList(curPerson.name).length) || 2;
+      const famCount = confirmedFamilyBondsFor(curPerson.name).length;
+      const pendingFamIn = incomingBindRequestsFor(curPerson.name).length;
       return `<div class="page v00-profile-page">
         ${navBar(
           v00Back("back"),
@@ -19416,7 +19448,7 @@
             </button>
             <button class="v00-prof-row" data-go="family" type="button">
               <span class="v00-prof-ico">${I.two}</span><h4>家属管理</h4>
-              <span class="v00-prof-tail"><span>已绑定${famCount}人</span>${I.chevR}</span>
+              <span class="v00-prof-tail">${pendingFamIn > 0 ? `<span class="v00-prof-dot"></span>` : ""}<span>已绑定${famCount}人</span>${I.chevR}</span>
             </button>
             <button class="v00-prof-row" data-go="notify" type="button">
               <span class="v00-prof-ico">${I.bell}</span><h4>打卡通知</h4>
@@ -19879,6 +19911,18 @@
     family: () => {
       ensureCareGraph();
       const me = currentDemoPerson();
+      // 进入家属管理即消除已解绑残留红点
+      let clearedUnboundAck = false;
+      (S.careBonds || []).forEach((b) => {
+        if (b.status === "unbound" && Array.isArray(b.unacknowledgedUnbindFor) && b.unacknowledgedUnbindFor.includes(me.name)) {
+          b.unacknowledgedUnbindFor = b.unacknowledgedUnbindFor.filter((x) => x !== me.name);
+          clearedUnboundAck = true;
+        }
+      });
+      if (clearedUnboundAck) {
+        S.careBonds = (S.careBonds || []).filter((b) => !(b.status === "unbound" && (!b.unacknowledgedUnbindFor || b.unacknowledgedUnbindFor.length === 0)));
+        syncLegacyListsFromBonds();
+      }
       const incomingPending = S.careBonds.filter((b) => bondNeedsIncomingConfirm(b, me.name));
       const confirmedBonds = confirmedFamilyBondsFor(me.name);
       const selectedBond = confirmedBonds.length
@@ -19949,7 +19993,11 @@
       const wDays = monWeekDays();
       const calTitleText = isMonth
         ? calHeadTitle()
-        : `${wDays[0].getFullYear()}年${wDays[0].getMonth() + 1}月${wDays[0].getDate()}日–${wDays[6].getDate()}日`;
+        : (wDays[0].getFullYear() !== wDays[6].getFullYear()
+          ? `${wDays[0].getFullYear()}年${wDays[0].getMonth() + 1}月${wDays[0].getDate()}日–${wDays[6].getFullYear()}年${wDays[6].getMonth() + 1}月${wDays[6].getDate()}日`
+          : (wDays[0].getMonth() !== wDays[6].getMonth()
+            ? `${wDays[0].getFullYear()}年${wDays[0].getMonth() + 1}月${wDays[0].getDate()}日–${wDays[6].getMonth() + 1}月${wDays[6].getDate()}日`
+            : `${wDays[0].getFullYear()}年${wDays[0].getMonth() + 1}月${wDays[0].getDate()}日–${wDays[6].getDate()}日`));
 
       const incomingSectionHTML = incomingPending.length > 0 ? `
         <div class="v00-fam-req-sec">
