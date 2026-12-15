@@ -16902,7 +16902,7 @@
     const entries = [
       ["schedule", I.cal, "全部计划"],
       ["vitals", I.ecg, "血压记录"],
-      ["report", I.doc, "复诊报告"],
+      ["report", I.doc, "身体报告"],
     ];
     return `
       <div class="page v00-home-page">
