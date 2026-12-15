@@ -19210,30 +19210,35 @@
     },
 
     activity: () => {
-      const all = opVisibleOps();
-      const todayYMD = toYMD(new Date());
-      const q = (S.opQuery || "").trim();
-      const sel = S.opDay || (all.length ? toYMD(new Date(all[0].at)) : todayYMD);
-      const dayTitle = opDayTitle(sel, todayYMD);
-      const dayOps = all.filter((op) => toYMD(new Date(op.at)) === sel).sort((a, b) => b.at - a.at);
-      const earliestYMD = all.length ? toYMD(new Date(all[all.length - 1].at)) : todayYMD;
-      const inner = !all.length
+      const all = opVisibleOps().slice().sort((a, b) => b.at - a.at);
+      const dayGroups = [];
+      const dayMap = new Map();
+      all.forEach((op) => {
+        const ymd = toYMD(new Date(op.at));
+        if (!dayMap.has(ymd)) {
+          const arr = [];
+          dayMap.set(ymd, arr);
+          dayGroups.push([ymd, arr]);
+        }
+        dayMap.get(ymd).push(op);
+      });
+      const inner = !dayGroups.length
         ? `<div class="op-empty" style="font-size:calc(16px * var(--fs))">还没有操作记录</div>`
-        : q
-          ? opSearchBody(q)
-          : dayOps.length
-            ? dayOps.map((op) => opBlockHTML(op, false)).join("")
-              + (sel === earliestYMD && S.opDropped ? `<div class="op-foot-note">更早的记录不再保留（最多 300 条）</div>` : "")
-            : `<div class="op-empty">这一天没有操作记录</div>`;
-      const calBtn = all.length ? cap(I.cal, dayTitle, "", "openOpCal") : "";
-      const searchRow = all.length ? `
-        <div class="op-search-row px20" style="margin-top:6px">
-          <div class="op-search">${I.search}<input id="op-search" placeholder="搜记录内容" value="${escAttr(S.opQuery || "")}" /></div>
-        </div>` : "";
-      return `<div class="page">
-        ${navBar(cap(I.chevL, "返回"), "操作记录", calBtn)}
-        ${searchRow}
-        <div class="scroll px20" style="padding-top:6px;padding-bottom:40px"><div id="op-body"><div id="op-results">${inner}</div></div></div>
+        : `<div class="v00-op-timeline">
+            ${dayGroups.map(([ymd, ops]) => {
+              const d = parseYMD(ymd);
+              const dayLabel = `${d.getMonth() + 1}月${d.getDate()}日`;
+              return `
+                <div class="v00-op-day-group">
+                  <div class="v00-op-day-title">${dayLabel}</div>
+                  ${ops.map((op) => opBlockHTML(op, false)).join("")}
+                </div>`;
+            }).join("")}
+            ${S.opDropped ? `<div class="op-foot-note">更早的记录不再保留（最多 300 条）</div>` : ""}
+          </div>`;
+      return `<div class="page v00-op-page">
+        <div class="v00-clean-nav">${navBar(v00Back("back"), "操作记录")}</div>
+        <div class="scroll px20 grow" style="padding-top:14px;padding-bottom:40px"><div id="op-body">${inner}</div></div>
       </div>`;
     },
 
