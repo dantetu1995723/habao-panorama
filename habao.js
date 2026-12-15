@@ -6772,13 +6772,13 @@
     ];
   }
   function ensureDoctorPushSeed(forceReset) {
-    if (!S.consultFilter) S.consultFilter = "all";
+    S.consultFilter = "normalChat";
     if (!Array.isArray(S.messages)) S.messages = [];
-    const pushCount = S.messages.filter((m) => m && m.doctorPushCard).length;
-    const hasNormalChat = S.messages.some((m) => m && m.who === "ai" && m.t && !m.doctorPushCard);
-    if (forceReset || !S.doctorPushSeedV10460 || pushCount !== 3 || !hasNormalChat) {
-      S.messages = defaultDoctorPushMessages();
-      S.doctorPushSeedV10460 = true;
+    S.messages = S.messages.filter((m) => m && !m.doctorPushCard);
+    const hasNormalChat = S.messages.some((m) => m && m.who === "ai" && m.t);
+    if (forceReset || !S.doctorPushSeedSimpleV00 || !hasNormalChat) {
+      S.messages = defaultNormalChatHandoffMessages();
+      S.doctorPushSeedSimpleV00 = true;
     }
   }
   function bubbleCornerHumanBtnHTML(m, readOnly) {
@@ -12319,8 +12319,6 @@
             SEED.push(item);
           }
         });
-        const summary = specs.map((sp) => `${sp.title}（${sp.timeLabel}）`).join("、");
-        logOp("采纳了方案", "哈宝医生", summary);
         toast(`已接受并加入 ${specs.length} 项健康计划`);
         render();
       },
@@ -18987,40 +18985,20 @@
       if (!genHasVip()) S.consultWasFreePrompt = true;
       if (!S.unreadConsultByPerson) S.unreadConsultByPerson = {};
       S.unreadConsultByPerson[curPerson] = false;
-      const curFilter = S.consultFilter || "all";
+      const curFilter = "normalChat";
       const allVisible = S.messages.filter(
-        (m) => !m.isCareBubble && m.who !== "notice"
+        (m) => !m.isCareBubble && m.who !== "notice" && !m.doctorPushCard
       );
-      const visibleMessages = allVisible.filter((m, idx) => {
+      const visibleMessages = allVisible.map((m, idx) => {
         if (!m.id) m.id = `msg-auto-${idx}`;
-        if (curFilter === "emptyGreeting") return false;
-        if (curFilter === "all") return true;
-        if (curFilter === "normalChat") return !m.doctorPushCard;
-        if (!m.doctorPushCard) return false;
-        if (curFilter === "planPush") return m.doctorPushCard.kind === "planProposal";
-        if (curFilter === "followUp") return m.doctorPushCard.kind === "followUpReminder";
-        if (curFilter === "education") return m.doctorPushCard.kind === "dailyEducation";
-        return true;
+        return m;
       });
-      const scenarioOptions = [
-        { k: "all", short: "全部", t: "全部情形总览", sub: "同时展示 3 类功能气泡 + 正常对话随时转人工" },
-        { k: "normalChat", short: "正常对话", t: "正常对话 · 随时转人工", sub: "纯普通对话气泡：前段 AI 回复，中途转人工医生直接发普通气泡" },
-        { k: "planPush", short: "推计划", t: "后台医生推送新计划", sub: "功能气泡 1：3 项康复计划清单 + 接受/拒绝" },
-        { k: "followUp", short: "随访", t: "提醒用户完成随访", sub: "功能气泡 2：本月定期随访提醒 + 去完成随访" },
-        { k: "education", short: "宣教", t: "日常康复宣教信息", sub: "功能气泡 3：术后护心要点清单 + 就此提问/知道了" },
-        { k: "emptyGreeting", short: "空态", t: "初始空态问候", sub: "展示未发生对话时的初始问候卡" }
-      ];
-      const activeScenario = scenarioOptions.find((o) => o.k === curFilter) || scenarioOptions[0];
-      const isCustomState = !!S.consultScenarioModal || curFilter !== "all" || !!S.replyAsHumanDoctor;
-      const statusBtnLabel = (curFilter === "all" && !S.replyAsHumanDoctor)
-        ? "状况"
-        : `状况·${curFilter === "all" && S.replyAsHumanDoctor ? "人工" : activeScenario.short}`;
       const plusItem = (act, icon, label) =>
         `<button class="plus-item" type="button" data-act="${act}"><span>${icon}</span>${label}</button>`;
       const latestAIMessageId = (() => {
         for (let i = visibleMessages.length - 1; i >= 0; i--) {
           const item = visibleMessages[i];
-          if (item && item.who === "ai" && !item.doctorPushCard && item.t) {
+          if (item && item.who === "ai" && item.t) {
             return item.id;
           }
         }
@@ -19031,7 +19009,7 @@
         ${navBar(
           v00Back("back"),
           "哈宝诊所",
-          `<button class="v00-back-btn" type="button" data-act="openConsultScenarioModal" aria-label="${esc(statusBtnLabel)}" title="状况控制">${I.list}</button>`
+          ""
         )}
         <div class="scroll px16 grow" style="padding-top:12px;padding-bottom:22px">
           ${!genHasVip() ? `
@@ -19104,51 +19082,6 @@
               </div>`;
           }).join("")}
         </div>
-        ${S.consultScenarioModal ? `
-          <div style="position:absolute;inset:0;z-index:90;background:rgba(15,23,42,.32);display:flex;flex-direction:column;justify-content:flex-end" data-act="closeConsultScenarioModal">
-            <div style="background:#F7FAFF;border-radius:24px 24px 0 0;padding:16px 16px 22px;box-shadow:0 -8px 28px rgba(16,84,224,.15);max-height:82%;overflow-y:auto" onclick="event.stopPropagation()">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-                <div>
-                  <div style="font-size:17px;font-weight:800;color:#1677FF">哈宝诊所 · 状况状态控制</div>
-                  <div style="font-size:12px;font-weight:500;color:#6E7D96;margin-top:2px">供开发与验收直接切换展示不同对话情形</div>
-                </div>
-                <button type="button" data-act="closeConsultScenarioModal" style="width:28px;height:28px;border-radius:50%;border:none;background:rgba(22,119,255,.08);color:#1677FF;font-size:14px;font-weight:700;cursor:pointer">✕</button>
-              </div>
-              <div style="font-size:12.5px;font-weight:700;color:#6E7D96;margin-bottom:6px">1. 切换页面展示情形</div>
-              <div style="display:flex;flex-direction:column;gap:6px">
-                ${scenarioOptions.map((opt) => {
-                  const sel = curFilter === opt.k;
-                  return `
-                    <button type="button" data-act="setConsultFilter" data-f="${opt.k}" style="text-align:left;padding:9px 11px;border-radius:13px;border:${sel ? "1.4px solid rgba(22,119,255,.35)" : "1px solid rgba(22,119,255,.08)"};background:${sel ? "rgba(22,119,255,.08)" : "#fff"};cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px">
-                      <div style="min-width:0;flex:1">
-                        <div style="font-size:14px;font-weight:700;color:#1677FF">${esc(opt.t)}</div>
-                        <div style="font-size:11.5px;font-weight:500;color:#6E7D96;margin-top:2px">${esc(opt.sub)}</div>
-                      </div>
-                      <span style="width:20px;height:20px;border-radius:50%;background:${sel ? "#1677FF" : "transparent"};border:${sel ? "none" : "1.5px solid rgba(22,119,255,.25)"};color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${sel ? "✓" : ""}</span>
-                    </button>`;
-                }).join("")}
-              </div>
-              <div style="font-size:12.5px;font-weight:700;color:#6E7D96;margin:12px 0 6px">2. 正常对话回复身份（模拟随时转人工）</div>
-              <div style="background:#fff;border:1px solid rgba(22,119,255,.10);border-radius:14px;padding:10px">
-                <div style="display:flex;gap:8px">
-                  <button type="button" data-act="setConsultReplyMode" data-mode="ai" style="flex:1;height:34px;border-radius:99px;border:${!S.replyAsHumanDoctor ? "none" : "1px solid rgba(22,119,255,.16)"};background:${!S.replyAsHumanDoctor ? "#1677FF" : "rgba(22,119,255,.06)"};color:${!S.replyAsHumanDoctor ? "#fff" : "#1677FF"};font-size:12.5px;font-weight:700;cursor:pointer">AI 自动回复气泡</button>
-                  <button type="button" data-act="setConsultReplyMode" data-mode="human" style="flex:1;height:34px;border-radius:99px;border:${S.replyAsHumanDoctor ? "none" : "1px solid rgba(22,119,255,.16)"};background:${S.replyAsHumanDoctor ? "#1677FF" : "rgba(22,119,255,.06)"};color:${S.replyAsHumanDoctor ? "#fff" : "#1677FF"};font-size:12.5px;font-weight:700;cursor:pointer">人工医生回复气泡</button>
-                </div>
-                <div style="display:flex;gap:8px;margin-top:8px">
-                  <button type="button" data-act="simulateHumanDoctorBubble" style="flex:1;height:32px;border-radius:99px;border:none;background:rgba(22,119,255,.08);color:#1677FF;font-size:12px;font-weight:700;cursor:pointer">+ 模拟人工医生发普通气泡</button>
-                  <button type="button" data-act="resetConsultDemo" style="padding:0 12px;height:32px;border-radius:99px;border:none;background:rgba(22,119,255,.05);color:#6E7D96;font-size:12px;font-weight:700;cursor:pointer">重置默认数据</button>
-                </div>
-              </div>
-              <div style="font-size:12.5px;font-weight:700;color:#6E7D96;margin:12px 0 6px">3. 会员身份模拟（免费用户 / 升级 VIP）</div>
-              <div style="background:#fff;border:1px solid rgba(22,119,255,.10);border-radius:14px;padding:10px">
-                <div style="display:flex;gap:8px">
-                  <button type="button" data-act="simulateConsultFreeUser" style="flex:1;height:34px;border-radius:99px;border:${!genHasVip() ? "none" : "1px solid rgba(22,119,255,.16)"};background:${!genHasVip() ? "#1677FF" : "rgba(22,119,255,.06)"};color:${!genHasVip() ? "#fff" : "#1677FF"};font-size:12.5px;font-weight:700;cursor:pointer">模拟免费用户</button>
-                  <button type="button" data-act="simulateConsultUpgradeVip" style="flex:1;height:34px;border-radius:99px;border:${genHasVip() ? "none" : "1px solid rgba(22,163,74,.24)"};background:${genHasVip() ? "#16A34A" : "rgba(22,163,74,.08)"};color:${genHasVip() ? "#fff" : "#16A34A"};font-size:12.5px;font-weight:700;cursor:pointer">模拟升级为 VIP</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        ` : ""}
         ${S.pendingImage ? `<div class="consult-pending">已选 1 张图片，补充一句再发送</div>` : ""}
         <div class="listen-hint" id="listen-hint" hidden></div>
         ${genHasVip() ? `
@@ -21991,8 +21924,6 @@
     card.start = today;
     // 同时最多一张方案卡：其余没采纳的方案卡作废
     Object.values(S.rxCards).forEach((c) => { if (c !== card && c.kind === "plan" && c.status !== "adopted") c.status = "expired"; });
-    const parts = [cnt.adjust && `调整 ${cnt.adjust}`, cnt.add && `新增 ${cnt.add}`, cnt.stop && `停用 ${cnt.stop}`].filter(Boolean);
-    logOp("采纳了方案", "哈宝医生", `第 ${card.no} 期康复方案${parts.length ? `（${parts.join("，")}）` : ""}`);
   }
   /// 调整卡：只改本期几项、不重新计期；新增并入本期从明天起计满日；没有进行中的一期时只改健康计划
   function rxAdoptAdjust(card) {
@@ -22009,7 +21940,6 @@
     });
     card.status = "adopted";
     const first = card.rows[0];
-    logOp("采纳了调整", "哈宝医生", `${first.sum || first.title}${card.rows.length > 1 ? ` 等 ${card.rows.length} 项` : ""}`);
   }
   function rxReviewText(p, st, feeling) {
     const miss = rxMostMissed(p);
@@ -22034,7 +21964,6 @@
     const review = rxReviewText(p, st, feeling);
     const first = (review.match(/^[^。！]*[。！]/) || [review])[0];
     const entry = rxFinalizeCur(feeling, first);
-    logOp("提交了反馈", "哈宝医生", `第 ${p.no} 期 · ${RX_MEDAL[st.medal] || "未集章"} · ${feeling}`);
     const next = rxNewCard(rxBuildPlanCard(Math.max(S.plan.seq || 0, p.no) + 1, entry, st.full, feeling));
     S.plan.seq = next.no;
     S.rxChat.push({ who: "fb", fb });
