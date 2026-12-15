@@ -4096,7 +4096,7 @@
     careBonds: [
       { id: "b1", guardianName: "王芳", guardianPhone: "139****2210", guardianPhoneRaw: "13900132210", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "配偶", confirmed: true, initiatedBy: "ward" },
       { id: "b2", guardianName: "李建国", guardianPhone: "138****5678", guardianPhoneRaw: "13800135678", wardName: "张桂兰", wardPhone: "137****9021", wardPhoneRaw: "13700139021", relation: "父母", confirmed: true, initiatedBy: "guardian" },
-      { id: "b3", guardianName: "李建国", guardianPhone: "138****5678", guardianPhoneRaw: "13800135678", wardName: "李明", wardPhone: "136****8899", wardPhoneRaw: "13600138899", relation: "子女", confirmed: false, status: "pending", initiatedByName: "李明", initiatedBy: "ward", hasUnreadAcceptReturn: false, incomingPopupShown: true },
+      { id: "b3", guardianName: "李明", guardianPhone: "136****8899", guardianPhoneRaw: "13600138899", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "子女", confirmed: false, status: "pending", initiatedByName: "李明", initiatedBy: "guardian", hasUnreadAcceptReturn: false, incomingPopupShown: true },
     ],
     pendingPersonPopups: {},
     careSheetDraft: { name: "", phone: "", rel: "配偶" },
@@ -4979,7 +4979,7 @@
       S.careBonds = [
         { id: "b1", guardianName: "王芳", guardianPhone: "139****2210", guardianPhoneRaw: "13900132210", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "配偶", confirmed: true, status: "confirmed", initiatedByName: "李建国", initiatedBy: "ward", hasUnreadAcceptReturn: false },
         { id: "b2", guardianName: "张桂兰", guardianPhone: "137****9021", guardianPhoneRaw: "13700139021", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "父母", confirmed: true, status: "confirmed", initiatedByName: "李建国", initiatedBy: "ward", hasUnreadAcceptReturn: false },
-        { id: "b3", guardianName: "李建国", guardianPhone: "138****5678", guardianPhoneRaw: "13800135678", wardName: "李明", wardPhone: "136****8899", wardPhoneRaw: "13600138899", relation: "子女", confirmed: false, status: "pending", initiatedByName: "李明", initiatedBy: "ward", hasUnreadAcceptReturn: false, incomingPopupShown: true },
+        { id: "b3", guardianName: "李明", guardianPhone: "136****8899", guardianPhoneRaw: "13600138899", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "子女", confirmed: false, status: "pending", initiatedByName: "李明", initiatedBy: "guardian", hasUnreadAcceptReturn: false, incomingPopupShown: true },
       ];
     } else {
       S.careBonds.forEach((b) => {
@@ -19999,14 +19999,8 @@
       let todoCount = 0;
       let panelBodyHTML = `<div class="v00-fam-empty"><img src="${A.v00.emptyBox}" alt="" /><div>暂无内容</div></div>`;
       let bottomDockHTML = "";
-      let rightNavHTML = "";
 
       if (selectedFamName) {
-        rightNavHTML = `
-          <button class="v00-fam-switch-btn" data-act="openFamilySelect" type="button">
-            <img src="${A.v00.avatar3d}" alt="" />
-            <span>${esc(selectedFamName)}</span>
-          </button>`;
 
         const bucket = ensurePersonStore(selectedFamName);
         const allFamTasks = bucket.tasks || [];
@@ -20094,10 +20088,17 @@
 
       return `
       <div class="page v00-clean-page">
-        <div class="v00-clean-nav">${navBar(v00Back("backFamily"), "家属管理", rightNavHTML)}</div>
+        <div class="v00-clean-nav">${navBar(v00Back("backFamily"), "家属管理")}</div>
         <div class="scroll px16 grow" style="padding-top:12px;padding-bottom:24px">
           ${incomingSectionHTML}
-          ${selectedFamName ? `<div class="v00-sec-bar">管理${esc(selectedFamName)}的计划</div>` : ""}
+          ${selectedFamName ? `
+            <div class="v00-fam-plan-head">
+              <div class="v00-sec-bar" style="margin-bottom:0">管理${esc(selectedFamName)}的计划</div>
+              <button class="v00-fam-switch-btn" data-act="openFamilySelect" type="button">
+                <img src="${A.v00.avatar3d}" alt="" />
+                <span>${esc(selectedFamName)}</span>
+              </button>
+            </div>` : ""}
           <div class="v00-cal-card" id="cal-swipe">
             <div class="v00-cal-top">
               <button class="v00-cal-sq" data-act="calPrev" type="button">${I.chevL}</button>

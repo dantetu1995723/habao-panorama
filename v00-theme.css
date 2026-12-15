@@ -3724,6 +3724,13 @@
   font-weight: 700;
 }
 .v00-rel-item:last-child { border-bottom: 0; }
+.v00-fam-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 10px;
+}
 .v00-fam-switch-btn {
   display: inline-flex;
   align-items: center;
