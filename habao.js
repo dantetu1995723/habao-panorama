@@ -6997,211 +6997,242 @@
       how: `${target}（${rel}）`,
     };
   }
+  function v00NoticeFamilySVG() {
+    return `<svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="v00FamG1" x1="20" y1="22" x2="28" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#E7F2FF"/>
+          <stop offset="100%" stop-color="#9BC4FF"/>
+        </linearGradient>
+        <linearGradient id="v00FamG2" x1="58" y1="26" x2="66" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#E2EEFF"/>
+          <stop offset="100%" stop-color="#8BB8FF"/>
+        </linearGradient>
+        <linearGradient id="v00FamG3" x1="42" y1="14" x2="42" y2="68" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#76B0FF"/>
+          <stop offset="55%" stop-color="#3586FF"/>
+          <stop offset="100%" stop-color="#1677FF"/>
+        </linearGradient>
+        <radialGradient id="v00FamG4" cx="50%" cy="32%" r="60%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="42" cy="70" rx="26" ry="5" fill="#1677FF" fill-opacity="0.12"/>
+      <!-- Left frosted person -->
+      <circle cx="24" cy="34" r="8.2" fill="url(#v00FamG1)"/>
+      <path d="M10 61C10 51.6 16.2 46 24 46C31.8 46 36 51.6 36 61C36 63.2 34.4 64.5 32 64.5H14C11.6 64.5 10 63.2 10 61Z" fill="url(#v00FamG1)"/>
+      <!-- Right frosted person -->
+      <circle cx="61" cy="37" r="7.2" fill="url(#v00FamG2)"/>
+      <path d="M50 61.5C50 53.2 54.8 48.2 61 48.2C67.4 48.2 72.5 53.2 72.5 61.5C72.5 63.4 71.1 64.5 69 64.5H53.5C51.4 64.5 50 63.4 50 61.5Z" fill="url(#v00FamG2)"/>
+      <!-- Center glossy blue person -->
+      <circle cx="42" cy="27" r="10.8" fill="url(#v00FamG3)"/>
+      <circle cx="39.5" cy="24" r="6" fill="url(#v00FamG4)"/>
+      <path d="M23.5 63.5C23.5 51.5 31.4 43.2 42 43.2C52.6 43.2 60.5 51.5 60.5 63.5C60.5 66.2 58.3 68 55.2 68H28.8C25.7 68 23.5 66.2 23.5 63.5Z" fill="url(#v00FamG3)"/>
+      <ellipse cx="42" cy="52" rx="13" ry="7" fill="url(#v00FamG4)"/>
+    </svg>`;
+  }
+  function v00NoticeBellSVG() {
+    return `<svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="v00BellG1" x1="28" y1="22" x2="58" y2="66" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#6EB0FF"/>
+          <stop offset="100%" stop-color="#1677FF"/>
+        </linearGradient>
+        <linearGradient id="v00BellG2" x1="20" y1="18" x2="50" y2="66" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F6FAFF"/>
+          <stop offset="52%" stop-color="#DCEBFF"/>
+          <stop offset="100%" stop-color="#9BC4FF"/>
+        </linearGradient>
+        <linearGradient id="v00BellG3" x1="34" y1="60" x2="46" y2="72" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#9AC6FF"/>
+          <stop offset="100%" stop-color="#4A93FF"/>
+        </linearGradient>
+        <linearGradient id="v00BellG4" x1="16" y1="22" x2="36" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="42" cy="73" rx="22" ry="4.2" fill="#1677FF" fill-opacity="0.10"/>
+      <!-- Vibration arcs -->
+      <path d="M55 21L60 15" stroke="#9AC2FF" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M60 28L67 24" stroke="#85B6FF" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M61 36L69 36" stroke="#9AC2FF" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Back blue layer -->
+      <g transform="rotate(-11 40 42)">
+        <ellipse cx="44" cy="65" rx="7.2" ry="6.2" fill="url(#v00BellG3)"/>
+        <path d="M46 18C56.2 18 62.5 25.4 63.8 37.5L66.2 51.5C67 55.6 69.2 58.6 70.2 60.4C70.9 61.7 70 63.2 68.4 63.2H29.5L46 18Z" fill="url(#v00BellG1)"/>
+        <!-- Front translucent bell -->
+        <circle cx="38" cy="17.5" r="3.8" fill="#D5E7FF"/>
+        <path d="M38 19.5C27.2 19.5 21 27.6 19.7 39.4L17.4 52.8C16.7 56.8 14.5 59.6 13.6 61.3C12.9 62.6 13.8 64.2 15.5 64.2H58.5C60.2 64.2 61.1 62.6 60.4 61.3C59.5 59.6 57.3 56.8 56.6 52.8L54.3 39.4C53 27.6 48.8 19.5 38 19.5Z" fill="url(#v00BellG2)"/>
+        <path d="M34 23C27 25 23.4 31.8 22.3 41.2L20.6 53.5H31.5L34 23Z" fill="url(#v00BellG4)"/>
+      </g>
+    </svg>`;
+  }
+  function v00WalkFigureSVG() {
+    return `<svg viewBox="0 0 148 184" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="v00WalkG1" x1="48" y1="16" x2="96" y2="164" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F5F9FF"/>
+          <stop offset="48%" stop-color="#D7E6FF"/>
+          <stop offset="100%" stop-color="#9DBCF7"/>
+        </linearGradient>
+        <linearGradient id="v00WalkG2" x1="56" y1="18" x2="72" y2="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#B9D2FF" stop-opacity="0.35"/>
+        </linearGradient>
+        <radialGradient id="v00WalkG3" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#5B9BFF" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#5B9BFF" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="72" cy="171" rx="44" ry="8.5" fill="url(#v00WalkG3)"/>
+      <!-- Back arm & back leg -->
+      <path d="M67 56L54 88C52.8 91 54.4 94.2 57.4 95.1C60.2 95.9 63 94.3 64.2 91.6L75 64Z" fill="#B5CEF8"/>
+      <path d="M67 100L47 136L35 162C33.8 164.8 35.1 167.8 37.8 168.7C40.5 169.5 43.3 168.1 44.6 165.4L58 140L77 104Z" fill="#AFC9F6"/>
+      <!-- Head -->
+      <circle cx="77" cy="27" r="11.5" fill="url(#v00WalkG1)"/>
+      <circle cx="74" cy="24" r="5.5" fill="url(#v00WalkG2)"/>
+      <!-- Neck & torso -->
+      <path d="M72 37C67 39 63 45 62 54L60 95C59.8 101 64.5 106 71 106.5C77.8 107 83.2 102.2 83.6 95.5L86 58C86.6 48 82.2 38.5 72 37Z" fill="url(#v00WalkG1)"/>
+      <path d="M69 44C66 49 65 62 65 78C65 89 69 96 73 99C71 86 71.5 64 74 45Z" fill="url(#v00WalkG2)"/>
+      <!-- Front leg -->
+      <path d="M77 97L91 132L96 164C96.5 167.2 99.4 169.3 102.6 168.8C105.7 168.3 107.8 165.4 107.3 162.3L102 128L88 94Z" fill="url(#v00WalkG1)"/>
+      <!-- Front swinging arm -->
+      <path d="M81 51L97 79L108 93C110.1 95.5 109.7 99.1 107.2 101.1C104.8 103 101.3 102.6 99.3 100.2L86.5 84.5L73 58Z" fill="url(#v00WalkG1)"/>
+    </svg>`;
+  }
+  function v00NoticeModalShell({ iconSVG, title, bodyHTML, leftLabel, leftAct, leftId, rightLabel, rightAct, rightId, halo }) {
+    return `
+      <div class="care-notice-modal v00-notice-mask">
+        <div class="v00-notice-card${halo ? " has-halo" : ""}">
+          <div class="v00-notice-hero">
+            <div class="v00-notice-icon">${iconSVG}</div>
+          </div>
+          <div class="v00-notice-main">
+            <h3 class="v00-notice-title">${esc(title)}</h3>
+            <div class="v00-notice-body">${bodyHTML}</div>
+            <div class="v00-notice-foot">
+              <button type="button" class="v00-notice-btn cancel" data-act="${leftAct}"${leftId != null ? ` data-id="${esc(leftId)}"` : ""}>${esc(leftLabel)}</button>
+              <button type="button" class="v00-notice-btn primary" data-act="${rightAct}"${rightId != null ? ` data-id="${esc(rightId)}"` : ""}>${esc(rightLabel)}</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+  function v00ProxyNoticeItemHTML(r) {
+    const sender = esc(r.senderName || "家属");
+    const title = esc(String(r.taskSnapshot?.title || "康复计划").trim());
+    const place = `<span class="v00-notice-link">“家属管理”</span>`;
+    if (r.kind === "checkIn") return `“${sender}”家属，在${place}帮我打卡了“${title}”`;
+    if (r.kind === "undoCheckIn") return `“${sender}”家属，在${place}帮我取消了“${title}”打卡`;
+    if (r.kind === "createPlan") return `“${sender}”家属，在${place}帮我添加了“${title}”`;
+    if (r.kind === "firstCreatePlan") return `“${sender}”家属，在${place}帮我排定了基础康复计划`;
+    if (r.kind === "refreshMedicationPlan") return `“${sender}”家属，在${place}帮我更新了基础康复计划`;
+    if (r.kind === "updatePlan") return `“${sender}”家属，在${place}帮我修改了“${title}”`;
+    if (r.kind === "deleteOnce") return `“${sender}”家属，在${place}帮我移除了当次“${title}”`;
+    if (r.kind === "deletePlan") return `“${sender}”家属，在${place}帮我删除了“${title}”`;
+    if (r.kind === "rejectExerciseInvite") return `“${sender}”拒绝了创建运动计划体测的通知邀请`;
+    if (r.kind === "acceptExerciseInvite") return `“${sender}”完成了运动计划体测并创建了运动计划`;
+    if (r.kind === "completeExerciseRemind") return `“${sender}”已完成你提醒的“${title}”打卡`;
+    if (r.kind === "deferExerciseRemind") return `“${sender}”回复稍后完成“${title}”打卡`;
+    return `“${sender}”家属，在${place}操作了“${title}”`;
+  }
   function careNoticeModalHTML() {
     if (S.screen !== "home") return "";
     ensureCareGraph();
     const cur = S.currentPersonName || "李建国";
     const unshownBonds = unshownIncomingBindBondsFor(cur);
     if (unshownBonds.length > 0) {
-      const total = unshownBonds.length;
-      const pageIdx = Math.min(Math.max(0, S.bindInvitePopupPage || 0), total - 1);
-      S.bindInvitePopupPage = pageIdx;
-      const curBond = unshownBonds[pageIdx];
-      const prevDisabled = pageIdx <= 0;
-      const nextDisabled = pageIdx >= total - 1;
-      const dotsHTML = total > 1
-        ? Array.from({ length: Math.min(total, 8) }, (_, idx) => {
-            const active = idx === pageIdx;
-            return `<span data-act="gotoBindInvitePopupPage" data-idx="${idx}" style="width:${active ? 16 : 6}px;height:6px;border-radius:999px;background:${active ? "var(--blue)" : "rgba(16,84,224,.22)"};cursor:pointer;transition:all .18s ease"></span>`;
-          }).join("")
-        : "";
-      const pagerHTML = total > 1
-        ? `
-          <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
-            <button type="button" data-act="prevBindInvitePopupPage" ${prevDisabled ? "disabled" : ""} style="height:32px;padding:0 12px;border-radius:999px;border:0;background:rgba(16,84,224,${prevDisabled ? ".04" : ".09"});color:rgba(16,84,224,${prevDisabled ? ".32" : "1"});font-size:13px;font-weight:800;cursor:${prevDisabled ? "default" : "pointer"};font-family:inherit;display:inline-flex;align-items:center;gap:4px">‹ 上一页</button>
-            <div style="display:flex;align-items:center;gap:6px">${dotsHTML}</div>
-            <button type="button" data-act="nextBindInvitePopupPage" ${nextDisabled ? "disabled" : ""} style="height:32px;padding:0 12px;border-radius:999px;border:0;background:rgba(16,84,224,${nextDisabled ? ".04" : ".09"});color:rgba(16,84,224,${nextDisabled ? ".32" : "1"});font-size:13px;font-weight:800;cursor:${nextDisabled ? "default" : "pointer"};font-family:inherit;display:inline-flex;align-items:center;gap:4px">下一页 ›</button>
-          </div>`
-        : "";
-      return `
-        <div class="care-notice-modal" style="position:absolute;inset:0;z-index:110;background:rgba(10,22,48,.42);display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .18s ease">
-          <div style="width:100%;max-width:344px;background:#fff;border-radius:24px;border:1px solid rgba(16,84,224,.14);box-shadow:0 16px 36px rgba(10,26,68,.20);padding:22px 20px 20px;display:flex;flex-direction:column;align-items:stretch;text-align:left">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <div style="width:36px;height:36px;border-radius:50%;background:rgba(16,84,224,.12);color:var(--blue);display:grid;place-items:center;flex-shrink:0">${I.personPlus || I.people}</div>
-              <div style="flex:1;min-width:0;font-size:19px;font-weight:800;color:var(--blue);line-height:1.2">收到家属绑定邀请</div>
-              ${total > 1 ? `<span style="padding:4px 10px;border-radius:999px;background:rgba(16,84,224,.10);border:1px solid rgba(16,84,224,.22);color:var(--blue);font-size:12.5px;font-weight:800;flex-shrink:0">${pageIdx + 1} / ${total}</span>` : ""}
-            </div>
-            <div class="op-card" data-act="goFamilyManageFromBindPopup" data-id="${curBond.id}" style="width:100%;padding:15px;border-radius:16px;background:rgba(16,84,224,.05);border:1px solid rgba(16,84,224,.14);box-shadow:none;margin-bottom:${total > 1 ? "12px" : "16px"};cursor:pointer">
-              <h4>${opHeadlineHTML(bondToOpItem(curBond, cur))}</h4>
-            </div>
-            ${pagerHTML}
-            <div style="width:100%;display:flex;gap:10px">
-              <button type="button" data-act="goFamilyManageFromBindPopup" data-id="${curBond.id}" style="flex:1;height:48px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px rgba(16,84,224,.24)">去家属管理确认</button>
-            </div>
-          </div>
-        </div>`;
+      const curBond = unshownBonds[0];
+      const sender = bondOtherName(curBond, cur);
+      return v00NoticeModalShell({
+        iconSVG: v00NoticeFamilySVG(),
+        halo: true,
+        title: "家属绑定邀请",
+        bodyHTML: `<p class="v00-notice-line">“${esc(sender)}”发起了家属绑定，请去<span class="v00-notice-link">“家属管理”</span>页面操作绑定</p>`,
+        leftLabel: "拒绝",
+        leftAct: "rejectCareBond",
+        leftId: curBond.id,
+        rightLabel: "去绑定",
+        rightAct: "goFamilyManageFromBindPopup",
+        rightId: curBond.id,
+      });
     }
     const unshownAccepted = unshownAcceptedBindBondsFor(cur);
     if (unshownAccepted.length > 0) {
-      const total = unshownAccepted.length;
-      const pageIdx = Math.min(Math.max(0, S.bindAcceptedPopupPage || 0), total - 1);
-      S.bindAcceptedPopupPage = pageIdx;
-      const curBond = unshownAccepted[pageIdx];
-      const prevDisabled = pageIdx <= 0;
-      const nextDisabled = pageIdx >= total - 1;
-      const dotsHTML = total > 1
-        ? Array.from({ length: Math.min(total, 8) }, (_, idx) => {
-            const active = idx === pageIdx;
-            return `<span data-act="gotoBindAcceptedPopupPage" data-idx="${idx}" style="width:${active ? 16 : 6}px;height:6px;border-radius:999px;background:${active ? "var(--blue)" : "rgba(16,84,224,.22)"};cursor:pointer;transition:all .18s ease"></span>`;
-          }).join("")
-        : "";
-      const pagerHTML = total > 1
-        ? `
-          <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
-            <button type="button" data-act="prevBindAcceptedPopupPage" ${prevDisabled ? "disabled" : ""} style="height:32px;padding:0 12px;border-radius:999px;border:0;background:rgba(16,84,224,${prevDisabled ? ".04" : ".09"});color:rgba(16,84,224,${prevDisabled ? ".32" : "1"});font-size:13px;font-weight:800;cursor:${prevDisabled ? "default" : "pointer"};font-family:inherit;display:inline-flex;align-items:center;gap:4px">‹ 上一页</button>
-            <div style="display:flex;align-items:center;gap:6px">${dotsHTML}</div>
-            <button type="button" data-act="nextBindAcceptedPopupPage" ${nextDisabled ? "disabled" : ""} style="height:32px;padding:0 12px;border-radius:999px;border:0;background:rgba(16,84,224,${nextDisabled ? ".04" : ".09"});color:rgba(16,84,224,${nextDisabled ? ".32" : "1"});font-size:13px;font-weight:800;cursor:${nextDisabled ? "default" : "pointer"};font-family:inherit;display:inline-flex;align-items:center;gap:4px">下一页 ›</button>
-          </div>`
-        : "";
-      return `
-        <div class="care-notice-modal" style="position:absolute;inset:0;z-index:110;background:rgba(10,22,48,.42);display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .18s ease">
-          <div style="width:100%;max-width:344px;background:#fff;border-radius:24px;border:1px solid rgba(16,84,224,.14);box-shadow:0 16px 36px rgba(10,26,68,.20);padding:22px 20px 20px;display:flex;flex-direction:column;align-items:stretch;text-align:left">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <div style="width:36px;height:36px;border-radius:50%;background:rgba(16,84,224,.12);color:var(--blue);display:grid;place-items:center;flex-shrink:0">${I.check || I.shield}</div>
-              <div style="flex:1;min-width:0;font-size:19px;font-weight:800;color:var(--blue);line-height:1.2">家属绑定已确认</div>
-              ${total > 1 ? `<span style="padding:4px 10px;border-radius:999px;background:rgba(16,84,224,.10);border:1px solid rgba(16,84,224,.22);color:var(--blue);font-size:12.5px;font-weight:800;flex-shrink:0">${pageIdx + 1} / ${total}</span>` : ""}
-            </div>
-            <div class="op-card" data-act="goFamilyManageFromAcceptedPopup" data-id="${curBond.id}" style="width:100%;padding:15px;border-radius:16px;background:rgba(16,84,224,.05);border:1px solid rgba(16,84,224,.14);box-shadow:none;margin-bottom:${total > 1 ? "12px" : "16px"};cursor:pointer">
-              <h4>${opHeadlineHTML(bondAcceptedToOpItem(curBond, cur))}</h4>
-            </div>
-            ${pagerHTML}
-            <div style="width:100%;display:flex;gap:10px">
-              <button type="button" data-act="goFamilyManageFromAcceptedPopup" data-id="${curBond.id}" style="flex:1;height:48px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px rgba(16,84,224,.24)">去家属管理确认</button>
-            </div>
-          </div>
-        </div>`;
+      const itemsHTML = unshownAccepted
+        .map((b) => `<p class="v00-notice-line">“${esc(bondOtherName(b, cur))}”已同意与你绑定互为家属</p>`)
+        .join("");
+      return v00NoticeModalShell({
+        iconSVG: v00NoticeFamilySVG(),
+        halo: true,
+        title: "家属绑定已确认",
+        bodyHTML: `<div class="v00-notice-list">${itemsHTML}</div>`,
+        leftLabel: "取消",
+        leftAct: "dismissHomeAcceptedPopup",
+        rightLabel: "去查看",
+        rightAct: "goFamilyManageFromAcceptedPopup",
+        rightId: unshownAccepted[0].id,
+      });
     }
     const unshownUnbound = unshownUnboundBondsFor(cur);
     if (unshownUnbound.length > 0) {
-      const total = unshownUnbound.length;
-      const pageIdx = Math.min(Math.max(0, S.bindUnboundPopupPage || 0), total - 1);
-      S.bindUnboundPopupPage = pageIdx;
-      const curBond = unshownUnbound[pageIdx];
-      const prevDisabled = pageIdx <= 0;
-      const nextDisabled = pageIdx >= total - 1;
-      const dotsHTML = total > 1
-        ? Array.from({ length: Math.min(total, 8) }, (_, idx) => {
-            const active = idx === pageIdx;
-            return `<span data-act="gotoBindUnboundPopupPage" data-idx="${idx}" style="width:${active ? 16 : 6}px;height:6px;border-radius:999px;background:${active ? "var(--blue)" : "rgba(16,84,224,.22)"};cursor:pointer;transition:all .18s ease"></span>`;
-          }).join("")
-        : "";
-      const pagerHTML = total > 1
-        ? `
-          <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
-            <button type="button" data-act="prevBindUnboundPopupPage" ${prevDisabled ? "disabled" : ""} style="height:32px;padding:0 12px;border-radius:999px;border:0;background:rgba(16,84,224,${prevDisabled ? ".04" : ".09"});color:rgba(16,84,224,${prevDisabled ? ".32" : "1"});font-size:13px;font-weight:800;cursor:${prevDisabled ? "default" : "pointer"};font-family:inherit;display:inline-flex;align-items:center;gap:4px">‹ 上一页</button>
-            <div style="display:flex;align-items:center;gap:6px">${dotsHTML}</div>
-            <button type="button" data-act="nextBindUnboundPopupPage" ${nextDisabled ? "disabled" : ""} style="height:32px;padding:0 12px;border-radius:999px;border:0;background:rgba(16,84,224,${nextDisabled ? ".04" : ".09"});color:rgba(16,84,224,${nextDisabled ? ".32" : "1"});font-size:13px;font-weight:800;cursor:${nextDisabled ? "default" : "pointer"};font-family:inherit;display:inline-flex;align-items:center;gap:4px">下一页 ›</button>
-          </div>`
-        : "";
-      return `
-        <div class="care-notice-modal" style="position:absolute;inset:0;z-index:110;background:rgba(10,22,48,.42);display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .18s ease">
-          <div style="width:100%;max-width:344px;background:#fff;border-radius:24px;border:1px solid rgba(16,84,224,.14);box-shadow:0 16px 36px rgba(10,26,68,.20);padding:22px 20px 20px;display:flex;flex-direction:column;align-items:stretch;text-align:left">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <div style="width:36px;height:36px;border-radius:50%;background:rgba(16,84,224,.12);color:var(--blue);display:grid;place-items:center;flex-shrink:0">${I.linkSlash || I.people}</div>
-              <div style="flex:1;min-width:0;font-size:19px;font-weight:800;color:var(--blue);line-height:1.2">收到家属解绑通知</div>
-              ${total > 1 ? `<span style="padding:4px 10px;border-radius:999px;background:rgba(16,84,224,.10);border:1px solid rgba(16,84,224,.22);color:var(--blue);font-size:12.5px;font-weight:800;flex-shrink:0">${pageIdx + 1} / ${total}</span>` : ""}
-            </div>
-            <div class="op-card" data-act="goFamilyManageFromUnboundPopup" data-id="${curBond.id}" style="width:100%;padding:15px;border-radius:16px;background:rgba(16,84,224,.05);border:1px solid rgba(16,84,224,.14);box-shadow:none;margin-bottom:${total > 1 ? "12px" : "16px"};cursor:pointer">
-              <h4>${opHeadlineHTML(bondUnboundToOpItem(curBond, cur))}</h4>
-            </div>
-            ${pagerHTML}
-            <div style="width:100%;display:flex;gap:10px">
-              <button type="button" data-act="goFamilyManageFromUnboundPopup" data-id="${curBond.id}" style="flex:1;height:48px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px rgba(16,84,224,.24)">去家属管理确认</button>
-            </div>
-          </div>
-        </div>`;
-    }
-    const unshownProxy = unshownNormalPopupProxyRequestsFor(cur);
-    if (unshownProxy.length > 0) {
-      const total = unshownProxy.length;
-      const pageIdx = Math.min(Math.max(0, S.proxyPopupPage || 0), total - 1);
-      S.proxyPopupPage = pageIdx;
-      const curReq = unshownProxy[pageIdx];
-      const prevDisabled = pageIdx <= 0;
-      const nextDisabled = pageIdx >= total - 1;
-      const dotsHTML = total > 1
-        ? Array.from({ length: Math.min(total, 8) }, (_, idx) => {
-            const active = idx === pageIdx;
-            return `<span data-act="gotoProxyPopupPage" data-idx="${idx}" style="width:${active ? 16 : 6}px;height:6px;border-radius:999px;background:${active ? "var(--blue)" : "rgba(16,84,224,.22)"};cursor:pointer;transition:all .18s ease"></span>`;
-          }).join("")
-        : "";
-      const pagerHTML = total > 1
-        ? `
-          <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
-            <button type="button" data-act="prevProxyPopupPage" ${prevDisabled ? "disabled" : ""} style="height:32px;padding:0 12px;border-radius:999px;border:0;background:rgba(16,84,224,${prevDisabled ? ".04" : ".09"});color:rgba(16,84,224,${prevDisabled ? ".32" : "1"});font-size:13px;font-weight:800;cursor:${prevDisabled ? "default" : "pointer"};font-family:inherit;display:inline-flex;align-items:center;gap:4px">‹ 上一页</button>
-            <div style="display:flex;align-items:center;gap:6px">${dotsHTML}</div>
-            <button type="button" data-act="nextProxyPopupPage" ${nextDisabled ? "disabled" : ""} style="height:32px;padding:0 12px;border-radius:999px;border:0;background:rgba(16,84,224,${nextDisabled ? ".04" : ".09"});color:rgba(16,84,224,${nextDisabled ? ".32" : "1"});font-size:13px;font-weight:800;cursor:${nextDisabled ? "default" : "pointer"};font-family:inherit;display:inline-flex;align-items:center;gap:4px">下一页 ›</button>
-          </div>`
-        : "";
-      return `
-        <div class="care-notice-modal" style="position:absolute;inset:0;z-index:110;background:rgba(10,22,48,.42);display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .18s ease">
-          <div style="width:100%;max-width:344px;background:#fff;border-radius:24px;border:1px solid rgba(16,84,224,.14);box-shadow:0 16px 36px rgba(10,26,68,.20);padding:22px 20px 20px;display:flex;flex-direction:column;align-items:stretch;text-align:left">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <div style="width:36px;height:36px;border-radius:50%;background:rgba(16,84,224,.12);color:var(--blue);display:grid;place-items:center;flex-shrink:0">${I.bell || I.two}</div>
-              <div style="flex:1;min-width:0;font-size:19px;font-weight:800;color:var(--blue);line-height:1.2">家属协助通知</div>
-              ${total > 1 ? `<span style="padding:4px 10px;border-radius:999px;background:rgba(16,84,224,.10);border:1px solid rgba(16,84,224,.22);color:var(--blue);font-size:12.5px;font-weight:800;flex-shrink:0">${pageIdx + 1} / ${total}</span>` : ""}
-            </div>
-            <div class="op-card" style="width:100%;padding:15px;border-radius:16px;background:rgba(16,84,224,.05);border:1px solid rgba(16,84,224,.14);box-shadow:none;margin-bottom:${total > 1 ? "12px" : "16px"}">
-              <h4>${opHeadlineHTML(proxyToOpItem(curReq))}</h4>
-            </div>
-            ${pagerHTML}
-            <div style="width:100%;display:flex;gap:10px">
-              <button type="button" data-act="ackHomeProxyPopup" style="flex:1;height:48px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px rgba(16,84,224,.24)">知道了</button>
-            </div>
-          </div>
-        </div>`;
-    }
-    const unshownExReminds = unshownExerciseRemindRequestsFor(cur);
-    if (unshownExReminds.length > 0) {
-      const curRemind = unshownExReminds[0];
-      return `
-        <div class="care-notice-modal" style="position:absolute;inset:0;z-index:110;background:rgba(10,22,48,.42);display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .18s ease">
-          <div style="width:100%;max-width:344px;background:#fff;border-radius:24px;border:1px solid rgba(16,84,224,.14);box-shadow:0 16px 36px rgba(10,26,68,.20);padding:22px 20px 20px;display:flex;flex-direction:column;align-items:stretch;text-align:left">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <div style="width:36px;height:36px;border-radius:50%;background:rgba(16,84,224,.12);color:var(--blue);display:grid;place-items:center;flex-shrink:0">${I.walk || I.bell}</div>
-              <div style="flex:1;min-width:0;font-size:19px;font-weight:800;color:var(--blue);line-height:1.2">运动打卡提醒</div>
-              <span style="padding:4px 10px;border-radius:999px;background:rgba(16,84,224,.10);border:1px solid rgba(16,84,224,.22);color:var(--blue);font-size:12px;font-weight:800;flex-shrink:0">需本人打卡</span>
-            </div>
-            <div class="op-card" style="width:100%;padding:15px;border-radius:16px;background:rgba(16,84,224,.05);border:1px solid rgba(16,84,224,.14);box-shadow:none;margin-bottom:16px">
-              <h4>${opHeadlineHTML(proxyToOpItem(curRemind))}</h4>
-            </div>
-            <div style="width:100%;display:flex;gap:10px">
-              <button type="button" data-act="deferHomeExerciseRemind" style="flex:1;height:48px;border-radius:14px;border:0;background:rgba(16,84,224,.10);color:var(--blue);font-size:16.5px;font-weight:800;cursor:pointer;font-family:inherit">稍后打卡</button>
-              <button type="button" data-act="goHomeExerciseFromRemind" style="flex:1;height:48px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-size:16.5px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px rgba(16,84,224,.24)">去打卡</button>
-            </div>
-          </div>
-        </div>`;
+      const itemsHTML = unshownUnbound
+        .map((b) => `<p class="v00-notice-line">“${esc(b.unboundByName || bondOtherName(b, cur))}”已解除与你的家属绑定关系</p>`)
+        .join("");
+      return v00NoticeModalShell({
+        iconSVG: v00NoticeBellSVG(),
+        title: "家属解绑通知",
+        bodyHTML: `<div class="v00-notice-list">${itemsHTML}</div>`,
+        leftLabel: "取消",
+        leftAct: "dismissHomeUnboundPopup",
+        rightLabel: "去查看",
+        rightAct: "goFamilyManageFromUnboundPopup",
+        rightId: unshownUnbound[0].id,
+      });
     }
     const unshownExInvites = unshownExerciseInviteRequestsFor(cur);
     if (unshownExInvites.length > 0) {
       const curInvite = unshownExInvites[0];
-      return `
-        <div class="care-notice-modal" style="position:absolute;inset:0;z-index:110;background:rgba(10,22,48,.42);display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .18s ease">
-          <div style="width:100%;max-width:344px;background:#fff;border-radius:24px;border:1px solid rgba(16,84,224,.14);box-shadow:0 16px 36px rgba(10,26,68,.20);padding:22px 20px 20px;display:flex;flex-direction:column;align-items:stretch;text-align:left">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <div style="width:36px;height:36px;border-radius:50%;background:rgba(16,84,224,.12);color:var(--blue);display:grid;place-items:center;flex-shrink:0">${I.walk || I.bell}</div>
-              <div style="flex:1;min-width:0;font-size:19px;font-weight:800;color:var(--blue);line-height:1.2">运动计划体测提醒</div>
-              <span style="padding:4px 10px;border-radius:999px;background:rgba(16,84,224,.10);border:1px solid rgba(16,84,224,.22);color:var(--blue);font-size:12px;font-weight:800;flex-shrink:0">需本人体测</span>
-            </div>
-            <div class="op-card" style="width:100%;padding:15px;border-radius:16px;background:rgba(16,84,224,.05);border:1px solid rgba(16,84,224,.14);box-shadow:none;margin-bottom:16px">
-              <h4>${opHeadlineHTML(proxyToOpItem(curInvite))}</h4>
-            </div>
-            <div style="width:100%;display:flex;gap:10px">
-              <button type="button" data-act="declineHomeExerciseInvite" style="flex:1;height:48px;border-radius:14px;border:0;background:rgba(16,84,224,.10);color:var(--blue);font-size:16.5px;font-weight:800;cursor:pointer;font-family:inherit">不创建</button>
-              <button type="button" data-act="ackHomeProxyPopupAndTest" style="flex:1;height:48px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-size:16.5px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px rgba(16,84,224,.24)">去创建</button>
-            </div>
-          </div>
-        </div>`;
+      return v00NoticeModalShell({
+        iconSVG: v00NoticeBellSVG(),
+        title: "运动计划体测提醒",
+        bodyHTML: `<p class="v00-notice-line">“${esc(curInvite.senderName || "家属")}”在<span class="v00-notice-link">“家属管理”</span>提醒了你完成运动体测</p>`,
+        leftLabel: "取消",
+        leftAct: "declineHomeExerciseInvite",
+        rightLabel: "去创建",
+        rightAct: "ackHomeProxyPopupAndTest",
+      });
+    }
+    const unshownExReminds = unshownExerciseRemindRequestsFor(cur);
+    if (unshownExReminds.length > 0) {
+      const curRemind = unshownExReminds[0];
+      const title = curRemind.taskSnapshot?.title || "运动计划";
+      return v00NoticeModalShell({
+        iconSVG: v00NoticeBellSVG(),
+        title: "运动打卡提醒",
+        bodyHTML: `<p class="v00-notice-line">“${esc(curRemind.senderName || "家属")}”在<span class="v00-notice-link">“家属管理”</span>提醒你完成“${esc(title)}”打卡</p>`,
+        leftLabel: "稍后打卡",
+        leftAct: "deferHomeExerciseRemind",
+        rightLabel: "去打卡",
+        rightAct: "goHomeExerciseFromRemind",
+      });
+    }
+    const unshownProxy = unshownNormalPopupProxyRequestsFor(cur);
+    if (unshownProxy.length > 0) {
+      const itemsHTML = unshownProxy
+        .map((r) => `<p class="v00-notice-line">${v00ProxyNoticeItemHTML(r)}</p>`)
+        .join("");
+      return v00NoticeModalShell({
+        iconSVG: v00NoticeBellSVG(),
+        title: "家属协助通知",
+        bodyHTML: `<div class="v00-notice-list">${itemsHTML}</div>`,
+        leftLabel: "取消",
+        leftAct: "ackHomeProxyPopup",
+        rightLabel: "确定",
+        rightAct: "ackHomeProxyPopup",
+      });
     }
     return "";
   }
@@ -13988,6 +14019,7 @@
         const requester = bondOtherName(bond, viewer);
         bond.confirmed = false;
         bond.status = "rejected";
+        bond.incomingPopupShown = true;
         bond.hasUnreadAcceptReturn = false;
         syncLegacyListsFromBonds();
         removeFamilyCollaborateOp(bond.id, requester, viewer);
@@ -14472,6 +14504,10 @@
         S.famIsAdding = false;
         go("family", "push");
       },
+      dismissHomeAcceptedPopup() {
+        acknowledgeHomeBindAcceptedPopupFor(S.currentPersonName || "李建国");
+        render();
+      },
       goFamilyManageFromAcceptedPopup() {
         const bid = el.dataset.id;
         const cur = S.currentPersonName || "李建国";
@@ -14499,6 +14535,10 @@
         const list = unshownAcceptedBindBondsFor(cur);
         if (!list.length) return;
         S.bindAcceptedPopupPage = Math.min(Math.max(0, idx), list.length - 1);
+        render();
+      },
+      dismissHomeUnboundPopup() {
+        acknowledgeHomeUnboundPopupFor(S.currentPersonName || "李建国");
         render();
       },
       goFamilyManageFromUnboundPopup() {
@@ -17593,16 +17633,20 @@
         ${navBar(`<button class="cap" data-act="back" type="button">${I.chevL}返回</button>`, "运动计划", "")}
         ${renderContraView({ context: "proxy", personName: famName, hits: ["三度房室传导阻滞或以上", "活动性心肌炎、心包炎、心内膜炎", "NYHA心功能Ⅲ级及以上", "起搏器手术"], primaryAct: "later", showDemoToggle: true })}
       </div>` : `
-      <div class="page">
-        ${navBar(`<button class="cap" data-act="back" type="button">${I.chevL}返回</button>`, "运动计划", "")}
-        <div class="px24 col center grow" style="padding-top:32px;padding-bottom:24px">
-          <div style="width:96px;height:96px;border-radius:50%;background:rgba(16,84,224,.10);color:var(--blue);display:grid;place-items:center">${I.walk}</div>
-          <h2 class="s22 fb t-blue mt20 ta-c">提醒${esc(famName)}完成运动体测</h2>
-          <p class="s15 fm t-sec ta-c mt12" style="line-height:1.6">运动计划需由${esc(famName)}本人完成体测后生成。<br>发送提醒后，${esc(famName)}打开首页弹窗可选择「去创建」或「不创建」，结果将自动回执给你并记入操作记录。</p>
-          <div class="grow"></div>
-          <button class="cta" style="width:100%" data-act="submitProxyExerciseInvite" type="button">提醒${esc(famName)}去体测</button>
-          <button class="cta-line mt12" style="width:100%" data-act="back" type="button">暂不提醒</button>
-          <label class="flex gap8 mt16 t-amber s14 pointer"><input type="checkbox" ${S.contra ? "checked" : ""} data-act="contra" /> 演示：模拟命中绝对禁忌症</label>
+      <div class="page v00-ex-remind-page">
+        <div class="v00-ex-remind-nav">
+          <button class="v00-ex-back" data-act="back" type="button" aria-label="返回">${I.chevL}</button>
+          <div class="v00-ex-remind-nav-title">运动计划</div>
+          <div class="v00-ex-remind-nav-spacer"></div>
+        </div>
+        <div class="v00-ex-remind-body">
+          <div class="v00-ex-remind-art">${v00WalkFigureSVG()}</div>
+          <h2 class="v00-ex-remind-heading">“提醒${esc(famName)}完成运动体测”</h2>
+          <p class="v00-ex-remind-desc">运动计划需由${esc(famName)}本人完成体测后生成<br>发送提醒后，${esc(famName)}打开首页弹窗可选择「去创建」或<br>「不创建」，结果将自动回执给你并记入操作记录</p>
+        </div>
+        <div class="v00-ex-remind-foot">
+          <button class="v00-ex-btn ghost" data-act="back" type="button">暂不提醒</button>
+          <button class="v00-ex-btn primary" data-act="submitProxyExerciseInvite" type="button">提醒体测</button>
         </div>
       </div>`;
     },
