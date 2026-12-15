@@ -22999,6 +22999,23 @@
     if (ACTION_PHRASE[act] && act !== "排定了基础康复计划" && act !== "更新了基础康复计划") {
       return `${actorHTML}${placeHTML}${esc(ACTION_PHRASE[act])}${fmtItemTitle(how)}`;
     }
+    if (act === "排定了基础康复计划" || act === "更新了基础康复计划" || act === "生成了运动计划" || act === "修改了患者信息") {
+      return `${actorHTML}${placeHTML}${esc(act)}`;
+    }
+    if (act === "提交了问卷") {
+      return `${actorHTML}${placeHTML}提交了随访问卷`;
+    }
+    if (act === "改了到点提醒") {
+      return `${actorHTML}${placeHTML}修改了提醒设置`;
+    }
+    if (act === "完成了散步") {
+      const cleanDist = String(how || "").replace(/（[^）]*已完成）/g, "").trim();
+      return `${actorHTML}${placeHTML}完成了散步${cleanDist ? `（${esc(cleanDist)}）` : ""}`;
+    }
+    if (act === "上传了资料" || act === "上传了复查资料") {
+      const cleanMat = String(how || "").split("（")[0].trim();
+      return `${actorHTML}${placeHTML}${esc(act)}${cleanMat ? `「${esc(cleanMat)}」` : ""}`;
+    }
     return `${actorHTML}${placeHTML}${esc(act)}${how ? `（${esc(how)}）` : ""}`;
   }
   function opSentence(op) {
