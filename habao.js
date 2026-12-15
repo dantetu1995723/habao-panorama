@@ -16347,7 +16347,7 @@
         S.reportKind = el.dataset.kind || "baseline";
         S.overlay = null;
         S.apptCapture = false;
-        S.archivePlace = "健康档案";
+        S.archivePlace = S.reportKind === "visit" ? "复查报告" : "基础报告";
         startArchive("capture");
       },
       archiveFromAnalysis() {
