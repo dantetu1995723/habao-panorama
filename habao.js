@@ -23094,7 +23094,7 @@
   }
   function opDayTitle(sel, todayYMD) {
     if (sel === todayYMD) return "今天";
-    if (sel === toYMD(addDaysYMD(todayYMD, -1))) return "昨天";
+    if (sel === addDaysYMD(todayYMD, -1)) return "昨天";
     const d = parseYMD(sel);
     return `${d.getMonth() + 1}月${d.getDate()}日`;
   }
