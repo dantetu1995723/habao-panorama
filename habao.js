@@ -24533,30 +24533,62 @@
       }
       const vSys = S.sys; const vDia = S.dia; const vHr = S.hr;
       const tTitle = esc(S.overlayData?.proxyTask?.title || (SEED.find((t) => t.id === S.overlayData.id) || {}).title || "起床测血压");
+      const bpBarHTML = (val, low, high, minV, maxV) => {
+        const segLow = 28;
+        const segMid = 40;
+        const segHigh = 32;
+        let pct = 50;
+        if (val <= low) {
+          pct = Math.max(4, Math.min(segLow - 1, ((val - minV) / Math.max(1, low - minV)) * segLow));
+        } else if (val <= high) {
+          pct = segLow + ((val - low) / Math.max(1, high - low)) * segMid;
+        } else {
+          pct = segLow + segMid + Math.min(segHigh - 3, ((val - high) / Math.max(1, maxV - high)) * segHigh);
+        }
+        const pinColor = val < low ? "#9333EA" : val > high ? "#EF4444" : "#16A34A";
+        return `
+          <div class="v00-bp-bar-wrap">
+            <span class="v00-bp-pin" style="left:${pct.toFixed(1)}%;border-top-color:${pinColor}"></span>
+            <div class="v00-bp-track">
+              <span class="v00-bp-seg low"></span>
+              <span class="v00-bp-seg mid"></span>
+              <span class="v00-bp-seg high"></span>
+            </div>
+            <div class="v00-bp-labels">
+              <span class="low" style="left:${segLow}%">${low}</span>
+              <span class="mid" style="left:${segLow + segMid / 2}%">康复目标</span>
+              <span class="high" style="left:${segLow + segMid}%">${high}</span>
+            </div>
+          </div>`;
+      };
+      const stepperHTML = (label, val, key) => `
+        <div class="v00-bp-sub">${label}</div>
+        <div class="v00-bp-stepper">
+          <button class="v00-bp-step-btn" data-act="${key}-" type="button" aria-label="减少${label}">−</button>
+          <div class="v00-bp-val">${val == null ? "—" : val}</div>
+          <button class="v00-bp-step-btn" data-act="${key}+" type="button" aria-label="增加${label}">+</button>
+        </div>`;
       return `
       <div class="scrim bottom" data-act="close">
-        <div class="sheet" style="max-height:90%" onclick="event.stopPropagation()">
-          <div class="grab"></div>
-          <div class="flex between"><button class="nav-text" data-act="close" type="button">取消</button><h3 class="s17">${tTitle}</h3><span style="width:48px"></span></div>
-          <div class="island-card" style="padding:18px;margin-top:12px">
-            <div class="flex between">
-              <div class="s15 fb t sheet-sec">${I.heartSq}血压</div>
-            </div>
-            <div class="flex gap16 mt12">
-              ${vitCol("收缩压", vSys, "sys", "#1054E0", "mmHg", [VITAL.systolicLower, VITAL.bpTarget(VIT_AGE).sys - 1], [70, 220], VITAL.bpStatus(vSys, vDia, VIT_AGE))}
-              ${vitCol("舒张压", vDia, "dia", "#1EBED6", "mmHg", [VITAL.diastolicLower, VITAL.bpTarget(VIT_AGE).dia - 1], [40, 140], VITAL.bpStatus(vSys, vDia, VIT_AGE))}
-            </div>
+        <div class="sheet v00-bp-sheet" style="max-height:92%" onclick="event.stopPropagation()">
+          <div class="v00-bp-head">
+            <button class="v00-bp-cancel" data-act="close" type="button">取消</button>
+            <h3 class="v00-bp-title">${tTitle}</h3>
+            <span class="v00-bp-spacer"></span>
           </div>
-          <div class="island-card" style="padding:16px;margin-top:12px">
-            <div class="flex between">
-              <div class="s15 fb t-heart sheet-sec">${I.ecg}心率</div>
-            </div>
-            <div class="ecg-strip"><svg viewBox="0 0 300 40" preserveAspectRatio="none" height="30"><path class="line-path" d="M0 24h34l6-14 6 26 6-12h40l6-14 6 26 6-12h40l6-14 6 26 6-12h40l6-14 6 26 6-12h40"/></svg></div>
-            <div class="flex gap16 mt12">
-              ${vitCol("静息心率", vHr, "hr", "#F05A6E", "bpm", [VITAL.hrBand[0], VITAL.hrBand[1]], [40, 180], VITAL.hrStatus(vHr), true)}
-            </div>
+          <div class="v00-bp-sec">
+            <div class="v00-bp-sec-head">${I.heartSq}<span>血压</span></div>
+            ${stepperHTML("收缩压", vSys, "sys")}
+            ${bpBarHTML(vSys ?? 120, 90, 140, 60, 190)}
+            <div style="height:14px"></div>
+            ${stepperHTML("舒张压", vDia, "dia")}
+            ${bpBarHTML(vDia ?? 78, 60, 100, 35, 135)}
           </div>
-          <button class="cta mt16" data-act="vitalsSave" type="button">保存并打卡</button>
+          <div class="v00-bp-sec">
+            <div class="v00-bp-sec-head heart">${I.ecg}<span>心率</span></div>
+            ${stepperHTML("心率", vHr, "hr")}
+          </div>
+          <button class="v00-bp-save" data-act="vitalsSave" type="button">保存并打卡</button>
         </div>
       </div>`;
     },
