@@ -23023,19 +23023,13 @@
     if (act === "发起了家属绑定" || act === "同意了家属绑定" || act === "解除了家属绑定") {
       const fallbackOther = String(how || "").split("（")[0].trim();
       const other = (target && target !== actor) ? target : (fallbackOther || viewer);
-      if (act === "发起了家属绑定") {
-        if (isSelfActor) return `${actorHTML}在${hl(place || "添加家属")}向${hl(other)}发起了家属绑定`;
-        const base = `${actorHTML}向我发起了家属绑定`;
-        return opts.appendBindGuide ? `${base}，请去${hl("家属管理")}页面操作绑定` : base;
-      }
-      if (act === "同意了家属绑定") {
-        return isSelfActor
-          ? `${actorHTML}在${hl(place || "家属管理")}同意了与${hl(other)}的家属绑定`
-          : `${actorHTML}同意了与我的家属绑定`;
-      }
-      return isSelfActor
-        ? `${actorHTML}在${hl(place || "家属管理")}解除了与${hl(other)}的家属绑定`
-        : `${actorHTML}解除了与我的家属绑定`;
+      const bindTargetHTML = other === viewer ? "我" : hl(other);
+      const bindPlace = place || (act === "发起了家属绑定" ? "添加家属" : "家属管理");
+      const bindVerb = act === "发起了家属绑定" ? "申请绑定" : (act === "同意了家属绑定" ? "同意绑定" : "解除绑定");
+      const sentence = `${actorHTML}在${hl(bindPlace)}${bindVerb}${bindTargetHTML}`;
+      return (act === "发起了家属绑定" && opts.appendBindGuide)
+        ? `${sentence}，请去${hl("家属管理")}操作`
+        : sentence;
     }
 
     const effTarget = (target && target !== actor) ? target : (act === "提醒了" ? opResolvedTarget(evt) : "");
