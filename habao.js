@@ -1686,6 +1686,8 @@
     "profile>health-record": "cover",
     "profile>family-add": "cover",
     "profile>family": "cover",
+    "family>family-select": "push",
+    "profile>family-select": "push",
     "profile>notify": "cover",
     "health-record>patient-edit": "cover",
     "notify>family": "cover",
@@ -1737,6 +1739,7 @@
       { id: "patient-edit", t: "患者信息", code: "PatientProfileEditView", how: "cover" },
       { id: "family-add", t: "添加家属", code: "FamilyAddView", how: "cover" },
       { id: "family", t: "家属管理", code: "FamilyManageView", how: "cover" },
+      { id: "family-select", t: "家属选择", code: "FamilySelectView", how: "push" },
       { id: "notify", t: "打卡通知", code: "CheckInNotificationView", how: "cover" },
       { id: "activity", t: "操作记录", code: "ActivityLogView", how: "cover" },
       { id: "change-phone", t: "更换手机号", code: "ChangePhoneView", how: "cover" },
@@ -1803,8 +1806,9 @@
     "third-party": { code: "ThirdPartySDKListView", note: "《第三方信息共享清单》纯文本展示页，后续由后端返回 HTML 内容渲染。" },
     about: { code: "AboutHabaoView", note: "V10.341：关于我们页（去重极简版）。Logo 下展示「版本 V0.1.0」，下方白卡采用无副标题干净单行列表（用户服务协议、VIP 会员服务协议、支架保险理赔须知、检查新版本 · 已是最新）。" },
     "unregister-verify": { code: "DeleteAccountVerifyView", note: "V10.341：注销账号安全验证页（3 行短词条版）。红框精简为 3 条一目了然的清空影响要点 + 绑定手机号 6 位验证码校验 + 对称双按钮「取消 / 确认注销」。" },
-    "family-add": { code: "FamilyAddView", note: "V10.416：VIP 专属「添加家属」独立页：顶部左「返回」+ 居中「添加家属」；下方展示三字段绑定表单（第 1 行 11 位手机号必填、第 2 行关系四选一、第 3 行姓名必填）与底部通栏「点击绑定」按钮；下方已添加家属列表展示待确认/已绑定状态，满 5 位上限时提示「已达 5 位家属上限」。" },
-    family: { code: "FamilyManageView", note: "免费开放的「家属管理」独立页（移除「收家属通知」栏目与代操作待接受/撤回步骤）：本人为家属执行的任何代操作立即生效落库；家属进入首页直接收到居中弹窗通知（文字表述刚才家属做了什么事，点击「知道了」确认），并在首页右上角个人中心、家属管理入口及家属切换胶囊上展示舒适通知红点。页面内嵌与「健康计划」同款的整体计划管理（顶部深蓝家属档案头 + 周/月日历选日期 + 未完成/已完成切换 + 全蓝白色调分时段操作卡）。" },
+    "family-add": { code: "FamilyAddView", note: "V0.0「添加家属」独立页：顶部返回 + 居中「添加家属」；下方 3 行白底表单（姓名必填、关系弹层四选一、11 位手机号必填）+ 全宽蓝底「点击绑定」按钮；下方「已添加家属」（已绑定 N/5 人）展示自己发起的待确认与已绑定家属列表。" },
+    family: { code: "FamilyManageView", note: "V0.0「家属管理」独立页：右上角展示当前管理家属切换胶囊（跳转「家属选择」）；若有待确认的他人绑定申请，上方展示「申请与你绑定互为家属」卡片（拒绝 / 同意）；下方「管理XXX的计划」沿用周/月日历 + 未完成/已完成与蓝白任务卡，支持代打卡、运动提醒与为家属添加计划；无已绑定家属时展示「暂无内容」空态。" },
+    "family-select": { code: "FamilySelectView", note: "V0.0「家属选择」页：列出可切换的已绑定家属（单选圆框 + 头像/姓名/关系/手机号 + 右侧红色「解除」触发解除绑定确认弹窗），底部固定「取消 / 确定」切换管理对象。" },
     vip: { code: "VIPView", note: "VIP 会员页：以纯文本形式展示四项核心权益（哈宝医生、支架保险理赔服务、家属管理、操作记录）；支架保险理赔附带「查看理赔须知」链接，底部附带《VIP会员服务协议》入口。" },
     activity: { code: "ActivityLogView", note: "仅 V0.1（V0.0 个人中心没有这一行）。一天一页、左右滑动换日，进入落在最近一条那天，右上角日期按钮开日历跳到任意一天（只到今天、最早到第一条记录那天）。页内遵循 Who / Where / When / What / How 大一统规则字段，并全面适配「互为家属」与「家属管理」协同逻辑：以 When（时刻 + 细分隔线）做块头，人物胶囊内嵌二元身份标签（本人为 [👤 姓名 · 我]，亲属统一为 [👤 姓名 · 家属]，解绑后追加灰签「已解绑」）；仅展示与当前登录人「我」相关的记录（我自己操作的 + 我在家属管理帮家属操作的 + 家属在家属管理帮我操作的）；跨人代打卡、新增/修改/删除计划在接收方点击「接受」生效时同步写入双方账本，发送提醒在发出时写入（撤回时移除），入口统一记为「家属管理」；长按记录仅提供「删除这条记录」（移除单机时代过时的「改归属」）。" },
     "ocr-capture": { code: "IntakeCaptureView", note: "V10.275：首次建日程与新增用药复查统一走「拍照 → 资料详情 → 解析」独立通道流程，进入时从空白拍摄起（不预载资料 BASE 存量）。组轨道：点组卡只选中当前组，不进组资料；＋新建组开类别 sheet（.large）；复查直建「第 N 次复查」。快门写入当前组；快门左侧相册进当前组已拍页。入组须先拍出院记录才能确认；未拍时点右上「确认」出提示并切到出院组。" },
@@ -4087,10 +4091,12 @@
       { name: "李建国", gender: "男", age: 58, height: 170, weight: 75, phone: "138****5678", phoneRaw: "13800135678" },
       { name: "王芳", gender: "女", age: 55, height: 162, weight: 58, phone: "139****2210", phoneRaw: "13900132210" },
       { name: "张桂兰", gender: "女", age: 56, height: 160, weight: 61, phone: "137****9021", phoneRaw: "13700139021" },
+      { name: "李明", gender: "男", age: 30, height: 175, weight: 68, phone: "136****8899", phoneRaw: "13600138899" },
     ],
     careBonds: [
       { id: "b1", guardianName: "王芳", guardianPhone: "139****2210", guardianPhoneRaw: "13900132210", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "配偶", confirmed: true, initiatedBy: "ward" },
       { id: "b2", guardianName: "李建国", guardianPhone: "138****5678", guardianPhoneRaw: "13800135678", wardName: "张桂兰", wardPhone: "137****9021", wardPhoneRaw: "13700139021", relation: "父母", confirmed: true, initiatedBy: "guardian" },
+      { id: "b3", guardianName: "李建国", guardianPhone: "138****5678", guardianPhoneRaw: "13800135678", wardName: "李明", wardPhone: "136****8899", wardPhoneRaw: "13600138899", relation: "子女", confirmed: false, status: "pending", initiatedByName: "李明", initiatedBy: "ward", hasUnreadAcceptReturn: false, incomingPopupShown: true },
     ],
     pendingPersonPopups: {},
     careSheetDraft: { name: "", phone: "", rel: "配偶" },
@@ -4099,7 +4105,7 @@
     careNoticePopup: null,
     sysPushBanner: null,
     seededCareNotices: false,
-    famRel: "配偶",
+    famRel: "",
     notifySelf: false,
     notifyFamily: false,
     // 计划页「去填写 → 填完自动进打卡通知页」的链路标记（V10.52）
@@ -4960,15 +4966,20 @@
         { name: "李建国", gender: "男", age: 58, height: 170, weight: 75, phone: "138****5678", phoneRaw: "13800135678" },
         { name: "王芳", gender: "女", age: 55, height: 162, weight: 58, phone: "139****2210", phoneRaw: "13900132210" },
         { name: "张桂兰", gender: "女", age: 78, height: 158, weight: 56, phone: "137****9021", phoneRaw: "13700139021" },
+        { name: "李明", gender: "男", age: 30, height: 175, weight: 68, phone: "136****8899", phoneRaw: "13600138899" },
       ];
     } else {
       const retiredSet = new Set(["李浩然", "陈建华"]);
       S.demoPeople = S.demoPeople.filter((p) => !retiredSet.has(p.name));
+      if (!S.demoPeople.some((p) => p.name === "李明")) {
+        S.demoPeople.push({ name: "李明", gender: "男", age: 30, height: 175, weight: 68, phone: "136****8899", phoneRaw: "13600138899" });
+      }
     }
     if (!S.careBonds) {
       S.careBonds = [
         { id: "b1", guardianName: "王芳", guardianPhone: "139****2210", guardianPhoneRaw: "13900132210", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "配偶", confirmed: true, status: "confirmed", initiatedByName: "李建国", initiatedBy: "ward", hasUnreadAcceptReturn: false },
         { id: "b2", guardianName: "张桂兰", guardianPhone: "137****9021", guardianPhoneRaw: "13700139021", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "父母", confirmed: true, status: "confirmed", initiatedByName: "李建国", initiatedBy: "ward", hasUnreadAcceptReturn: false },
+        { id: "b3", guardianName: "李建国", guardianPhone: "138****5678", guardianPhoneRaw: "13800135678", wardName: "李明", wardPhone: "136****8899", wardPhoneRaw: "13600138899", relation: "子女", confirmed: false, status: "pending", initiatedByName: "李明", initiatedBy: "ward", hasUnreadAcceptReturn: false, incomingPopupShown: true },
       ];
     } else {
       S.careBonds.forEach((b) => {
@@ -5205,6 +5216,14 @@
     ensureCareGraph();
     if (S.famIsAdding) return null;
     const nm = personName || S.currentPersonName || "李建国";
+    const confirmed = confirmedFamilyBondsFor(nm);
+    if (confirmed.length) {
+      if (S.selectedProxyFamilyName) {
+        const hit = confirmed.find((b) => bondOtherName(b, nm) === S.selectedProxyFamilyName);
+        if (hit) return hit;
+      }
+      return confirmed[0];
+    }
     const manageable = manageableFamilyBondsFor(nm);
     if (!manageable.length) return null;
     if (S.selectedProxyFamilyName) {
@@ -8471,6 +8490,7 @@
       "patient-edit": [...home, C("profile"), C("health-record"), C("patient-edit")],
       "family-add": [...home, C("profile"), C("family-add")],
       family: [...home, C("profile"), C("family")],
+      "family-select": [...home, C("profile"), C("family"), P("family-select")],
       notify: [...home, C("profile"), C("notify")],
       "change-phone": [...home, C("profile"), C("change-phone")],
       support: [...home, C("profile"), C("support")],
@@ -13935,15 +13955,18 @@
           toast("每个人最多只能有 5 个家属");
           return;
         }
-        bond.confirmed = true;
-        bond.status = "confirmed";
-        bond.hasUnreadAcceptReturn = true;
-        bond.unacknowledgedBindFor = [requester];
-        bond.acceptedPopupShown = false;
-        syncLegacyListsFromBonds();
         const viewer = S.currentPersonName || "李建国";
         const requester = bondOtherName(bond, viewer);
         const rel = bondRelationForViewer(bond, viewer);
+        bond.confirmed = true;
+        bond.status = "confirmed";
+        bond.hasUnreadAcceptReturn = true;
+        bond.unacknowledgedBindFor = requester ? [requester] : [];
+        bond.acceptedPopupShown = false;
+        syncLegacyListsFromBonds();
+        if (!S.selectedProxyFamilyName || !confirmedFamilyBondsFor(viewer).some((b) => bondOtherName(b, viewer) === S.selectedProxyFamilyName)) {
+          S.selectedProxyFamilyName = requester;
+        }
         logFamilyCollaborateOp({
           entryId: bond.id,
           actorName: viewer,
@@ -13968,7 +13991,7 @@
         bond.hasUnreadAcceptReturn = false;
         syncLegacyListsFromBonds();
         removeFamilyCollaborateOp(bond.id, requester, viewer);
-        toast(`已返回「不同意」给${requester}`);
+        toast(`已拒绝${requester}的绑定申请`);
         render();
       },
       ackCareReturn() {
@@ -14022,13 +14045,9 @@
         const bond = S.careBonds.find((b) => String(b.id) === String(bid));
         if (!bond || bond.status === "pending") return;
         const other = bondOtherName(bond, S.currentPersonName);
-        openOverlay("confirm", {
-          title: "解除绑定",
-          body: `确认解除与${other}的家属绑定吗？`,
-          ok: "解除",
-          danger: true,
-          action: "doRemoveCareBond",
+        openOverlay("familyUnbindConfirm", {
           bondId: bond.id,
+          name: other,
         });
       },
       doRemoveCareBond() {
@@ -14043,7 +14062,6 @@
         bond.status = "unbound";
         bond.unboundByName = actor;
         bond.unacknowledgedBindFor = [];
-        // 仅被解绑人 other 需要确认知晓（进首页弹窗直达家属管理点「知道了」）；发起人 actor（B）不进待确认列表、不弹窗
         bond.unacknowledgedUnbindFor = [other];
         bond.unboundPopupShownFor = [];
         logFamilyCollaborateOp({
@@ -14055,13 +14073,50 @@
           includeTargetInSentence: false,
         });
         syncLegacyListsFromBonds();
-        if (S.selectedProxyFamilyName === other) {
-          const nextFirst = manageableFamilyBondsFor(actor)[0];
-          S.selectedProxyFamilyName = nextFirst ? bondOtherName(nextFirst, actor) : null;
+        const remainingConfirmed = confirmedFamilyBondsFor(actor);
+        if (S.selectedProxyFamilyName === other || !remainingConfirmed.some((b) => bondOtherName(b, actor) === S.selectedProxyFamilyName)) {
+          S.selectedProxyFamilyName = remainingConfirmed[0] ? bondOtherName(remainingConfirmed[0], actor) : null;
+        }
+        if (S.famSelectDraftName === other || !remainingConfirmed.some((b) => bondOtherName(b, actor) === S.famSelectDraftName)) {
+          S.famSelectDraftName = S.selectedProxyFamilyName;
         }
         S.overlay = null;
         toast(`已解除与${other}的家属绑定`);
+        if (S.screen === "family-select" && remainingConfirmed.length === 0) {
+          back();
+          return;
+        }
         render();
+      },
+      openFamilySelect() {
+        ensureCareGraph();
+        const me = currentDemoPerson();
+        const confirmed = confirmedFamilyBondsFor(me.name);
+        if (!confirmed.length) return;
+        const cur = (S.selectedProxyFamilyName && confirmed.some((b) => bondOtherName(b, me.name) === S.selectedProxyFamilyName))
+          ? S.selectedProxyFamilyName
+          : bondOtherName(confirmed[0], me.name);
+        S.famSelectDraftName = cur;
+        go("family-select", "push");
+      },
+      pickFamilySelectDraft() {
+        const nm = el.dataset.name;
+        if (!nm) return;
+        S.famSelectDraftName = nm;
+        render();
+      },
+      confirmFamilySelect() {
+        ensureCareGraph();
+        const me = currentDemoPerson();
+        const confirmed = confirmedFamilyBondsFor(me.name);
+        if (S.famSelectDraftName && confirmed.some((b) => bondOtherName(b, me.name) === S.famSelectDraftName)) {
+          S.selectedProxyFamilyName = S.famSelectDraftName;
+          markFamilyManageSeenFor(me.name, S.selectedProxyFamilyName);
+        }
+        back();
+      },
+      closeFamilySelect() {
+        back();
       },
       ackBindOrUnbind() {
         ensureCareGraph();
@@ -15377,6 +15432,17 @@
         S.family = S.family.filter((x) => String(x.id) !== String(id));
         closeOverlay();
       },
+      openFamRelPick() {
+        const fn = $("input[name=fname]");
+        if (fn) S.famDraftName = fn.value;
+        const fp = $("input[name=fphone]");
+        if (fp) S.famDraftPhone = fp.value.replace(/\D/g, "").slice(0, 11);
+        openOverlay("familyRelPick");
+      },
+      pickFamRel() {
+        S.famRel = el.dataset.r || "配偶";
+        closeOverlay();
+      },
       pickRel() {
         const fn = $("input[name=fname]");
         if (fn) S.famDraftName = fn.value;
@@ -15497,15 +15563,16 @@
         render();
         toast(`已绑定患者${name}，当前正在守护`);
       },
-      // 绑定校验：手机号首位必填 / 姓名第三行必填 / 不能绑自己 / 已绑定 / 最多 5 位（真机 FamilyMemberStore）
+      // 绑定校验：姓名必填 / 关系必填 / 手机号 11 位必填 / 不能绑自己 / 已绑定 / 最多 5 位
       bindFam() {
         ensureCareGraph();
         const rawName = ($("input[name=fname]")?.value ?? S.famDraftName ?? "").trim();
         const phone = ($("input[name=fphone]")?.value ?? S.famDraftPhone ?? "").replace(/\D/g, "");
-        const rel = S.famRel || "配偶";
+        const rel = S.famRel || "";
         const me = currentDemoPerson();
-        if (!phone || phone.length !== 11) { toast("请填写手机号"); return; }
         if (!rawName) { toast("请填写姓名"); return; }
+        if (!rel) { toast("请选择关系"); return; }
+        if (!phone || phone.length !== 11) { toast("请填写 11 位手机号"); return; }
         if (phone === me.phoneRaw || rawName === me.name) { toast("不能绑定自己的手机号"); return; }
         const name = rawName;
 
@@ -15559,6 +15626,7 @@
         });
         S.famDraftName = "";
         S.famDraftPhone = "";
+        S.famRel = "";
         S.famIsAdding = false;
         syncLegacyListsFromBonds();
         logFamilyCollaborateOp({
@@ -19746,93 +19814,78 @@
       ensureCareGraph();
       const me = currentDemoPerson();
       const confirmed = confirmedFamilyBondsFor(me.name);
-      const listBonds = familyAddListBondsFor(me.name);
-      const pendingCount = listBonds.filter((b) => b.status === "pending").length;
+      const listBonds = familyAddListBondsFor(me.name).filter((b) => !bondNeedsIncomingConfirm(b, me.name));
       const occupied = occupiedFamilySlotsFor(me.name);
       const canSendMore = occupied < 5;
 
       const formModuleHTML = canSendMore ? `
-        <div style="background:#fff;border-radius:20px;border:1px solid rgba(16,84,224,.10);box-shadow:0 4px 12px rgba(16,84,224,.06);overflow:hidden">
-          <div style="display:flex;align-items:center;gap:12px;padding:0 16px;height:48px;border-bottom:0.8px solid rgba(16,84,224,.08)">
-            <span style="width:52px;font-size:15.5px;font-weight:700;color:var(--blue);flex-shrink:0">手机号</span>
-            <input class="field" name="fphone" maxlength="11" placeholder="请输入 11 位手机号（必填）" value="${esc(S.famDraftPhone || "")}" style="border:0;background:transparent;box-shadow:none;padding:0;height:44px;font-size:16px;font-weight:600;color:var(--blue);flex:1" />
+        <div class="v00-fam-form">
+          <div class="v00-fam-row">
+            <span class="v00-fam-lbl">姓名</span>
+            <input class="v00-fam-inp" name="fname" maxlength="16" placeholder="请输入您的姓名" value="${esc(S.famDraftName || "")}" />
+            <span class="v00-fam-chev">${I.chevR}</span>
           </div>
-          <div style="display:flex;align-items:center;gap:12px;padding:0 16px;height:50px;border-bottom:0.8px solid rgba(16,84,224,.08)">
-            <span style="width:52px;font-size:15.5px;font-weight:700;color:var(--blue);flex-shrink:0">关系</span>
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1">
-              ${["配偶", "子女", "父母", "其他"].map((r) => {
-                const on = (S.famRel || "配偶") === r;
-                return `<button data-act="pickRel" data-r="${r}" type="button" style="height:34px;border-radius:10px;border:0;background:${on ? "var(--blue)" : "rgba(16,84,224,.06)"};color:${on ? "#fff" : "var(--blue)"};font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">${r}</button>`;
-              }).join("")}
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;padding:0 16px;height:48px">
-            <span style="width:52px;font-size:15.5px;font-weight:700;color:var(--blue);flex-shrink:0">姓名</span>
-            <input class="field" name="fname" placeholder="请输入家属姓名（必填）" value="${esc(S.famDraftName || "")}" style="border:0;background:transparent;box-shadow:none;padding:0;height:44px;font-size:16px;font-weight:600;color:var(--blue);flex:1" />
-          </div>
-          <div style="padding:8px 14px 14px">
-            <button class="cta" data-act="bindFam" type="button" style="width:100%;height:46px;border-radius:13px;font-size:17px">点击绑定</button>
+          <button class="v00-fam-row btn" data-act="openFamRelPick" type="button">
+            <span class="v00-fam-lbl">关系</span>
+            <span class="v00-fam-val ${S.famRel ? "" : "ph"}">${S.famRel ? esc(S.famRel) : "请选择"}</span>
+            <span class="v00-fam-chev">${I.chevR}</span>
+          </button>
+          <div class="v00-fam-row last">
+            <span class="v00-fam-lbl">手机号</span>
+            <input class="v00-fam-inp" name="fphone" maxlength="11" inputmode="numeric" placeholder="请输入" value="${esc(S.famDraftPhone || "")}" />
+            <span class="v00-fam-chev">${I.chevR}</span>
           </div>
         </div>
+        <div class="px16 mt16">
+          <button class="cta w100" data-act="bindFam" type="button">点击绑定</button>
+        </div>
       ` : `
-        <div style="background:#fff;border-radius:20px;border:1px solid rgba(16,84,224,.10);box-shadow:0 4px 12px rgba(16,84,224,.06);padding:16px;display:flex;align-items:center;gap:12px">
-          <div style="width:38px;height:38px;border-radius:50%;background:rgba(16,84,224,.10);color:var(--blue);display:grid;place-items:center;flex-shrink:0">${I.people}</div>
-          <div style="min-width:0;flex:1">
-            <div class="s15 fb t">已达 5 位家属上限</div>
-            <div class="s12 t-sec" style="margin-top:3px;line-height:1.45">每人最多可绑定 5 位家属（含待确认申请），如需新增请先解除绑定</div>
+        <div class="px16 mt12">
+          <div class="v00-fam-limit-card">
+            <div class="v00-fam-limit-ico">${I.people}</div>
+            <div style="min-width:0;flex:1">
+              <div class="s15 fb t">已达 5 位家属上限</div>
+              <div class="s12 t-sec" style="margin-top:3px;line-height:1.45">每人最多可绑定 5 位家属（含待确认申请），如需新增请先解除绑定</div>
+            </div>
           </div>
         </div>
       `;
 
-      const badgeSummary = listBonds.length === 0
-        ? "尚未添加家属"
-        : pendingCount > 0
-          ? (confirmed.length === 0 ? `${pendingCount} 人待确认` : `已绑定 ${confirmed.length}/5 人 · ${pendingCount} 待确认`)
-          : `已绑定 ${confirmed.length}/5 人`;
-
-      const noticeCardsHTML = listBonds.length > 0 ? listBonds.map((b) => {
+      const listHTML = listBonds.length > 0 ? listBonds.map((b) => {
         const other = bondOtherName(b, me.name);
         const rel = bondRelationForViewer(b, me.name);
-        const ph = bondOtherPhone(b, me.name);
+        const ph = bondOtherPhoneRaw(b, me.name) || bondOtherPhone(b, me.name);
         const isPending = b.status === "pending";
         return `
-          <div style="background:#fff;border-radius:16px;border:1px solid rgba(16,84,224,.12);box-shadow:0 3px 8px rgba(16,84,224,.05);padding:12px 14px;display:flex;align-items:center;gap:12px">
-            <div style="width:40px;height:40px;border-radius:50%;background:rgba(16,84,224,.10);color:var(--blue);font-size:16px;font-weight:800;display:grid;place-items:center;flex-shrink:0">${esc((other || "家").slice(0, 1))}</div>
-            <div style="min-width:0;flex:1">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                <span style="font-size:16px;font-weight:800;color:var(--blue);white-space:nowrap">${esc(other)}</span>
-                <span style="font-size:11px;font-weight:600;color:var(--blue);background:rgba(16,84,224,.08);padding:2px 6px;border-radius:999px;white-space:nowrap">${esc(rel)}</span>
-              </div>
-              <div style="font-size:12.5px;font-weight:500;color:var(--secondary);margin-top:3px">${esc(ph)}</div>
+          <div class="v00-fam-card">
+            <img class="v00-fam-avatar" src="${A.v00.avatar3d}" alt="" />
+            <div class="v00-fam-meta">
+              <div class="v00-fam-name">${esc(other)}</div>
+              <div class="v00-fam-sub">${esc(rel)}<span class="v00-fam-sep">|</span><span>${esc(ph)}</span></div>
             </div>
-            ${isPending ? `
-              <span aria-disabled="true" style="border:0.8px solid rgba(16,84,224,.15);background:rgba(16,84,224,.07);color:rgba(16,84,224,.55);font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap;flex-shrink:0;user-select:none;pointer-events:none">待确认</span>
-            ` : `
-              <span style="background:rgba(16,84,224,.08);color:var(--blue);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0;user-select:none;pointer-events:none"><i style="width:5px;height:5px;border-radius:50%;background:var(--blue);display:inline-block"></i>已绑定</span>
-            `}
+            ${isPending ? `<span class="v00-fam-pending-pill">待确认</span>` : ""}
           </div>`;
       }).join("") : `
-        <div style="background:#fff;border-radius:16px;border:1px solid rgba(16,84,224,.10);box-shadow:0 3px 8px rgba(16,84,224,.05);padding:14px;display:flex;align-items:center;gap:12px">
-          <div style="width:38px;height:38px;border-radius:50%;background:rgba(16,84,224,.08);color:var(--blue);display:grid;place-items:center;flex-shrink:0">${I.personPlus}</div>
-          <div style="min-width:0;flex:1">
-            <div style="font-size:15px;font-weight:800;color:var(--blue)">尚未添加任何家属</div>
-            <div style="font-size:12.5px;font-weight:500;color:var(--secondary);margin-top:3px;line-height:1.45">在上方填写手机号发起绑定后，待对方在「家属管理」中确认即可建立绑定</div>
+        <div class="v00-fam-card empty">
+          <div class="v00-fam-meta">
+            <div class="v00-fam-name">尚未添加家属</div>
+            <div class="v00-fam-sub">填写姓名、关系与手机号发起绑定后将在此展示</div>
           </div>
         </div>
       `;
 
       return `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "添加家属")}
-        <div class="scroll px20" style="padding-top:12px;padding-bottom:24px;display:flex;flex-direction:column;gap:18px">
+      <div class="page v00-clean-page">
+        <div class="v00-clean-nav">${navBar(v00Back("back"), "添加家属")}</div>
+        <div class="scroll grow" style="padding-bottom:28px">
           ${formModuleHTML}
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px">
-              <span style="font-size:15px;font-weight:800;color:var(--blue)">已添加家属</span>
-              <span style="font-size:12px;font-weight:600;color:var(--blue);background:rgba(16,84,224,.08);padding:3px 9px;border-radius:999px">${esc(badgeSummary)}</span>
+          <div class="px16" style="margin-top:24px">
+            <div class="v00-fam-list-head">
+              <span class="v00-fam-list-title">已添加家属</span>
+              <span class="v00-fam-list-count">已绑定 ${confirmed.length}/5 人</span>
             </div>
-            <div style="display:flex;flex-direction:column;gap:10px">
-              ${noticeCardsHTML}
+            <div class="col gap10">
+              ${listHTML}
             </div>
           </div>
         </div>
@@ -19842,321 +19895,276 @@
     family: () => {
       ensureCareGraph();
       const me = currentDemoPerson();
-      const manageable = manageableFamilyBondsFor(me.name);
-      const selectedBond = resolvedSelectedFamilyBondFor(me.name);
+      const incomingPending = S.careBonds.filter((b) => bondNeedsIncomingConfirm(b, me.name));
+      const confirmedBonds = confirmedFamilyBondsFor(me.name);
+      const selectedBond = confirmedBonds.length
+        ? ((S.selectedProxyFamilyName && confirmedBonds.find((b) => bondOtherName(b, me.name) === S.selectedProxyFamilyName)) || confirmedBonds[0])
+        : null;
       const selectedFamName = selectedBond ? bondOtherName(selectedBond, me.name) : null;
       if (selectedFamName) {
+        S.selectedProxyFamilyName = selectedFamName;
         markFamilyManageSeenFor(me.name, selectedFamName);
       }
 
-      let operateBodyHTML = "";
+      const isDoneTab = S.scheduleFilter === "done";
+      const isMonth = S.calMode === "month";
+      const todayYMD = toYMD(demoDate());
+      const selYMD = S.calSelYMD || todayYMD;
+      const isToday = selYMD === todayYMD;
+      const hist = selYMD < todayYMD;
+
+      const monWeekDays = () => {
+        const ref = demoDate(S.calOffset * 7);
+        const wd = (ref.getDay() + 6) % 7;
+        const mon = new Date(ref);
+        mon.setDate(ref.getDate() - wd);
+        return Array.from({ length: 7 }, (_, i) => {
+          const d = new Date(mon);
+          d.setDate(mon.getDate() + i);
+          return d;
+        });
+      };
+
+      const renderFamCalDayBtn = (d, muted = false) => {
+        const ymd = toYMD(d);
+        const sel = ymd === selYMD;
+        const isTodayCell = ymd === todayYMD;
+        let dotCls = "";
+        if (selectedFamName) {
+          const hasDayTasks = familyLiveTasksFor(selectedFamName, ymd).length > 0;
+          if (hasDayTasks) {
+            dotCls = ymd === "2026-09-09" ? "red" : ymd <= todayYMD ? "blue" : "gray";
+          }
+        }
+        return `<button class="v00-cal-day ${muted ? "muted" : ""} ${isTodayCell && !sel ? "today" : ""} ${sel ? "sel" : ""}" data-act="pickDay" data-ymd="${ymd}" type="button">
+          <span>${d.getDate()}</span>
+          <i class="v00-cal-dot ${dotCls}"></i>
+        </button>`;
+      };
+
+      const famCalCellsHTML = (() => {
+        if (!isMonth) return monWeekDays().map((d) => renderFamCalDayBtn(d, false)).join("");
+        const month = new Date(2026, 8 + S.calOffset, 1);
+        const firstWd = (month.getDay() + 6) % 7;
+        const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+        const prevLast = new Date(month.getFullYear(), month.getMonth(), 0).getDate();
+        const cells = [];
+        for (let i = firstWd - 1; i >= 0; i--) {
+          cells.push(renderFamCalDayBtn(new Date(month.getFullYear(), month.getMonth() - 1, prevLast - i), true));
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          cells.push(renderFamCalDayBtn(new Date(month.getFullYear(), month.getMonth(), day), false));
+        }
+        const rem = (7 - (cells.length % 7)) % 7;
+        for (let i = 1; i <= rem; i++) {
+          cells.push(renderFamCalDayBtn(new Date(month.getFullYear(), month.getMonth() + 1, i), true));
+        }
+        return cells.join("");
+      })();
+
+      const wDays = monWeekDays();
+      const calTitleText = isMonth
+        ? calHeadTitle()
+        : `${wDays[0].getFullYear()}年${wDays[0].getMonth() + 1}月${wDays[0].getDate()}日–${wDays[6].getDate()}日`;
+
+      const incomingSectionHTML = incomingPending.length > 0 ? `
+        <div class="v00-fam-req-sec">
+          <div class="v00-sec-bar" style="margin-bottom:4px">申请与你绑定互为家属</div>
+          <div class="v00-fam-req-tip">点击下方卡片中的「同意」建立绑定后，即可互相查看并管理计划</div>
+          <div class="col gap10">
+            ${incomingPending.map((b) => {
+              const other = bondOtherName(b, me.name);
+              const rel = bondRelationForViewer(b, me.name);
+              const ph = bondOtherPhoneRaw(b, me.name) || bondOtherPhone(b, me.name);
+              return `
+                <div class="v00-fam-req-card">
+                  <img class="v00-fam-avatar" src="${A.v00.avatar3d}" alt="" />
+                  <div class="v00-fam-meta">
+                    <div class="v00-fam-req-top">
+                      <span class="v00-fam-name">${esc(other)}</span>
+                      <span class="v00-fam-pending-pill">待确认</span>
+                    </div>
+                    <div class="v00-fam-sub">${esc(rel)}<span class="v00-fam-sep">|</span><span>${esc(ph)}</span></div>
+                  </div>
+                  <div class="v00-fam-req-acts">
+                    <button class="v00-fam-act reject" data-act="rejectCareBond" data-id="${esc(b.id)}" type="button">拒绝</button>
+                    <button class="v00-fam-act accept" data-act="acceptCareBond" data-id="${esc(b.id)}" type="button">同意</button>
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      let todoCount = 0;
+      let panelBodyHTML = `<div class="v00-fam-empty"><img src="${A.v00.emptyBox}" alt="" /><div>暂无内容</div></div>`;
       let bottomDockHTML = "";
       let rightNavHTML = "";
 
-      if (selectedBond && selectedFamName) {
-        const rel = bondRelationForViewer(selectedBond, me.name);
-        const ph = bondOtherPhone(selectedBond, me.name);
-        const isUnbound = selectedBond.status === "unbound";
-        const isPending = selectedBond.status === "pending";
-        const needsIncomingConfirm = bondNeedsIncomingConfirm(selectedBond, me.name);
-        const isOutgoingPending = bondIsOutgoingPending(selectedBond, me.name);
-        const needsBindAck = bondNeedsBindAck(selectedBond, me.name);
-        const needsUnbindAck = bondNeedsUnbindAck(selectedBond, me.name);
-        const statusPillText = isUnbound
-          ? "已解除绑定"
-          : needsIncomingConfirm
-            ? "待我确认"
-            : isOutgoingPending
-              ? "待对方确认"
-              : needsBindAck
-                ? "刚绑定"
-                : "已绑定";
-        const statusDotColor = (needsIncomingConfirm || needsBindAck || needsUnbindAck) ? "#FF7070" : "#fff";
+      if (selectedFamName) {
+        rightNavHTML = `
+          <button class="v00-fam-switch-btn" data-act="openFamilySelect" type="button">
+            <img src="${A.v00.avatar3d}" alt="" />
+            <span>${esc(selectedFamName)}</span>
+          </button>`;
+
         const bucket = ensurePersonStore(selectedFamName);
         const allFamTasks = bucket.tasks || [];
-        const todayYMD = toYMD(demoDate());
-        const selYMD = S.calSelYMD || todayYMD;
-        const isDoneTab = S.scheduleFilter === "done";
         const dayTasks = familyLiveTasksFor(selectedFamName, selYMD);
-        const doneCount = dayTasks.filter((t) => isFamilyTaskCompletedOn(selectedFamName, t.id, selYMD)).length;
-        const todoCount = dayTasks.length - doneCount;
-        const totalCount = dayTasks.length;
+        const doneTasks = dayTasks.filter((t) => isFamilyTaskCompletedOn(selectedFamName, t.id, selYMD));
+        const todoTasks = dayTasks.filter((t) => !isFamilyTaskCompletedOn(selectedFamName, t.id, selYMD));
+        todoCount = todoTasks.length;
+        const list = isDoneTab ? doneTasks : todoTasks;
 
-        if (!isUnbound && !isPending && allFamTasks.length > 0) {
-          rightNavHTML = `<button class="cap" data-act="calMode" type="button">${I.cal}${S.calMode === "week" ? "月图" : "周图"}</button>`;
-        }
+        const renderFamilyPlanCard = (t) => {
+          const kind = t.cat === "appointment" ? "appointment" : (t.cat || "monitoring");
+          const done = isFamilyTaskCompletedOn(selectedFamName, t.id, selYMD);
+          const isRoutine = isRoutineSkeletonTask(t);
+          const isCycle = t.cycle !== false;
+          const catChip = CAT[kind]?.name || CAT[kind]?.chip || "事项";
+          const taskObj = { ...t, cycle: isCycle };
+          const timeText = taskCardTimeLabel(taskObj);
+          const rangeText = taskDateRangeLabel(taskObj);
+          const isExercise = kind === "exercise";
+          const isReminded = isToday && isExercise && !done && hasRemindedProxyTaskFor(t.id, me.name, selectedFamName, selYMD);
 
-        const cabinSelectorHTML = manageable.length > 0 ? `
-          <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px">
-            ${manageable.map((b) => {
-              const other = bondOtherName(b, me.name);
-              const rTitle = bondRelationForViewer(b, me.name);
-              const on = selectedFamName === other;
-              const hasDot = bondNeedsBindOrUnbindAck(b, me.name);
-              return `<button type="button" data-act="selectActiveFam" data-name="${esc(other)}" style="flex-shrink:0;white-space:nowrap;height:34px;padding:0 13px;border-radius:999px;border:${on ? "0" : "0.8px solid rgba(255,255,255,.28)"};background:${on ? "#fff" : "rgba(255,255,255,.16)"};color:${on ? "var(--blue)" : "#fff"};font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;box-shadow:${on ? "0 2px 6px rgba(0,0,0,.10)" : "none"}">
-                <span>${esc(other)}</span>
-                <span style="font-size:11.5px;font-weight:600;opacity:${on ? ".90" : ".80"}">${esc(rTitle)}</span>
-                ${hasDot ? `<span style="width:7px;height:7px;border-radius:50%;background:#FF4048;border:1.5px solid #fff"></span>` : ""}
-              </button>`;
-            }).join("")}
-          </div>
-          <div style="height:1px;background:rgba(255,255,255,.18);margin:12px 0"></div>` : "";
+          let rightActionHTML = "";
+          if (done) {
+            rightActionHTML = isToday
+              ? `<button class="v00-plan-check-wrap" data-act="toggleProxyCheckIn" data-id="${t.id}" type="button"><span class="v00-plan-check-circ on">${I.tick}</span><span>已完成</span></button>`
+              : `<span class="v00-plan-check-wrap"><span class="v00-plan-check-circ on">${I.tick}</span><span>已完成</span></span>`;
+          } else if (isToday) {
+            if (isExercise) {
+              rightActionHTML = isReminded
+                ? `<span class="v00-fam-remind-done">${I.check}已提醒</span>`
+                : `<button class="v00-fam-remind-btn" data-act="sendProxyRemind" data-id="${t.id}" type="button">${I.bell}提醒</button>`;
+            } else {
+              rightActionHTML = `<button class="v00-plan-check-wrap" data-act="sendProxyCheckIn" data-id="${t.id}" type="button"><span class="v00-plan-check-circ">${I.tick}</span><span>打卡</span></button>`;
+            }
+          }
 
-        const ackBannerHTML = (needsIncomingConfirm || needsBindAck || needsUnbindAck) ? `
-          <div style="margin-top:12px;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.16);border:0.8px solid rgba(255,255,255,.26)">
-            <span style="width:16px;height:16px;display:grid;place-items:center;color:#fff;flex-shrink:0">${needsUnbindAck ? (I.linkSlash || I.person) : needsIncomingConfirm ? I.personPlus : I.check}</span>
-            <span style="font-size:13.5px;font-weight:700;color:#fff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${needsUnbindAck ? "双方家属绑定已解除" : needsIncomingConfirm ? "申请与你绑定互为家属" : "已确认与你建立家属绑定"}</span>
-            <button type="button" data-act="ackBindOrUnbind" data-id="${selectedBond.id}" style="flex-shrink:0;white-space:nowrap;padding:6px 13px;border-radius:999px;border:0;background:#fff;color:${isUnbound ? "#475A7D" : "var(--blue)"};font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit">${needsIncomingConfirm ? "确认" : "知道了"}</button>
-          </div>` : isOutgoingPending ? `
-          <div style="margin-top:12px;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.14);border:0.8px solid rgba(255,255,255,.22)">
-            <span style="width:16px;height:16px;display:grid;place-items:center;color:#fff;flex-shrink:0">${I.clock || I.cal}</span>
-            <span style="font-size:13.5px;font-weight:700;color:#fff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">已向${esc(selectedFamName)}发起绑定，等待对方确认</span>
-            <span style="flex-shrink:0;white-space:nowrap;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);color:rgba(255,255,255,.85);font-size:12px;font-weight:700;user-select:none;pointer-events:none">待确认</span>
-          </div>` : "";
+          const showDelete = !done && selYMD >= todayYMD;
+          const delBtns = !showDelete
+            ? ""
+            : isCycle
+              ? `<button class="amber" type="button" data-act="askProxyDeleteTask" data-id="${t.id}">${I.trash}长期删除</button>
+                 <button class="red" type="button" data-act="proxySkipTaskToday" data-id="${t.id}">${I.trash}删除</button>`
+              : `<button class="red" type="button" data-act="askProxyDeleteTask" data-id="${t.id}">${I.trash}删除</button>`;
+          const actCount = 1 + (showDelete ? (isCycle ? 2 : 1) : 0);
+          const actCls = actCount === 1 ? "one" : actCount === 2 ? "two" : "";
 
-        const headerBg = isUnbound
-          ? "linear-gradient(135deg,#5C7094 0%,#475A7D 100%)"
-          : "linear-gradient(135deg,#2268F2 0%,#1054E0 100%)";
-
-        const profileHeaderHTML = `
-          <div style="padding:16px;background:${headerBg};color:#fff">
-            ${cabinSelectorHTML}
-            <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.20);border:1.2px solid rgba(255,255,255,.36);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;flex-shrink:0">${esc(selectedFamName.slice(0, 1))}</div>
-              <div style="min-width:0;flex:1">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                  <span style="font-size:18px;font-weight:800;color:#fff">${esc(selectedFamName)}</span>
-                  <span style="font-size:11.5px;font-weight:700;padding:2.5px 9px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;display:inline-flex;align-items:center;gap:4.5px;white-space:nowrap"><i style="width:6px;height:6px;border-radius:50%;background:${statusDotColor};display:inline-block"></i>${statusPillText}</span>
+          return `
+            <div class="v00-plan-card">
+              ${isRoutine ? `<span class="v00-plan-routine">基础作息</span>` : ""}
+              <div class="v00-plan-body">
+                <div class="v00-plan-head">
+                  <div class="v00-plan-ico">${(CAT_ICON[kind] || CAT_ICON.rest)()}</div>
+                  <div class="v00-plan-title">${esc(t.title || "新计划")}</div>
+                  ${rightActionHTML}
                 </div>
-                <div style="font-size:13px;font-weight:500;color:rgba(255,255,255,.84);margin-top:4px;font-variant-numeric:tabular-nums">手机号 ${esc(ph)}</div>
-              </div>
-              ${(isUnbound || isPending || needsIncomingConfirm) ? "" : `<button type="button" data-act="askRemoveCareBond" data-id="${selectedBond.id}" style="flex-shrink:0;white-space:nowrap;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.18);border:0.8px solid rgba(255,255,255,.28);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit">解除</button>`}
-            </div>
-            ${ackBannerHTML}
-          </div>`;
-
-        if (isUnbound) {
-          operateBodyHTML = `
-            <div style="border-radius:24px;overflow:hidden;border:1.2px solid rgba(16,84,224,.16);box-shadow:0 6px 18px rgba(16,84,224,.08)">
-              ${profileHeaderHTML}
-            </div>`;
-        } else if (isPending) {
-          operateBodyHTML = `
-            <div style="border-radius:24px;overflow:hidden;border:1.2px solid rgba(16,84,224,.16);box-shadow:0 6px 18px rgba(16,84,224,.08);background:#fff">
-              ${profileHeaderHTML}
-              <div style="padding:18px 16px;display:flex;align-items:center;gap:12px;background:#fff">
-                <div style="width:40px;height:40px;border-radius:50%;background:rgba(16,84,224,.08);color:var(--blue);display:grid;place-items:center;flex-shrink:0">${needsIncomingConfirm ? I.personPlus : (I.clock || I.cal)}</div>
-                <div style="min-width:0;flex:1">
-                  <div style="font-size:15.5px;font-weight:800;color:var(--blue)">${needsIncomingConfirm ? "收到家属绑定申请" : "等待对方确认绑定"}</div>
-                  <div style="font-size:13px;font-weight:500;color:var(--secondary);margin-top:3px;line-height:1.45">${needsIncomingConfirm ? "点击上方卡片中的「确认」建立绑定后，即可互相查看并管理计划" : "对方在「家属管理」中点击「确认」后，即可查看并协助管理康复计划"}</div>
+                <div class="v00-plan-div"></div>
+                <div class="v00-plan-meta-row time">${I.clock}<span>${isCycle ? "每日" : "单日"} ${timeText}</span></div>
+                <div class="v00-plan-meta-row">${I.cal}<span>${esc(rangeText)}</span></div>
+                ${t.note ? `<div class="v00-plan-meta-row">${I.doc}<span>${esc(t.note)}</span></div>` : ""}
+                <div class="v00-plan-chips">
+                  <span class="v00-plan-chip">${esc(catChip)}</span>
+                  <span class="v00-plan-chip">${isCycle ? "循环" : "单日"}</span>
                 </div>
               </div>
-            </div>`;
-        } else if (allFamTasks.length === 0) {
-          operateBodyHTML = `
-            <div style="border-radius:24px;overflow:hidden;border:1.2px solid rgba(16,84,224,.16);box-shadow:0 6px 18px rgba(16,84,224,.08);background:#F5F9FF">
-              ${profileHeaderHTML}
-              <div style="padding:14px">
-                <div style="background:#fff;border-radius:20px;border:1px solid rgba(16,84,224,.10);padding:42px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px">
-                  <div style="width:32px;height:32px;color:rgba(16,84,224,.45);display:grid;place-items:center">${I.cal}</div>
-                  <div style="font-size:16px;font-weight:700;color:var(--blue)">暂无计划</div>
-                </div>
+              <div class="v00-plan-actions ${actCls}">
+                <button type="button" data-act="openProxyTaskEditor" data-id="${t.id}">${I.eye}查看</button>
+                ${delBtns}
               </div>
             </div>`;
+        };
+
+        if (list.length > 0) {
+          panelBodyHTML = list.map(renderFamilyPlanCard).join("");
         } else {
-          const filteredTasks = dayTasks.filter((t) => isDoneTab ? isFamilyTaskCompletedOn(selectedFamName, t.id, selYMD) : !isFamilyTaskCompletedOn(selectedFamName, t.id, selYMD));
-          const groups = groupByPeriod(filteredTasks, (t) => t.h ?? 8);
-
-          const renderFamilyPlanCard = (t) => {
-            const kind = t.cat === "appointment" ? "appointment" : (t.cat || "monitoring");
-            const done = isFamilyTaskCompletedOn(selectedFamName, t.id, selYMD);
-            const chip = CAT[kind]?.name || CAT[kind]?.chip || "事项";
-            const isCycle = t.cycle !== false;
-            const taskObj = { ...t, cycle: isCycle };
-            const timeText = taskCardTimeLabel(taskObj);
-            const dateLabel = taskDateFieldLabel(taskObj);
-            const rangeText = taskDateRangeLabel(taskObj);
-            const notes = t.note ? `<div class="act-notes">${cardNote(I.alignLeft, esc(t.note))}</div>` : "";
-            const isRoutineCard = !!isRoutineSkeletonTask(t);
-            const titleHTML = isRoutineCard
-              ? `<div class="act-title-row"><div class="s15 fb t" style="line-height:1.35;word-break:break-word">${esc(t.title || "新计划")}</div><span class="diff-badge routine-badge">基础作息</span></div>`
-              : `<div class="s15 fb t" style="line-height:1.35;word-break:break-word">${esc(t.title || "新计划")}</div>`;
-
-            const isToday = selYMD === todayYMD;
-            const isExercise = kind === "exercise";
-            const isReminded = isToday && isExercise && !done && hasRemindedProxyTaskFor(t.id, me.name, selectedFamName, selYMD);
-            const rightCircle = done
-              ? (isToday
-                ? `<button type="button" data-act="toggleProxyCheckIn" data-id="${t.id}" title="取消打卡" style="width:34px;height:34px;border-radius:50%;border:0;flex:0 0 34px;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(16,84,224,.25)">${I.check}</button>`
-                : `<span title="已完成" style="width:34px;height:34px;border-radius:50%;flex:0 0 34px;background:rgba(16,84,224,.82);color:#fff;display:grid;place-items:center">${I.check}</span>`)
-              : (!isToday
-                ? ""
-                : (isExercise
-                ? (isReminded
-                  ? `<span title="今日已提醒" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(16,84,224,.16);background:rgba(16,84,224,.06);color:var(--secondary);display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0;white-space:nowrap">
-                      <span style="width:12px;height:12px;display:grid;place-items:center">${I.check}</span>
-                      <span style="font-size:13px;font-weight:800;line-height:1">已提醒</span>
-                    </span>`
-                  : `<button type="button" data-act="sendProxyRemind" data-id="${t.id}" title="提醒${esc(selectedFamName)}完成运动" style="height:34px;padding:0 12px;border-radius:999px;border:1.2px solid rgba(16,84,224,.32);background:rgba(16,84,224,.08);color:var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-family:inherit;flex-shrink:0;white-space:nowrap">
-                      <span style="width:12px;height:12px;display:grid;place-items:center">${I.bell}</span>
-                      <span style="font-size:13px;font-weight:800;line-height:1">提醒</span>
-                    </button>`)
-                : `<button type="button" data-act="sendProxyCheckIn" data-id="${t.id}" title="帮${esc(selectedFamName)}代打卡" style="height:34px;padding:0 12px;border-radius:999px;border:1.2px solid rgba(16,84,224,.32);background:rgba(16,84,224,.08);color:var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-family:inherit;flex-shrink:0;white-space:nowrap">
-                    <span style="width:12px;height:12px;display:grid;place-items:center">${I.check}</span>
-                    <span style="font-size:13px;font-weight:800;line-height:1">代打卡</span>
-                  </button>`));
-
-            const showDelete = !done && (selYMD >= todayYMD);
-            const barCls = showDelete && isCycle ? " triple" : "";
-            const delBtns = !showDelete ? "" : isCycle
-              ? `<button type="button" data-act="proxySkipTaskToday" data-id="${t.id}" style="color:var(--blue);font-weight:700;white-space:nowrap">${I.trash}仅删本次</button>
-                 <button type="button" data-act="askProxyDeleteTask" data-id="${t.id}" style="color:var(--blue);font-weight:700;white-space:nowrap">${I.trash}长期删除</button>`
-              : `<button type="button" data-act="askProxyDeleteTask" data-id="${t.id}" style="color:var(--blue);font-weight:700;white-space:nowrap">${I.trash}删除</button>`;
-
-            return `
-              <div class="act-card${notes ? " has-notes" : ""}">
-                <div class="act-card-main">
-                  <div class="badge b40"><img src="${A.task[kind] || A.task.monitoring}" alt="" /></div>
-                  <div class="grow" style="min-width:0">
-                    ${titleHTML}
-                    <div class="act-tags">
-                      <span class="act-chip">${esc(chip)}</span>
-                      <span class="act-chip sec">${isCycle ? "循环" : "单日"}</span>
-                    </div>
-                  </div>
-                  ${rightCircle}
-                </div>
-                ${planCardMetaBoxHTML({ timeText, dateLabel, dateText: rangeText })}
-                ${notes}
-                <div class="act-card-bar${barCls}">
-                  <button type="button" data-act="openProxyTaskEditor" data-id="${t.id}" style="color:var(--blue);font-weight:700;white-space:nowrap">${I.eye}查看</button>
-                  ${delBtns}
-                </div>
-              </div>`;
-          };
-
-          const emptyTitle = isDoneTab ? "暂无已完成计划" : (totalCount > 0 ? "计划已全部完成" : "暂无计划");
-          const emptyIcon = isDoneTab ? I.check : (totalCount > 0 ? I.check : I.cal);
-          const groupedTasksHTML = groups.length ? groups.map((g) => `
-            <div class="period-h">${I[g.icon] || ""}${g.title}<span class="s12 t-sec">${g.items.length} 项</span></div>
-            <div class="col gap10">
-              ${g.items.map((t) => renderFamilyPlanCard(t)).join("")}
-            </div>
-          `).join("") : `
-            <div style="background:#fff;border-radius:20px;border:1px solid rgba(16,84,224,.10);padding:42px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px">
-              <div style="width:32px;height:32px;color:rgba(16,84,224,.45);display:grid;place-items:center">${emptyIcon}</div>
-              <div style="font-size:16px;font-weight:700;color:var(--blue)">${emptyTitle}</div>
-            </div>`;
-
-          const famCalHeaderTitle = (() => {
-            if (S.calMode === "month") {
-              const m = new Date(2026, 8 + S.calOffset, 1);
-              return `${m.getFullYear()}年${m.getMonth() + 1}月`;
-            }
-            const start = weekStart(S.calOffset);
-            const mid = new Date(start);
-            mid.setDate(start.getDate() + 3);
-            return `${mid.getFullYear()}年${mid.getMonth() + 1}月`;
-          })();
-
-          const famCalCellsHTML = (() => {
-            const wNames = ["日", "一", "二", "三", "四", "五", "六"];
-            const dotColorFor = (ymd, selected) => {
-              const list = familyLiveTasksFor(selectedFamName, ymd);
-              if (!list.length || selected) return "transparent";
-              const dCnt = list.filter((x) => isFamilyTaskCompletedOn(selectedFamName, x.id, ymd)).length;
-              return dCnt === list.length ? "#1054E0" : "rgba(16,84,224,.36)";
-            };
-            if (S.calMode === "week") {
-              const start = weekStart(S.calOffset);
-              const cols = [];
-              for (let i = 0; i < 7; i++) {
-                const d = new Date(start);
-                d.setDate(start.getDate() + i);
-                const ymd = toYMD(d);
-                const selected = ymd === selYMD;
-                const dotColor = dotColorFor(ymd, selected);
-                cols.push(`<button type="button" data-act="pickDay" data-ymd="${ymd}" style="border:0;cursor:pointer;font-family:inherit;padding:8px 0;border-radius:14px;background:${selected ? "var(--blue)" : "transparent"};color:${selected ? "#fff" : "var(--blue)"};display:flex;flex-direction:column;align-items:center;gap:6px">
-                  <span style="font-size:12px;font-weight:600;color:${selected ? "rgba(255,255,255,.85)" : "var(--secondary)"}">${wNames[d.getDay()]}</span>
-                  <span style="font-size:16px;font-weight:700;font-variant-numeric:tabular-nums">${d.getDate()}</span>
-                  <span style="width:5px;height:5px;border-radius:50%;background:${dotColor}"></span>
-                </button>`);
-              }
-              return `<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${cols.join("")}</div>`;
-            }
-            const month = new Date(2026, 8 + S.calOffset, 1);
-            const padN = month.getDay();
-            const last = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
-            const cells = [];
-            for (let i = 0; i < padN; i++) cells.push(`<div class="day-cell"></div>`);
-            for (let day = 1; day <= last; day++) {
-              const d = new Date(month.getFullYear(), month.getMonth(), day);
-              const ymd = toYMD(d);
-              const selected = ymd === selYMD;
-              const dotColor = dotColorFor(ymd, selected);
-              cells.push(`<div class="day-cell" data-act="pickDay" data-ymd="${ymd}" data-day="d">
-                <div class="day-num ${selected ? "on" : ""}">${d.getDate()}</div>
-                <div class="day-dot" style="background:${dotColor}"></div>
-              </div>`);
-            }
-            return `<div class="weekdays">${wNames.map((w) => `<span>${w}</span>`).join("")}</div><div class="days">${cells.join("")}</div>`;
-          })();
-
-          operateBodyHTML = `
-            <div style="border-radius:24px;overflow:hidden;border:1.2px solid rgba(16,84,224,.16);box-shadow:0 6px 18px rgba(16,84,224,.08);background:#F5F9FF">
-              ${profileHeaderHTML}
-              <div id="cal-swipe" style="background:#fff;padding:14px;border-bottom:1px solid rgba(16,84,224,.09);display:flex;flex-direction:column;gap:14px">
-                <div style="display:flex;flex-direction:column;gap:12px">
-                  <div class="cal-head" style="justify-content:space-between">
-                    <button class="cal-nav" data-act="calPrev" type="button">${I.chevL}</button>
-                    <div class="s16 fb t">${famCalHeaderTitle}</div>
-                    <button class="cal-nav" data-act="calNext" type="button">${I.chevR}</button>
-                  </div>
-                  ${famCalCellsHTML}
-                </div>
-                <div class="filter">
-                  <button class="${!isDoneTab ? "on" : ""}" data-act="toggleDone" data-f="todo" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px">
-                    <span>未完成</span>
-                    <span style="padding:2px 7px;border-radius:999px;background:${!isDoneTab ? "#fff" : "rgba(16,84,224,.10)"};color:var(--blue);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums">${todoCount}</span>
-                  </button>
-                  <button class="${isDoneTab ? "on" : ""}" data-act="toggleDone" data-f="done" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px">
-                    <span>已完成</span>
-                    <span style="padding:2px 7px;border-radius:999px;background:${isDoneTab ? "#fff" : "rgba(16,84,224,.10)"};color:var(--blue);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums">${doneCount}</span>
-                  </button>
-                </div>
-              </div>
-              <div style="padding:14px 14px 16px;display:flex;flex-direction:column;gap:12px">
-                ${groupedTasksHTML}
-              </div>
-            </div>
-          `;
+          panelBodyHTML = `<div class="v00-fam-empty"><img src="${A.v00.emptyBox}" alt="" /><div>${isDoneTab ? "暂无已完成计划" : "暂无内容"}</div></div>`;
         }
 
-        const famHasPlans = allFamTasks.length > 0;
-        bottomDockHTML = (isUnbound || isPending) ? "" : `
-          <div class="v00-bottom-bar px20 flex gap8">
-            <button class="cta grow" data-act="openProxyTaskEditor" type="button">
-              ${famHasPlans ? `为${esc(selectedFamName)}添加计划` : `为${esc(selectedFamName)}排定基础康复计划`}
+        bottomDockHTML = `
+          <div class="v00-bottom-bar px20">
+            <button class="cta w100" data-act="openProxyTaskEditor" type="button">
+              ${allFamTasks.length > 0 ? `为${esc(selectedFamName)}添加计划` : `为${esc(selectedFamName)}排定基础康复计划`}
             </button>
-          </div>`;
-      } else {
-        operateBodyHTML = `
-          <div style="margin-top:8px;padding:18px 16px;border-radius:20px;background:#fff;border:1px solid rgba(16,84,224,.10);display:flex;align-items:center;gap:12px">
-            <div style="width:40px;height:40px;border-radius:50%;background:rgba(16,84,224,.08);color:var(--blue);display:grid;place-items:center;flex-shrink:0">${I.two}</div>
-            <div style="min-width:0;flex:1">
-              <div style="font-size:15.5px;font-weight:800;color:var(--blue)">暂无已绑定的家属</div>
-              <div style="font-size:12.5px;font-weight:500;color:var(--secondary);margin-top:3px">可在个人中心「添加家属」中发起绑定</div>
-            </div>
           </div>`;
       }
 
       return `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回", "", "backFamily"), "家属管理", rightNavHTML)}
-        <div class="scroll px20" style="padding-top:10px;padding-bottom:24px">
-          ${operateBodyHTML}
+      <div class="page v00-clean-page">
+        <div class="v00-clean-nav">${navBar(v00Back("backFamily"), "家属管理", rightNavHTML)}</div>
+        <div class="scroll px16 grow" style="padding-top:12px;padding-bottom:24px">
+          ${incomingSectionHTML}
+          ${selectedFamName ? `<div class="v00-sec-bar">管理${esc(selectedFamName)}的计划</div>` : ""}
+          <div class="v00-cal-card" id="cal-swipe">
+            <div class="v00-cal-top">
+              <button class="v00-cal-sq" data-act="calPrev" type="button">${I.chevL}</button>
+              <div class="v00-cal-title">${calTitleText}</div>
+              <button class="v00-cal-sq" data-act="calNext" type="button">${I.chevR}</button>
+              <button class="v00-cal-expand" data-act="calMode" type="button">${isMonth ? "收起" : "展开"}</button>
+            </div>
+            <div class="v00-cal-wk">${"一二三四五六日".split("").map((d) => `<span>${d}</span>`).join("")}</div>
+            <div class="v00-cal-days">${famCalCellsHTML}</div>
+          </div>
+          ${selectedFamName && hist ? `<div class="hist-bar mt12">${I.eye}${monthDayLabel(parseYMD(selYMD)).split(" ")[0]} · 历史记录，仅可查看</div>` : ""}
+          <div class="v00-sched-panel">
+            <div class="v00-sched-tabs">
+              <button class="v00-sched-tab ${!isDoneTab ? "on" : ""}" data-act="toggleDone" data-f="todo" type="button">
+                <span>未完成</span>${selectedFamName && todoCount ? `<span class="v00-tab-badge">${todoCount}</span>` : ""}
+              </button>
+              <button class="v00-sched-tab ${isDoneTab ? "on" : ""}" data-act="toggleDone" data-f="done" type="button">
+                <span>已完成</span>
+              </button>
+            </div>
+            ${panelBodyHTML}
+          </div>
         </div>
         ${bottomDockHTML}
+      </div>`;
+    },
+
+    "family-select": () => {
+      ensureCareGraph();
+      const me = currentDemoPerson();
+      const confirmed = confirmedFamilyBondsFor(me.name);
+      const draftSel = (S.famSelectDraftName && confirmed.some((b) => bondOtherName(b, me.name) === S.famSelectDraftName))
+        ? S.famSelectDraftName
+        : (confirmed[0] ? bondOtherName(confirmed[0], me.name) : null);
+
+      return `
+      <div class="page v00-clean-page">
+        <div class="v00-clean-nav">${navBar(v00Back("closeFamilySelect"), "家属选择")}</div>
+        <div class="scroll px16 grow" style="padding-top:16px;padding-bottom:24px">
+          <div class="v00-sec-bar">可切换家属</div>
+          <div class="col gap10">
+            ${confirmed.length > 0 ? confirmed.map((b) => {
+              const other = bondOtherName(b, me.name);
+              const rel = bondRelationForViewer(b, me.name);
+              const ph = bondOtherPhoneRaw(b, me.name) || bondOtherPhone(b, me.name);
+              const on = draftSel === other;
+              return `
+                <div class="v00-famsel-card" data-act="pickFamilySelectDraft" data-name="${esc(other)}">
+                  <span class="v00-famsel-radio ${on ? "on" : ""}">${on ? I.tick : ""}</span>
+                  <img class="v00-fam-avatar" src="${A.v00.avatar3d}" alt="" />
+                  <div class="v00-fam-meta">
+                    <div class="v00-fam-name">${esc(other)}</div>
+                    <div class="v00-fam-sub">${esc(rel)}<span class="v00-fam-sep">|</span><span>${esc(ph)}</span></div>
+                  </div>
+                  <button class="v00-famsel-unbind" data-act="askRemoveCareBond" data-id="${esc(b.id)}" type="button">解除</button>
+                </div>`;
+            }).join("") : `
+              <div class="v00-fam-empty"><img src="${A.v00.emptyBox}" alt="" /><div>暂无内容</div></div>
+            `}
+          </div>
+        </div>
+        <div class="v00-bottom-bar px20">
+          <div class="v00-dp-foot">
+            <button class="v00-dp-cancel" data-act="closeFamilySelect" type="button">取消</button>
+            <button class="v00-dp-ok" data-act="confirmFamilySelect" type="button">确定</button>
+          </div>
+        </div>
       </div>`;
     },
 
@@ -24673,6 +24681,33 @@
         </div>
       </div>`;
     },
+    familyRelPick: () => `
+      <div class="scrim bottom" data-act="close">
+        <div class="sheet v00-rel-sheet" onclick="event.stopPropagation()">
+          <div class="v00-rel-title">选择关系</div>
+          <div class="v00-rel-list">
+            ${["配偶", "子女", "父母", "其他"].map((r) => `
+              <button class="v00-rel-item ${S.famRel === r ? "on" : ""}" data-act="pickFamRel" data-r="${r}" type="button">${r}</button>
+            `).join("")}
+          </div>
+        </div>
+      </div>`,
+    familyUnbindConfirm: () => `
+      <div class="scrim center" data-act="close">
+        <div class="v00-unbind-modal" onclick="event.stopPropagation()">
+          <div class="v00-unbind-top">
+            <div class="v00-unbind-head">
+              <span class="v00-unbind-ico">!</span>
+              <span class="v00-unbind-title">解除绑定</span>
+            </div>
+            <div class="v00-unbind-body">确认解除与${esc(S.overlayData.name || "")}的家属绑定吗？</div>
+          </div>
+          <div class="v00-unbind-foot">
+            <button class="cancel" data-act="close" type="button">取消</button>
+            <button class="danger" data-act="doRemoveCareBond" type="button">解除绑定</button>
+          </div>
+        </div>
+      </div>`,
     confirm: () => {
       return `
       <div class="scrim center" data-act="close">
