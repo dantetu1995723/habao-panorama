@@ -1774,7 +1774,7 @@
     "third-party": { code: "ThirdPartySDKListView", note: "《第三方信息共享清单》纯文本展示页，后续由后端返回 HTML 内容渲染。" },
     about: { code: "AboutHabaoView", note: "V10.341：关于我们页（去重极简版）。Logo 下展示「版本 V0.1.0」，下方白卡采用无副标题干净单行列表（用户服务协议、VIP 会员服务协议、支架保险理赔须知、检查新版本 · 已是最新）。" },
     "unregister-verify": { code: "DeleteAccountVerifyView", note: "V10.341：注销账号安全验证页（3 行短词条版）。红框精简为 3 条一目了然的清空影响要点 + 绑定手机号 6 位验证码校验 + 对称双按钮「取消 / 确认注销」。" },
-    "family-add": { code: "FamilyAddView", note: "V0.0「添加家属」独立页：顶部返回 + 居中「添加家属」；下方 2 行白底表单（关系弹层四选一、11 位手机号必填）+ 全宽蓝底「点击绑定」按钮；下方「已添加家属」（已绑定 N/5 人）展示自己发起的待确认与已绑定家属列表，待确认卡片右侧支持点击「撤回」。" },
+    "family-add": { code: "FamilyAddView", note: "V0.0「添加家属」独立页：顶部返回 + 居中「添加家属」；下方 2 行白底表单（关系弹层四选一、11 位手机号必填）+ 全宽蓝底「点击绑定」按钮；下方「已添加家属」展示自己发起的待确认与已绑定家属列表，待确认卡片右侧支持点击「撤回」。" },
     family: { code: "FamilyManageView", note: "V0.0「家属管理」独立页：右上角展示当前管理家属切换胶囊（跳转「家属选择」）；若有待确认的他人绑定申请，上方展示「申请与你绑定互为家属」卡片（拒绝 / 同意）；下方「管理XXX的计划」沿用周/月日历 + 未完成/已完成与蓝白任务卡，支持代打卡、运动提醒与为家属添加计划；无已绑定家属时展示「暂无内容」空态。" },
     "family-select": { code: "FamilySelectView", note: "V0.0「家属选择」页：列出可切换的已绑定家属（单选圆框 + 头像/姓名/关系/手机号 + 右侧红色「解除」触发解除绑定确认弹窗），底部固定「取消 / 确定」切换管理对象。" },
     vip: { code: "VIPView", note: "VIP 会员页：以纯文本形式展示四项核心权益（哈宝医生、支架保险理赔服务、家属管理、操作记录）；支架保险理赔附带「查看理赔须知」链接，底部附带《VIP会员服务协议》入口。" },
@@ -19905,7 +19905,6 @@
     "family-add": () => {
       ensureCareGraph();
       const me = currentDemoPerson();
-      const confirmed = confirmedFamilyBondsFor(me.name);
       const listBonds = familyAddListBondsFor(me.name).filter((b) => !bondNeedsIncomingConfirm(b, me.name));
       const occupied = occupiedFamilySlotsFor(me.name);
       const canSendMore = occupied < 5;
@@ -19969,7 +19968,6 @@
           <div class="px16" style="margin-top:24px">
             <div class="v00-fam-list-head">
               <span class="v00-fam-list-title">已添加家属</span>
-              <span class="v00-fam-list-count">已绑定 ${confirmed.length}/5 人</span>
             </div>
             <div class="col gap10">
               ${listHTML}
