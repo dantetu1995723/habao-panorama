@@ -1576,71 +1576,16 @@
     }).join("");
   }
 
-  const QUESTIONS = (() => {
-    const g = [
-      ["A-03", "您目前是否吸烟？", ["不吸烟", "已戒烟", "目前吸烟"]],
-      ["A-04", "您目前是否喝酒？", ["是", "从不饮酒", "已戒酒"]],
-      ["A-05", "您目前的饮食情况符合以下哪项心脏健康饮食要求？（可多选）", [
-        "每天都吃蔬菜和水果，总量在 1 斤左右",
-        "每周至少吃 2 次鱼，总量超过 2 两/每周",
-        "每周至少吃 3 次全谷类食物（玉米、燕麦、荞麦、小米、藜麦、大麦、糙米、黑米等）",
-        "吃的淡，食盐摄入量约小于 4g/每天（约 1500mg 钠）",
-        "每周喝的含糖饮料不超过 1000ml（约两瓶可乐）",
-        "以上都不符合",
-      ], "multi", ["以上都不符合"]],
-      ["A-06", "您目前的身体活动情况符合以下哪一种？", [
-        "做过高强度体力活动或运动：如举重、挖掘、拖地板、扫雪、砍柴、有氧运动、跳绳、跑步、爬山或者快速踏车等",
-        "做过中度体力活动或运动：如搬运轻物、做中低强度家务、以正常速度骑车、持续 10 分钟以上的常速走路或快走、慢速爬楼梯、跳广场舞、打太极八段锦等",
-        "以上两项都没做过，日常很少活动，坐着或者躺着的时间比较多",
-      ]],
-      ["A-07", "行动能力？", ["我四处走动没有困难", "我四处走动有一点困难", "我四处走动有中度的困难", "我四处走动有严重的困难", "我无法四处走动"]],
-      ["A-08", "自我照顾？", ["我自己洗澡或穿衣没有困难", "我自己洗澡或穿衣有一点困难", "我自己洗澡或穿衣有中度的困难", "我自己洗澡或穿衣有严重的困难", "我无法自己洗澡或穿衣"]],
-      ["A-09", "日常活动（如工作、学习、家务、家庭或休闲活动）？", ["我进行日常活动没有困难", "我进行日常活动有一点困难", "我进行日常活动有中度的困难", "我进行日常活动有严重的困难", "我无法进行日常活动"]],
-      ["A-10", "疼痛或不舒服？", ["我没有疼痛或不舒服", "我有一点疼痛或不舒服", "我有中度的疼痛或不舒服", "我有严重的疼痛或不舒服", "我有非常严重的疼痛或不舒服"]],
-      ["A-11", "焦虑或沮丧？", ["我没有焦虑或沮丧", "我有一点焦虑或沮丧", "我有中度的焦虑或沮丧", "我有严重的焦虑或沮丧", "我有非常严重的焦虑或沮丧"]],
-      ["A-12", "您今天的健康状况？", [], "wheel", null, "100 代表您想象中最好的健康状况，0 代表您想象中最差的健康状况"],
-      ["A-13", "您的医疗支出方式？", ["城镇职工基本医疗保险", "城镇居民基本医疗保险", "离休干部医疗保险", "新农合医疗保险", "商业保险", "自费"]],
-      ["A-14", "您的文化水平？", ["高中（中专）以下", "高中（中专）", "大学（大专）", "研究生及以上"]],
-      ["A-15", "您的就业情况？", ["正在工作", "没有工作", "离退休"]],
-      ["A-16", "您的家庭月收入水平（不包括子女）？", ["10000 以上", "5000–10000 之间", "3000–5000 之间", "小于 3000", "没收入"]],
-      ["A-17", "您的婚姻状况？", ["未婚", "已婚", "离异", "丧偶"]],
-    ];
-    const items = g.map(([id, title, opts, kind, exc, group]) => ({
-      id, section: "一般情况", title, options: opts, kind: kind || "single", exclusive: exc || [], group,
-    }));
-    items.push({ id: "B-01", section: "生活质量", title: "总体来讲，您的健康状况是：", options: ["非常好", "很好", "好", "一般", "差"], kind: "single" });
-    items.push({ id: "B-02", section: "生活质量", title: "跟 1 年前相比，您觉得自己的健康状况是：", options: ["比 1 年前好多了", "比 1 年前好一些", "跟 1 年前差不多", "比 1 年前差一些", "比 1 年前差多了"], kind: "single" });
-    const actG = "以下这些问题都和日常活动有关。请您想一想，您的健康状况是否限制了这些活动？如果有限制，程度如何？";
-    [
-      "重体力活动。如跑步、举重、参加剧烈运动等",
-      "适度的活动。如移动一张桌子、扫地、打太极、做简单体操等",
-      "手提日用品。如买菜、购物等",
-      "上几层楼梯",
-      "上一层楼梯",
-      "弯腰、屈膝、下蹲",
-      "步行 1500 米以上的路程",
-      "步行 1000 米以上的路程",
-      "步行 100 米以上的路程",
-      "自己洗澡、穿衣",
-    ].forEach((t, i) => items.push({ id: `B-03-${String(i + 1).padStart(2, "0")}`, section: "生活质量", group: actG, title: t, options: ["限制很大", "有些限制", "毫无限制"], kind: "single" }));
-    const phyG = "在过去 1 个月里，您的工作和日常活动有无因为身体健康的原因而出现以下这些问题？";
-    ["减少了工作或其他活动时间", "本来想要做的事情只能完成一部分", "想要干的工作或活动种类受到限制", "完成工作或其他活动困难增多（比如需要额外的努力）"]
-      .forEach((t, i) => items.push({ id: `B-04-${String(i + 1).padStart(2, "0")}`, section: "生活质量", group: phyG, title: t, options: ["是", "不是"], kind: "single" }));
-    const emoG = "在过去 1 个月里，您的工作和日常活动有无因为情绪的原因（如压抑或忧虑）而出现以下这些问题？";
-    ["减少了工作或其他活动时间", "本来想要做的事情只能完成一部分", "干事情不如平时仔细"]
-      .forEach((t, i) => items.push({ id: `B-05-${String(i + 1).padStart(2, "0")}`, section: "生活质量", group: emoG, title: t, options: ["是", "不是"], kind: "single" }));
-    items.push({ id: "B-06", section: "生活质量", title: "在过去 1 个月里，您的健康或情绪不好在多大程度上影响了您与家人、朋友、邻居或集体的正常社会交往？", options: ["完全没有影响", "有一点影响", "中等影响", "影响很大", "影响非常大"], kind: "single" });
-    items.push({ id: "B-07", section: "生活质量", title: "在过去 1 个月里，您有身体疼痛吗？", options: ["完全没有疼痛", "有很轻微疼痛", "有轻微疼痛", "中等疼痛", "严重疼痛", "很严重疼痛"], kind: "single" });
-    items.push({ id: "B-08", section: "生活质量", title: "在过去 1 个月里，您的身体疼痛影响了您的工作和家务吗？", options: ["完全没有影响", "有一点影响", "中等影响", "影响很大", "影响非常大"], kind: "single" });
-    const feelG = "以下这些问题是关于过去 1 个月里您自己的感觉。对每一条问题所说的事情，您的情况是什么样的？";
-    const feels = ["所有的时间", "大部分时间", "比较多时间", "一部分时间", "小部分时间", "没有这种感觉"];
-    ["您觉得生活充实", "您是一个敏感的人", "您的情绪非常不好，什么事都不能使您高兴起来", "您的心理很平静", "您做事精力充沛", "您的情绪低落", "您觉得筋疲力尽", "您是个快乐的人", "您感觉厌烦", "不健康影响了您的社会活动（如走亲访友）"]
-      .forEach((t, i) => items.push({ id: `B-09-${String(i + 1).padStart(2, "0")}`, section: "生活质量", group: feelG, title: t, options: feels, kind: "single" }));
-    const truthG = "请看下列每一条问题，哪一种答案最符合您的情况？";
-    ["我好像比别人容易生病", "我跟周围人一样健康", "我认为我的健康状况在变坏", "我的健康状况非常好"]
-      .forEach((t, i) => items.push({ id: `B-10-${String(i + 1).padStart(2, "0")}`, section: "生活质量", group: truthG, title: t, options: ["绝对正确", "大部分正确", "不能肯定", "大部分错误", "绝对错误"], kind: "single" }));
-    return items;
-  })();
+  const QUESTIONS = [
+    {
+      id: "A-03",
+      section: "单选题",
+      group: "以下这些问题都和日常活动有关。请您想一想，您的健康状况是否限制了这些活动？如果有限制，程度如何？",
+      title: "您目前是否吸烟？",
+      options: ["吸烟", "不吸烟", "偶尔吸烟", "天天吸烟"],
+      kind: "single",
+    },
+  ];
 
   const HOW_LAB = { root: "根页", push: "压栈", cover: "全屏", replace: "替换", sheet: "贴底" };
   const MODULE_COVERS = new Set(["schedule", "vitals", "report", "walk", "consult", "stamps", "profile", "family"]);
@@ -16183,7 +16128,8 @@
       demoShare() { toast("Demo 演示，未接入 SDK"); },
       savedAlbum() { toast("已保存到相册"); },
       qPick() {
-        const q = QUESTIONS[S.qIndex];
+        const q = QUESTIONS[Math.max(0, Math.min(S.qIndex || 0, QUESTIONS.length - 1))];
+        if (!q) return;
         if (q.kind === "multi") {
           const cur = new Set(S.answers[q.id] || []);
           if ((q.exclusive || []).includes(el.dataset.v)) S.answers[q.id] = [el.dataset.v];
@@ -18811,37 +18757,41 @@
         </div>
       </div>`;
       }
-      const q = QUESTIONS[S.qIndex];
+      const idx = Math.max(0, Math.min(S.qIndex || 0, QUESTIONS.length - 1));
+      const totalQ = QUESTIONS.length;
+      const q = QUESTIONS[idx];
       const ans = S.answers[q.id];
       const selected = Array.isArray(ans) ? ans : ans ? [ans] : [];
       const answered = q.kind === "wheel" || selected.length > 0;
+      const crossIco = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/></svg>`;
       return `
-      <div class="page">
-        ${navBar(v00Back("back"), "随访问卷", `<button class="cap" data-act="openQGrid" type="button">${I.grid}题号</button>`)}
-        <div class="px16 grow col" style="padding-top:10px;min-height:0" id="q-swipe">
-          <div class="v00-q-head-card">
-            <div style="font-size:11.5px;font-weight:800;color:#26A6D8;letter-spacing:.03em">HEARTMED 哈瑞特医疗</div>
-            <div class="s20 fb mt4" style="color:#111827">生活质量调查问卷 (SF-36)</div>
-            <div class="v00-q-warn-pill">● 完成问卷后会有专业的医生来为您评估~</div>
-            <div class="flex center gap10 mt12">
-              <span class="s12 t-sec">测评进度</span>
-              <div class="progress-bar grow"><i style="width:${((S.qIndex + 1) / 51) * 100}%"></i></div>
-              <span class="s12 fb mono" style="color:#1677FF">${S.qIndex + 1}/51</span>
+      <div class="page v00-clean-page v00-q-page">
+        ${navBar(v00Back("back"), "随访问卷")}
+        <div class="scroll px16 grow" style="padding-top:12px;padding-bottom:12px" id="q-swipe">
+          <div class="v00-q-brand">${crossIco}<span>HEARTMED 哈瑞特医疗</span></div>
+          <div class="v00-q-title">生活质量调查问卷 (SF-36)</div>
+          <div class="v00-q-warn-pill">${I.bell}<span>完成问卷后会有专业的医师来为您评估~</span></div>
+          <div class="v00-q-prog-row">
+            <span>测评进度</span>
+            <div class="v00-q-prog-track"><i style="width:${((idx + 1) / totalQ) * 100}%"></i></div>
+            <span class="v00-q-prog-num"><b>${idx + 1}</b>/${totalQ}</span>
+          </div>
+          <div class="v00-sec-bar mt16">${esc(q.section)}</div>
+          ${q.group ? `<div class="v00-q-desc">${esc(q.group)}</div>` : ""}
+          <div class="v00-q-card">
+            <div class="v00-q-bubble-row">
+              <img src="${A.v00.mascotHead}" alt="哈宝" />
+              <div class="v00-q-bubble">${esc(q.title)}</div>
+            </div>
+            <div class="v00-q-opts">
+              ${q.kind === "wheel" ? `<div class="s38 fh t ta-c" id="q-wheel-val">${ans || 70} 分</div><input class="w100" type="range" min="0" max="100" value="${ans || 70}" oninput="window.__qnum(this.value)" />` :
+                q.options.map((o) => `<button class="v00-q-opt ${selected.includes(o) ? "on" : ""}" data-act="qPick" data-v="${o.replace(/"/g, "&quot;")}" type="button">${esc(o)}</button>`).join("")}
             </div>
           </div>
-          <div class="v00-sec-bar mt14">${q.section}${q.group ? ` <span class="s12 t-sec" style="font-weight:500">· ${esc(q.group)}</span>` : ""}</div>
-          <div class="v00-q-bubble-row">
-            <img src="${A.v00.mascotHead}" alt="哈宝" />
-            <div class="v00-q-bubble">${esc(q.title)}</div>
-          </div>
-          <div class="scroll grow" style="padding-bottom:12px">
-            ${q.kind === "wheel" ? `<div class="s38 fh t ta-c" id="q-wheel-val">${ans || 70} 分</div><input class="w100" type="range" min="0" max="100" value="${ans || 70}" oninput="window.__qnum(this.value)" />` :
-              q.options.map((o) => `<button class="v00-q-opt ${selected.includes(o) ? "on" : ""}" data-act="qPick" data-v="${o.replace(/"/g, "&quot;")}" type="button">${esc(o)}</button>`).join("")}
-          </div>
-          <div class="flex gap12" style="padding:10px 0 28px">
-            <button class="cta-ghost" style="flex:1;height:50px" ${S.qIndex === 0 ? "disabled" : `data-act="qPrev"`} type="button">上一题</button>
-            <button class="cta" style="flex:1" ${answered ? `data-act="qNext"` : "disabled"} type="button">${S.qIndex === 50 ? "提交" : "下一题"}</button>
-          </div>
+        </div>
+        <div class="v00-q-foot">
+          <button class="v00-q-btn-prev" ${idx === 0 ? "disabled" : `data-act="qPrev"`} type="button">上一题</button>
+          <button class="v00-q-btn-next" ${answered ? `data-act="qNext"` : "disabled"} type="button">${idx === totalQ - 1 ? "提交" : "下一题"}</button>
         </div>
       </div>`;
     },
