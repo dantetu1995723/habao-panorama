@@ -9526,29 +9526,97 @@
   }
 
   function bindTimePick() {
-    const box = $(".time-cols");
+    const box = document.getElementById("v00-time-wheel-box");
     if (!box) return;
-    box.querySelectorAll(".time-col").forEach((col) => {
-      let y0 = null;
-      let acc = 0;
+    const ITEM_H = 44;
+    const hourCol = box.querySelector('.v00-wheel-col[data-wheel="hour"]');
+    const minCol = box.querySelector('.v00-wheel-col[data-wheel="min"]');
+    if (!hourCol || !minCol) return;
+
+    const od = S.overlayData || {};
+    let syncingInit = true;
+    setTimeout(() => { syncingInit = false; }, 160);
+
+    const applyCol = (col, key, idx) => {
+      const items = col.querySelectorAll(".v00-wheel-item");
+      if (!items.length) return;
+      const clamped = Math.min(Math.max(idx, 0), items.length - 1);
+      const val = Number(items[clamped].dataset.val);
+      items.forEach((el) => el.classList.toggle("on", Number(el.dataset.val) === val));
+      if (S.overlayData) S.overlayData[key] = val;
+    };
+
+    const setupCol = (col, key, curVal) => {
+      const items = Array.from(col.querySelectorAll(".v00-wheel-item"));
+      const initIdx = Math.max(0, items.findIndex((el) => Number(el.dataset.val) === curVal));
+      col.scrollTop = initIdx * ITEM_H;
+      applyCol(col, key, initIdx);
+
+      items.forEach((item, idx) => {
+        item.onclick = (e) => {
+          e.stopPropagation();
+          if (col._dragMoved) return;
+          col.scrollTo({ top: idx * ITEM_H, behavior: "smooth" });
+          applyCol(col, key, idx);
+        };
+      });
+
+      let snapTimer = null;
+      col.onscroll = () => {
+        if (syncingInit) return;
+        const idx = Math.round(col.scrollTop / ITEM_H);
+        applyCol(col, key, idx);
+        clearTimeout(snapTimer);
+        snapTimer = setTimeout(() => {
+          const targetIdx = Math.round(col.scrollTop / ITEM_H);
+          const targetTop = targetIdx * ITEM_H;
+          if (Math.abs(col.scrollTop - targetTop) > 1) {
+            col.scrollTo({ top: targetTop, behavior: "smooth" });
+          }
+        }, 90);
+      };
+
+      let dragging = false;
+      let captured = false;
+      let startY = 0;
+      let startScroll = 0;
       col.onpointerdown = (e) => {
-        if (e.target && e.target.closest("button")) return;
-        y0 = e.clientY;
-        acc = 0;
-        col.setPointerCapture(e.pointerId);
+        dragging = true;
+        captured = false;
+        col._dragMoved = false;
+        startY = e.clientY;
+        startScroll = col.scrollTop;
+        col.style.scrollSnapType = "none";
       };
       col.onpointermove = (e) => {
-        if (y0 == null) return;
-        acc += e.clientY - y0;
-        y0 = e.clientY;
-        if (Math.abs(acc) > 22) {
-          stepTime(col.dataset.unit, acc < 0 ? 1 : -1);
-          acc = 0;
+        if (!dragging) return;
+        const dy = e.clientY - startY;
+        if (Math.abs(dy) > 4) {
+          col._dragMoved = true;
+          if (!captured) {
+            captured = true;
+            try { col.setPointerCapture(e.pointerId); } catch (_) {}
+          }
         }
+        if (col._dragMoved) col.scrollTop = startScroll - dy;
       };
-      col.onpointerup = () => { y0 = null; };
-      col.onpointercancel = () => { y0 = null; };
-    });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        col.style.scrollSnapType = "";
+        if (col._dragMoved) {
+          const idx = Math.round(col.scrollTop / ITEM_H);
+          col.scrollTo({ top: idx * ITEM_H, behavior: "smooth" });
+          applyCol(col, key, idx);
+        }
+        setTimeout(() => { col._dragMoved = false; }, 0);
+      };
+      col.onpointerup = endDrag;
+      col.onpointercancel = endDrag;
+    };
+
+    setupCol(hourCol, "h", od.h ?? 8);
+    setupCol(minCol, "m", od.m ?? 0);
   }
 
   /// 提醒时间步进范围：锁定在所选时段内（真机 AddEditTaskView：minTotal / maxTotal / canStep*）
@@ -25070,29 +25138,33 @@
       </div>`,
     time: () => {
       const d = S.overlayData;
-      // 时段胶囊跟随编辑页语义色（复查红 / 完成绿 / 其余信任蓝）
-      const acc = editorAccent(S.draft || { cat: "monitoring" }, false);
+      const bd = timeBounds(d);
+      const startH = bd ? bd.startH : 0;
+      const lastH = bd ? bd.lastH : 23;
+      const curH = Math.max(startH, Math.min(lastH, d.h ?? startH));
+      const curM = Math.max(0, Math.min(59, d.m ?? 0));
+      d.h = curH;
+      d.m = curM;
+      const hours = Array.from({ length: lastH - startH + 1 }, (_, i) => startH + i);
+      const mins = Array.from({ length: 60 }, (_, i) => i);
       return `
-      <div class="scrim center" data-act="close">
-        <div class="popup" style="border-radius:28px;padding:22px 22px 20px;max-width:380px" onclick="event.stopPropagation()">
-          <h3 class="s26 fb t ta-c">${d.title || "提醒时间"}</h3>
-          ${d.block != null ? `<div class="time-band" style="background:${acc.muted};color:${acc.fg}">${BLOCKS[d.block].title}　${BLOCKS[d.block].range}</div>` : ""}
-          <div class="time-cols" id="time-cols">
-            <div class="time-col" data-unit="h">
-              <button class="step" ${timeCanStep(d, "h", 1) ? `data-act="timeStep" data-unit="h" data-dir="1"` : "disabled"} type="button">${I.chevU}</button>
-              <div class="num">${pad(d.h ?? 8)}</div>
-              <button class="step" ${timeCanStep(d, "h", -1) ? `data-act="timeStep" data-unit="h" data-dir="-1"` : "disabled"} type="button">${I.chevD}</button>
-            </div>
-            <div class="time-colon">:</div>
-            <div class="time-col" data-unit="m">
-              <button class="step" ${timeCanStep(d, "m", 1) ? `data-act="timeStep" data-unit="m" data-dir="1"` : "disabled"} type="button">${I.chevU}</button>
-              <div class="num">${pad(d.m ?? 0)}</div>
-              <button class="step" ${timeCanStep(d, "m", -1) ? `data-act="timeStep" data-unit="m" data-dir="-1"` : "disabled"} type="button">${I.chevD}</button>
+      <div class="scrim bottom" data-act="close">
+        <div class="sheet v00-dp-sheet" onclick="event.stopPropagation()">
+          <div class="v00-dp-title">选择时间</div>
+          <div class="v00-wheel-box" id="v00-time-wheel-box">
+            <div class="v00-wheel-band"></div>
+            <div class="v00-wheel-cols">
+              <div class="v00-wheel-col" data-wheel="hour">
+                ${hours.map((h) => `<div class="v00-wheel-item${h === curH ? " on" : ""}" data-val="${h}">${pad(h)}时</div>`).join("")}
+              </div>
+              <div class="v00-wheel-col" data-wheel="min">
+                ${mins.map((m) => `<div class="v00-wheel-item${m === curM ? " on" : ""}" data-val="${m}">${pad(m)}分</div>`).join("")}
+              </div>
             </div>
           </div>
-          <div class="duo" style="margin-top:16px">
-            <button class="cancel" data-act="close" type="button">取消</button>
-            <button class="ok" data-act="timeDone" type="button">完成</button>
+          <div class="v00-dp-foot">
+            <button class="v00-dp-cancel" data-act="close" type="button">取消</button>
+            <button class="v00-dp-ok" data-act="timeDone" type="button">确定</button>
           </div>
         </div>
       </div>`;
