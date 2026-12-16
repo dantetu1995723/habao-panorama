@@ -4962,7 +4962,6 @@
           b.unacknowledgedBindFor = [];
         }
         if (b.status === "confirmed") {
-          b.unacknowledgedBindFor = [];
           b.hasUnreadAcceptReturn = false;
         }
       });
@@ -6027,7 +6026,7 @@
     return S.careBonds.filter((b) => bondInvolves(b, nm) && (b.status === "confirmed" || bondIsOutgoingPending(b, nm))).length;
   }
   function pendingFamilyEventCountFor(personName) {
-    return unacknowledgedBindOrUnbindBondsFor(personName).length;
+    return unacknowledgedBindOrUnbindBondsFor(personName).length + unshownAcceptedBindBondsFor(personName).length;
   }
   function familyAddCaptionFor(personName) {
     const nm = personName || S.currentPersonName || "李建国";
