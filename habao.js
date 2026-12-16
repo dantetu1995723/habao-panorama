@@ -1774,7 +1774,7 @@
     "third-party": { code: "ThirdPartySDKListView", note: "《第三方信息共享清单》纯文本展示页，后续由后端返回 HTML 内容渲染。" },
     about: { code: "AboutHabaoView", note: "V10.341：关于我们页（去重极简版）。Logo 下展示「版本 V0.1.0」，下方白卡采用无副标题干净单行列表（用户服务协议、VIP 会员服务协议、支架保险理赔须知、检查新版本 · 已是最新）。" },
     "unregister-verify": { code: "DeleteAccountVerifyView", note: "V10.341：注销账号安全验证页（3 行短词条版）。红框精简为 3 条一目了然的清空影响要点 + 绑定手机号 6 位验证码校验 + 对称双按钮「取消 / 确认注销」。" },
-    "family-add": { code: "FamilyAddView", note: "V0.0「添加家属」独立页：顶部返回 + 居中「添加家属」；下方 3 行白底表单（姓名必填、关系弹层四选一、11 位手机号必填）+ 全宽蓝底「点击绑定」按钮；下方「已添加家属」（已绑定 N/5 人）展示自己发起的待确认与已绑定家属列表。" },
+    "family-add": { code: "FamilyAddView", note: "V0.0「添加家属」独立页：顶部返回 + 居中「添加家属」；下方 2 行白底表单（关系弹层四选一、11 位手机号必填）+ 全宽蓝底「点击绑定」按钮；下方「已添加家属」（已绑定 N/5 人）展示自己发起的待确认与已绑定家属列表，每张卡片右侧均支持「撤回」。" },
     family: { code: "FamilyManageView", note: "V0.0「家属管理」独立页：右上角展示当前管理家属切换胶囊（跳转「家属选择」）；若有待确认的他人绑定申请，上方展示「申请与你绑定互为家属」卡片（拒绝 / 同意）；下方「管理XXX的计划」沿用周/月日历 + 未完成/已完成与蓝白任务卡，支持代打卡、运动提醒与为家属添加计划；无已绑定家属时展示「暂无内容」空态。" },
     "family-select": { code: "FamilySelectView", note: "V0.0「家属选择」页：列出可切换的已绑定家属（单选圆框 + 头像/姓名/关系/手机号 + 右侧红色「解除」触发解除绑定确认弹窗），底部固定「取消 / 确定」切换管理对象。" },
     vip: { code: "VIPView", note: "VIP 会员页：以纯文本形式展示四项核心权益（哈宝医生、支架保险理赔服务、家属管理、操作记录）；支架保险理赔附带「查看理赔须知」链接，底部附带《VIP会员服务协议》入口。" },
@@ -14184,6 +14184,74 @@
         }
         render();
       },
+      askWithdrawCareBond() {
+        ensureCareGraph();
+        const bid = el.dataset.id;
+        const bond = S.careBonds.find((b) => String(b.id) === String(bid));
+        if (!bond) return;
+        const other = bondOtherName(bond, S.currentPersonName);
+        if (bond.status === "pending") {
+          openOverlay("confirm", {
+            warmModal: true,
+            title: "撤回绑定申请",
+            body: `确定撤回向「${other}」发起的家属绑定申请吗？`,
+            cancel: "取消",
+            ok: "确认撤回",
+            action: "doWithdrawCareBond",
+            bondId: bond.id,
+          });
+          return;
+        }
+        openOverlay("confirm", {
+          warmModal: true,
+          title: "撤回绑定",
+          body: `确定撤回与「${other}」的家属绑定吗？`,
+          cancel: "取消",
+          ok: "确认撤回",
+          action: "doWithdrawCareBond",
+          bondId: bond.id,
+        });
+      },
+      doWithdrawCareBond() {
+        ensureCareGraph();
+        const bid = S.overlayData && S.overlayData.bondId;
+        const bondIdx = S.careBonds.findIndex((b) => String(b.id) === String(bid));
+        if (bondIdx === -1) { closeOverlay(); return; }
+        const bond = S.careBonds[bondIdx];
+        const actor = S.currentPersonName || "李建国";
+        const other = bondOtherName(bond, actor);
+        const rel = bondRelationForViewer(bond, actor);
+        const wasPending = bond.status === "pending";
+        if (!wasPending) {
+          (S.careProxyRequests || []).forEach((r) => {
+            const betweenPair = (r.senderName === actor && r.recipientName === other)
+              || (r.senderName === other && r.recipientName === actor);
+            if (betweenPair) {
+              r.recipientPopupShown = true;
+              r.recipientManageSeen = true;
+            }
+          });
+          logFamilyCollaborateOp({
+            actorName: actor,
+            targetName: other,
+            action: "解除了家属绑定",
+            place: "添加家属",
+            how: `${other}（${rel}）`,
+          });
+        }
+        S.careBonds.splice(bondIdx, 1);
+        syncLegacyListsFromBonds();
+        const remainingConfirmed = confirmedFamilyBondsFor(actor);
+        if (S.selectedProxyFamilyName === other || !remainingConfirmed.some((b) => bondOtherName(b, actor) === S.selectedProxyFamilyName)) {
+          S.selectedProxyFamilyName = remainingConfirmed[0] ? bondOtherName(remainingConfirmed[0], actor) : null;
+        }
+        if (S.famSelectDraftName === other || !remainingConfirmed.some((b) => bondOtherName(b, actor) === S.famSelectDraftName)) {
+          S.famSelectDraftName = S.selectedProxyFamilyName;
+        }
+        S.overlay = null;
+        toast(wasPending ? `已撤回向${other}的绑定申请` : `已撤回与${other}的家属绑定`);
+        render();
+      },
       openFamilySelect() {
         ensureCareGraph();
         const me = currentDemoPerson();
@@ -15620,28 +15688,27 @@
         render();
         toast(`已绑定患者${name}，当前正在守护`);
       },
-      // 绑定校验：姓名必填 / 关系必填 / 手机号 11 位必填 / 不能绑自己 / 已绑定 / 最多 5 位
+      // 绑定校验：关系必填 / 手机号 11 位必填 / 不能绑自己 / 已绑定 / 最多 5 位
       bindFam() {
         ensureCareGraph();
-        const rawName = ($("input[name=fname]")?.value ?? S.famDraftName ?? "").trim();
         const phone = ($("input[name=fphone]")?.value ?? S.famDraftPhone ?? "").replace(/\D/g, "");
         const rel = S.famRel || "";
         const me = currentDemoPerson();
-        if (!rawName) { toast("请填写姓名"); return; }
         if (!rel) { toast("请选择关系"); return; }
         if (!phone || phone.length !== 11) { toast("请填写 11 位手机号"); return; }
-        if (phone === me.phoneRaw || rawName === me.name) { toast("不能绑定自己的手机号"); return; }
-        const name = rawName;
+        if (phone === me.phoneRaw) { toast("不能绑定自己的手机号"); return; }
+        const matchedDemo = (S.demoPeople || []).find((p) => p.phoneRaw === phone);
+        const name = matchedDemo ? matchedDemo.name : `家属${phone.slice(-4)}`;
 
         // 清理此前被拒绝或已解绑的同人记录
         S.careBonds = S.careBonds.filter((b) => !(
           (b.status === "rejected" || b.status === "unbound") &&
           bondInvolves(b, me.name) &&
-          (bondOtherName(b, me.name) === name || bondOtherPhoneRaw(b, me.name) === phone)
+          (bondOtherPhoneRaw(b, me.name) === phone || bondOtherName(b, me.name) === name)
         ));
 
         const activeForMe = S.careBonds.filter((b) => b.status !== "rejected" && b.status !== "unbound" && bondInvolves(b, me.name));
-        const dupBond = activeForMe.find((b) => bondOtherName(b, me.name) === name || bondOtherPhoneRaw(b, me.name) === phone);
+        const dupBond = activeForMe.find((b) => bondOtherPhoneRaw(b, me.name) === phone || bondOtherName(b, me.name) === name);
         if (dupBond) {
           if (dupBond.status === "confirmed") {
             toast("该家属已绑定");
@@ -19882,11 +19949,6 @@
 
       const formModuleHTML = canSendMore ? `
         <div class="v00-fam-form">
-          <div class="v00-fam-row">
-            <span class="v00-fam-lbl">姓名</span>
-            <input class="v00-fam-inp" name="fname" maxlength="16" placeholder="请输入您的姓名" value="${esc(S.famDraftName || "")}" />
-            <span class="v00-fam-chev">${I.chevR}</span>
-          </div>
           <button class="v00-fam-row btn" data-act="openFamRelPick" type="button">
             <span class="v00-fam-lbl">关系</span>
             <span class="v00-fam-val ${S.famRel ? "" : "ph"}">${S.famRel ? esc(S.famRel) : "请选择"}</span>
@@ -19922,16 +19984,16 @@
           <div class="v00-fam-card">
             <img class="v00-fam-avatar" src="${A.v00.avatar3d}" alt="" />
             <div class="v00-fam-meta">
-              <div class="v00-fam-name">${esc(other)}</div>
+              <div class="v00-fam-name"><span>${esc(other)}</span>${isPending ? `<span class="v00-fam-pending-pill">待确认</span>` : ""}</div>
               <div class="v00-fam-sub">${esc(rel)}<span class="v00-fam-sep">|</span><span>${esc(ph)}</span></div>
             </div>
-            ${isPending ? `<span class="v00-fam-pending-pill">待确认</span>` : ""}
+            <button class="v00-famsel-unbind" data-act="askWithdrawCareBond" data-id="${esc(b.id)}" type="button">撤回</button>
           </div>`;
       }).join("") : `
         <div class="v00-fam-card empty">
           <div class="v00-fam-meta">
             <div class="v00-fam-name">尚未添加家属</div>
-            <div class="v00-fam-sub">填写姓名、关系与手机号发起绑定后将在此展示</div>
+            <div class="v00-fam-sub">选择关系并填写手机号发起绑定后将在此展示</div>
           </div>
         </div>
       `;

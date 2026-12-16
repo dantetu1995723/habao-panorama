@@ -4031,6 +4031,9 @@
   min-width: 0;
 }
 .v00-fam-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: calc(15.5px * var(--fs));
   font-weight: 700;
   color: #111827;
