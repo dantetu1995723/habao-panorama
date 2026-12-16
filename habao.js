@@ -607,118 +607,117 @@
   function renderBodyTestBlockedScreen() {
     const bt = S.bodyTest || { duration: 120, distance: 99, cadence: 90 };
     const dur = Number(bt.duration || 120);
-    const mmss = `${Math.floor(dur / 60)}:${pad(dur % 60)}`;
+    const durNum = dur >= 60 ? (dur % 60 === 0 ? `${dur / 60}` : `${Math.floor(dur / 60)}:${pad(dur % 60)}`) : `${dur}`;
+    const durUnit = dur >= 60 ? "min" : "s";
     const dist = bt.distance || Math.round(dur * 0.825);
     const cad = bt.cadence || 90;
-    const navTitle = "体测提前终止";
-    const headline = "体测提前终止，暂不生成运动计划";
-    const subtitle = "您已在测试过程中提前终止运动，未能完成完整 3 分钟评估。为保障安全，本次暂不生成运动计划。";
-    const tag = "提前终止（未满 3 分钟）";
-    const advice = [
-      ["立即停止并静坐休息", "提前终止通常提示当前运动负荷偏高或身体出现不适，请保持静坐、平稳呼吸，切勿勉强继续。"],
-      ["不适持续请及时就医", "如出现胸痛、明显气促、心慌、头晕或站立不稳等症状且休息后未缓解，请及时联系医生或拨打 120。"],
-      ["日常服药与监测照常", "暂不生成运动计划不影响您的用药、测血压与作息打卡，待医生评估平稳后再重新测试。"],
-    ];
-    return `
-      <div class="page">
-        ${navBar("", navTitle)}
-        <div class="contra-wrap">
-          <div class="contra-scroll">
-            <div class="contra-hero">
-              <div class="contra-badge">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
-              </div>
-              <h2 class="contra-title">${headline}</h2>
-              <p class="contra-sub">${subtitle}</p>
-            </div>
-            <div class="contra-card red">
-              <div class="contra-card-head">
-                <span>本次体测记录</span>
-                <span class="contra-count">${tag}</span>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 8px;border-radius:12px;background:rgba(240,90,110,.06);text-align:center">
-                <div>
-                  <div class="s17 fh mono" style="color:#b91c1c">${mmss}</div>
-                  <div class="s11 t-sec mt2">实际步行时间</div>
-                </div>
-                <div>
-                  <div class="s17 fh mono" style="color:#b91c1c">${dist} m</div>
-                  <div class="s11 t-sec mt2">步行距离</div>
-                </div>
-                <div>
-                  <div class="s17 fh mono" style="color:#b91c1c">${cad} 步/分</div>
-                  <div class="s11 t-sec mt2">平均步频</div>
-                </div>
-              </div>
-            </div>
-            <div class="contra-card amber">
-              <div class="contra-card-head"><span>安全建议与说明</span></div>
-              <div class="contra-advice-list">
-                ${advice.map((a, idx) => `
-                  <div class="contra-advice-row">
-                    <div class="contra-advice-ico">${idx + 1}</div>
-                    <div>
-                      <div class="contra-advice-title">${a[0]}</div>
-                      <div class="contra-advice-desc">${a[1]}</div>
-                    </div>
-                  </div>`).join("")}
-              </div>
-            </div>
-          </div>
-          <div class="contra-foot">
-            <button class="cta contra-btn" data-act="later" type="button">我知道了，暂不生成</button>
-          </div>
-        </div>
-      </div>`;
-  }
-  function renderContraView({ context = "plan", personName = "", hits = [], primaryAct = "later", showDemoToggle = false } = {}) {
-    const safeHits = hits && hits.length ? hits : ["室颤", "心衰Ⅲ级及以上"];
-    const subtitle = context === "proxy"
-      ? `依据已上传的病历资料，${esc(personName || "家属")}存在不适合开展有氧运动的医学指征，暂不建议进行运动。`
-      : "依据已上传的病历资料，当前存在不适合开展有氧运动的医学指征，暂不建议进行运动。";
-    const btnTitle = "我知道了，暂不运动";
+    const earlyTriSVG = `<svg class="v00-fit-early-tri" viewBox="0 0 88 76" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="v00EarlyBack" x1="36" y1="8" x2="78" y2="68" gradientUnits="userSpaceOnUse"><stop stop-color="#FF964F"/><stop offset="1" stop-color="#F24B12"/></linearGradient>
+        <linearGradient id="v00EarlyFront" x1="12" y1="10" x2="62" y2="70" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD4BD"/><stop offset="0.55" stop-color="#FF9D72"/><stop offset="1" stop-color="#FF6D38"/></linearGradient>
+      </defs>
+      <path d="M51 11c2.5-4.2 8.5-4.2 11 0l19 33c2.5 4.2-.6 9.5-5.5 9.5H37.5c-4.9 0-8-5.3-5.5-9.5L51 11Z" fill="url(#v00EarlyBack)"/>
+      <path d="M35 12c2.8-4.7 9.6-4.7 12.4 0l21.6 37c2.8 4.8-.7 10.8-6.2 10.8H19.6c-5.5 0-9-6-6.2-10.8L35 12Z" fill="url(#v00EarlyFront)" stroke="rgba(255,255,255,.75)" stroke-width="1.5"/>
+      <rect x="38.2" y="27" width="6" height="17" rx="3" fill="#fff"/>
+      <circle cx="41.2" cy="50.5" r="3.4" fill="#fff"/>
+    </svg>`;
     const advice = [
       ["暂停有氧运动", "存在上述指征时开展运动可能增加心血管事件风险，请先安心静养，勿强行运动。"],
-      ["遵医嘱与复查", "如需开展散步或调整康复运动方案，请先咨询主治医生或康复师进行专业评估。"],
-      ["日常服药与监测照常", "服药、测血压及作息等其他健康计划不受影响，可继续按时打卡记录。"],
+      ["遵医嘱与复查", "如需开展散步或调整康复运动方案，请先咨询主治医生或康复师进行专业评估"],
+      ["日常服药与监测照常", "服药、测血压及作息等其他健康计划不受影响，可继续按时打卡记录"],
     ];
     return `
-      <div class="contra-wrap">
-        <div class="contra-scroll">
-          <div class="contra-hero">
-            <div class="contra-badge">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
-            </div>
-            <h2 class="contra-title">检测到绝对运动禁忌症</h2>
-            <p class="contra-sub">${subtitle}</p>
+      <div class="page v00-fit-early-page">
+        <div class="v00-fit-early-nav">${navBar(v00Back("later"), "提前终止")}</div>
+        <div class="scroll px20 grow" style="padding-top:8px;padding-bottom:16px">
+          <div class="v00-fit-early-hero">
+            ${earlyTriSVG}
+            <h2 class="v00-fit-early-title">体测提前终止，暂不生成运动计划</h2>
+            <p class="v00-fit-early-sub">您已在测试过程中提前终止运动，未能完成完整 3 分钟评估。为保障安全，本次暂不生成运动计划</p>
           </div>
-          <div class="contra-card red">
-            <div class="contra-card-head">
-              <span>命中的禁忌指征</span>
-              <span class="contra-count">共 ${safeHits.length} 项</span>
-            </div>
-            <div class="contra-tags">
-              ${safeHits.map((h) => `<span class="contra-tag"><span class="contra-tag-dot"></span>${esc(h)}</span>`).join("")}
-            </div>
+          <div class="v00-fit-metrics peach">
+            <div class="v00-fit-metric"><span>实际步行时间</span><div><b>${durNum}</b><small>${durUnit}</small></div></div>
+            <div class="v00-fit-metric"><span>步行距离</span><div><b>${dist}</b><small>m</small></div></div>
+            <div class="v00-fit-metric"><span>平均步频</span><div><b>${cad}</b><small>步/分</small></div></div>
           </div>
-          <div class="contra-card amber">
-            <div class="contra-card-head"><span>安全建议与说明</span></div>
-            <div class="contra-advice-list">
+          <div class="v00-fit-adv-block">
+            <div class="v00-fit-sec-heading">安全建议与说明</div>
+            <div class="v00-fit-adv-list">
               ${advice.map((a, idx) => `
-                <div class="contra-advice-row">
-                  <div class="contra-advice-ico">${idx + 1}</div>
+                <div class="v00-fit-adv-row">
+                  <span class="v00-fit-num">${idx + 1}</span>
                   <div>
-                    <div class="contra-advice-title">${a[0]}</div>
-                    <div class="contra-advice-desc">${a[1]}</div>
+                    <div class="v00-fit-adv-t">${a[0]}</div>
+                    <div class="v00-fit-adv-d">${a[1]}</div>
                   </div>
                 </div>`).join("")}
             </div>
           </div>
         </div>
-        <div class="contra-foot">
-          <button class="cta contra-btn" data-act="${primaryAct}" type="button">${btnTitle}</button>
-          ${showDemoToggle ? `<label class="flex gap8 t-amber s13 pointer"><input type="checkbox" ${S.contra ? "checked" : ""} data-act="contra" /> 演示：模拟命中绝对禁忌症</label>` : ""}
+        <div class="v00-fit-foot">
+          <button class="v00-fit-btn-orange" data-act="later" type="button">我知道了，暂不生成</button>
         </div>
+      </div>`;
+  }
+  function renderContraView({ context = "plan", personName = "", hits = [], primaryAct = "later", showDemoToggle = false, standalone = false } = {}) {
+    const safeHits = hits && hits.length ? hits : ["三度房室传导阻滞或以上", "活动性心肌炎、心包炎、心内膜炎", "起搏器手术"];
+    const subtitle = context === "proxy"
+      ? `依据已上传的病历资料，${esc(personName || "家属")}存在不适合开展有氧运动的医学指征，暂不建议进行运动`
+      : "依据已上传的病历资料，当前存在不适合开展有氧运动的医学指征，暂不建议进行运动";
+    const contraArtSVG = `<svg class="v00-fit-contra-art" viewBox="0 0 132 132" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="v00RedTriGrad" x1="42" y1="30" x2="88" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#FF5F5A"/><stop offset="1" stop-color="#DC2626"/></linearGradient>
+      </defs>
+      <path d="M66 10L116 26v40c0 30-21 50-50 58-29-8-50-28-50-58V26L66 10Z" fill="rgba(255,255,255,.55)" stroke="rgba(255,255,255,.85)" stroke-width="2"/>
+      <path d="M66 22L104 34v31c0 23-16 39-38 46-22-7-38-23-38-46V34L66 22Z" fill="rgba(255,255,255,.72)"/>
+      <path d="M61 41c2.2-3.8 7.8-3.8 10 0l22 37c2.2 3.8-.5 8.5-5 8.5H44c-4.5 0-7.2-4.7-5-8.5l22-37Z" fill="url(#v00RedTriGrad)"/>
+      <rect x="63.5" y="54" width="5" height="16" rx="2.5" fill="#fff"/>
+      <circle cx="66" cy="76.5" r="3" fill="#fff"/>
+    </svg>`;
+    const shieldRedSVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="#DC2626" aria-hidden="true"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>`;
+    const advice = [
+      ["暂停有氧运动", "存在上述指征时开展运动可能增加心血管事件风险，请先安心静养，勿强行运动。"],
+      ["遵医嘱与复查", "如需开展散步或调整康复运动方案，请先咨询主治医生或康复师进行专业评估"],
+      ["日常服药与监测照常", "服药、测血压及作息等其他健康计划不受影响，可继续按时打卡记录"],
+    ];
+    const body = `
+      <div class="v00-fit-contra-wrap">
+        <div class="scroll grow" style="padding:0 16px 14px">
+          <div class="v00-fit-contra-hero">${contraArtSVG}</div>
+          <div class="v00-fit-contra-headcard">
+            <h2>检测到绝对运动禁忌症</h2>
+            <p>${subtitle}</p>
+          </div>
+          <div class="v00-fit-contra-card">
+            <div class="v00-fit-hit-head">${shieldRedSVG}<span>命中的禁忌指征</span></div>
+            <div class="v00-fit-hit-list">
+              ${safeHits.map((h) => `<div class="v00-fit-hit-row"><span class="v00-fit-hit-dot"></span><span>${esc(h)}</span></div>`).join("")}
+            </div>
+            <div class="v00-fit-sec-heading" style="margin-top:16px">安全建议与说明</div>
+            <div class="v00-fit-adv-list">
+              ${advice.map((a, idx) => `
+                <div class="v00-fit-adv-row">
+                  <span class="v00-fit-num">${idx + 1}</span>
+                  <div>
+                    <div class="v00-fit-adv-t">${a[0]}</div>
+                    <div class="v00-fit-adv-d">${a[1]}</div>
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="v00-fit-foot">
+          <button class="v00-fit-btn-red" data-act="${primaryAct}" type="button">我知道了，暂不运动</button>
+        </div>
+      </div>`;
+    if (!standalone) return body;
+    return `
+      <div class="page v00-fit-contra-page">
+        <div class="v00-fit-topbar">
+          <button class="v00-fit-back" data-act="${primaryAct}" type="button" aria-label="返回">${I.chevL}</button>
+          ${showDemoToggle ? `<button class="v00-fit-demo-pill on" data-act="contra" type="button">退出禁忌症演示</button>` : ""}
+        </div>
+        ${body}
       </div>`;
   }
   /// 依据里的诊断原文：取第一枚含「高血压」的标签
@@ -16610,7 +16609,7 @@
         S.testElapsed = 0;
         S.testRunning = false;
         go("body-test", "replace");
-        openOverlay("test-guide", { m: S.testMode || "walking" });
+        openOverlay("testGuide");
       },
       setFeeling() {
         S.feeling = el.dataset.v;
@@ -18320,48 +18319,69 @@
       </div>`;
     },
 
-    "exercise-risk": () => S.contra ? `
-      <div class="page">
-        ${navBar(`<button class="nav-text" data-act="later" type="button">稍后</button>`, "体能测试前安全确认")}
-        ${renderContraView({ context: "plan", hits: ["三度房室传导阻滞或以上", "活动性心肌炎、心包炎、心内膜炎", "NYHA心功能Ⅲ级及以上", "起搏器手术"], primaryAct: "later", showDemoToggle: true })}
-      </div>` : `
-      <div class="page">
-        ${navBar(`<button class="nav-text" data-act="later" type="button">稍后</button>`, "体能测试前安全确认")}
-        <div class="scroll px24" style="padding-top:10px;padding-bottom:12px">
-          <p class="s13 t-sec" style="line-height:1.55">本功能仅适用于病情稳定、经医生确认可进行相应居家体能测试的患者。系统无法识别全部运动禁忌，测试结果不能替代医生评估，也不能证明运动没有风险。</p>
-          <div class="safety-card mt12">
-            <div class="s14 fb t">如有以下任一情况，请勿自行测试，应先咨询医生：</div>
-            <div class="safety-list">
+    "exercise-risk": () => {
+      if (S.contra) {
+        return renderContraView({
+          context: "plan",
+          hits: ["三度房室传导阻滞或以上", "活动性心肌炎、心包炎、心内膜炎", "起搏器手术"],
+          primaryAct: "later",
+          showDemoToggle: true,
+          standalone: true,
+        });
+      }
+      const shieldBlueSVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="#1668F7" aria-hidden="true"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>`;
+      const heroShieldSVG = `<svg class="v00-fit-safe-art" viewBox="0 0 132 132" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="v00WalkerGrad" x1="48" y1="20" x2="88" y2="118" gradientUnits="userSpaceOnUse"><stop stop-color="#D8E5FB"/><stop offset="1" stop-color="#8FAFE7"/></linearGradient>
+        </defs>
+        <path d="M66 10L116 26v40c0 30-21 50-50 58-29-8-50-28-50-58V26L66 10Z" fill="rgba(255,255,255,.45)" stroke="rgba(255,255,255,.78)" stroke-width="2"/>
+        <path d="M66 20L106 33v33c0 24-17 40-40 47-23-7-40-23-40-47V33L66 20Z" fill="rgba(255,255,255,.42)"/>
+        <circle cx="67" cy="27" r="9" fill="url(#v00WalkerGrad)"/>
+        <path d="M64 38c6 0 10 4 10 11v19l11 22-7 3-10-19-8 23-7-2 8-30-8-4-7 13-6-3 9-19c2-5 7-14 15-14Z" fill="url(#v00WalkerGrad)"/>
+        <path d="M71 45l14 12-4 5-12-9" fill="url(#v00WalkerGrad)"/>
+      </svg>`;
+      return `
+      <div class="page v00-fit-safe-page">
+        <div class="v00-fit-topbar">
+          <button class="v00-fit-back" data-act="later" type="button" aria-label="返回">${I.chevL}</button>
+          <button class="v00-fit-demo-pill" data-act="contra" type="button">模拟禁忌症</button>
+        </div>
+        <div class="scroll px16 grow" style="padding-bottom:10px">
+          <div class="v00-fit-safe-hero">
+            <div class="v00-fit-safe-hero-l">
+              <div class="v00-fit-safe-title">体能测试前 <span>安全确认</span></div>
+              <p class="v00-fit-safe-sub">本功能仅适用于病情稳定、经医生确认可进行相应居家体能测试的患者。系统无法识别全部运动禁忌，测试结果不能替代医生评估，也不能证明运动没有风险。</p>
+            </div>
+            ${heroShieldSVG}
+          </div>
+          <div class="v00-fit-safe-card">
+            <div class="v00-fit-safe-lead">${shieldBlueSVG}<span>如有以下任一情况，请勿自行测试，应先咨询医生：</span></div>
+            <div class="v00-fit-safe-list">
               ${[
                 "近期新发或加重的胸痛、胸闷、休息时气促、夜间憋醒、明显水肿、心慌、头晕或晕厥。",
                 "已知严重心律失常、较重心衰、活动性心肌炎 / 心包炎 / 心内膜炎、严重心脏瓣膜病、主动脉夹层或近期血栓 / 肺栓塞，且尚未获得本次测试许可。",
                 "近期住院或接受心脏手术、器械植入，尚未获得本次测试许可；或医生要求限制、暂停运动。",
                 "当日血压或血糖异常、发热感染，或无法安全独立行走、坐下和站起。",
-              ].map((txt) => `
-                <div class="safety-item">
-                  <span class="safety-dot"></span>
+              ].map((txt, idx) => `
+                <div class="v00-fit-safe-row">
+                  <span class="v00-fit-num">${idx + 1}</span>
                   <span>${txt}</span>
                 </div>`).join("")}
             </div>
-            <div class="safety-divider"></div>
-            <p class="s13 t-sec" style="line-height:1.55">
-              <strong class="t">如不清楚自身情况或是否获得测试许可，请暂不测试，先咨询医生。</strong>测试中出现胸痛、明显气促、头晕、心慌或站立不稳，请立即停止；出现疑似心梗、严重呼吸困难或晕厥时，立即拨打120并联系身边照护者。
-            </p>
+            <div class="v00-fit-safe-div"></div>
+            <p class="v00-fit-safe-warn"><b>如不清楚自身情况或是否获得测试许可，请暂不测试，先咨询医生。</b>测试中出现胸痛、明显气促、头晕、心慌或站立不稳，请立即停止；出现疑似心梗、严重呼吸困难或晕厥时，立即拨打120并联系身边照护者。</p>
           </div>
-          <div class="mt16">
-            <div class="s15 fb t mb8">使用确认</div>
-            <button class="safety-confirm-box${S.safetyConfirmed ? " on" : ""}" data-act="toggleSafetyConfirm" type="button">
-              <span class="safety-check">${S.safetyConfirmed ? "✓" : ""}</span>
-              <span class="s13 t" style="line-height:1.5">我确认已获得医生对本次测试的许可，且目前无上述不适或未评估情况；我理解功能局限，并会在出现不适时立即停止。</span>
-            </button>
-          </div>
+          <button class="v00-fit-agree${S.safetyConfirmed ? " on" : ""}" data-act="toggleSafetyConfirm" type="button">
+            <span class="v00-fit-agree-dot">${S.safetyConfirmed ? "✓" : ""}</span>
+            <span>我确认已获得医生对本次测试的许可，且目前无上述不适或未评估情况；我理解功能局限，并会在出现不适时立即停止。</span>
+          </button>
         </div>
-        <div class="safety-foot">
+        <div class="v00-fit-safe-foot">
+          <button class="cta-ghost" data-act="later" type="button">暂不测试</button>
           <button class="cta" data-act="openGuide" data-m="walking" type="button" ${S.safetyConfirmed ? "" : "disabled"}>确认并继续</button>
-          <button class="cta-line" data-act="later" type="button">不符合或不清楚，暂不测试</button>
-          <label class="flex gap8 t-amber s12 pointer"><input type="checkbox" ${S.contra ? "checked" : ""} data-act="contra" /> 演示：模拟命中绝对禁忌症</label>
         </div>
-      </div>`,
+      </div>`;
+    },
 
     // 体测运行页：散步（原地踏步 3 分钟）/ 坐立（1 分钟）两套同构布局
     "body-test": () => {
@@ -18370,23 +18390,21 @@
       const target = sitStandTarget(58, S.gender);
       const reps = S.testReps;
       const reached = target > 0 && reps >= target;
-      // 节奏越界（例如刚从另一模式切过来）时回落到本模式默认值
       const cadence = S.testCadence >= p.min && S.testCadence <= p.max ? S.testCadence : p.start;
       const total = sit ? 60 : 180;
       const remaining = Math.max(0, total - S.testElapsed);
       const mmss = (s) => `${Math.floor(s / 60)}:${pad(s % 60)}`;
-      const warn = sit ? "如果您起坐时需要他人扶助，请勿独自进行评估" : "如果您因为任何原因不能独立行走，请勿进行评估";
       const demoRight = `<div class="flex gap4">
         <button class="cap" data-act="demoBodyTest" data-v="early" type="button" style="font-size:10.5px;padding:4px 7px;color:#c2410c;background:rgba(242,153,74,0.16)">提前停</button>
         <button class="cap" data-act="demoBodyTest" data-v="full" type="button" style="font-size:10.5px;padding:4px 7px">走满3分</button>
       </div>`;
       return `
-      <div class="page">
-        ${navBar(`<button class="nav-text" data-act="later" type="button">稍后</button>`, sit ? "坐立体测" : "体能测试", demoRight)}
-        <div class="px16 grow col" style="padding-top:10px;padding-bottom:30px">
-          <div class="v00-btest-warn">${I.warn}<span>测试过程有任何不适，请立即停止</span></div>
+      <div class="page v00-fit-test-page">
+        <div class="v00-clean-nav">${navBar(v00Back("later"), sit ? "坐立体测" : "体能测试", demoRight)}</div>
+        <div class="v00-btest-warn full">${I.warn}<span>测试过程有任何不适，请立即停止</span></div>
+        <div class="px16 grow col" style="padding-top:12px;padding-bottom:28px">
           ${sit ? `
-            <div class="flex between mt16" style="align-items:baseline">
+            <div class="flex between mt12" style="align-items:baseline">
               <div class="s40 fh t mono">${reps}<span class="s15 fm t-sec"> 次</span></div>
               <div class="s24 fb t mono">${mmss(remaining)}</div>
             </div>
@@ -18409,14 +18427,13 @@
               </svg>
               <div class="s13 t-sec mt8">跟随动画起立 · 坐下</div>
             </div>` : `
-            <div class="v00-btest-card mt12">
-              <div class="s22 fb mono" style="color:#16A34A">${mmss(remaining)}</div>
+            <div class="v00-btest-card">
+              <div class="s18 fb mono" style="color:#16A34A">${mmss(remaining)}</div>
               <div class="v00-btest-bar"><i style="width:${Math.max(12, Math.round((S.testElapsed / total) * 100))}%"></i></div>
-              <div class="v00-btest-shoes">
+              <div class="v00-btest-shoes${S.testRunning ? " running" : ""}" style="--step-dur:${(120 / cadence).toFixed(2)}s">
                 <img class="v00-btest-shoe left" src="${A.v00.sneaker}" alt="左脚" />
                 <img class="v00-btest-shoe right" src="${A.v00.sneaker}" alt="右脚" />
               </div>
-              <div class="s13 t-sec mono">已步行约 ${testDistance()} m · 目标 3 分钟</div>
             </div>`}
           <div class="grow"></div>
           <div class="v00-btest-cadence">
@@ -18427,14 +18444,14 @@
             <div class="ta-c">
               <div class="s13 fb" style="color:#111827">${sit ? "当前坐立节奏" : "当前踏步频率"}</div>
               <div class="s38 fh mono mt4" style="color:#111827">${cadence}</div>
-              <div class="s13 t-sec">${sit ? "次/分钟" : "步/分钟"}</div>
+              <div class="s12 t-sec">${sit ? "次/分钟" : "步/分钟"}</div>
             </div>
             <button class="v00-btest-step-btn ${cadence <= p.min ? "off" : ""}" data-act="cadenceDown" type="button">
               <span class="circ" style="transform:rotate(180deg)">${I.arrowU}</span>
               <span>${sit ? "放慢节奏" : "降低步频"}</span>
             </button>
           </div>
-          <button class="cta red mt14 hold-fill" data-hold="2000" data-act="finishTest" data-hold-hint="长按 2 秒停止测试" type="button"><i></i><span>长按 2 秒停止测试</span></button>
+          <button class="v00-fit-btn-red mt14 hold-fill" data-hold="2000" data-act="finishTest" data-hold-hint="长按2秒停止测试" type="button"><i></i><span>长按2秒停止测试</span></button>
         </div>
       </div>`;
     },
@@ -18443,22 +18460,32 @@
       const fid = S.feeling || "veryVeryLight";
       const rec = S.bodyTest || captureBodyTest();
       const sit = rec.kind === "sit";
-      const dur = testDurationLabel(rec.duration);
+      const dur = Number(rec.duration || 180);
+      const durNum = dur >= 60 ? (dur % 60 === 0 ? `${dur / 60}` : `${Math.floor(dur / 60)}:${pad(dur % 60)}`) : `${dur}`;
+      const durUnit = dur >= 60 ? "min" : "s";
+      const confettiSVG = `<svg class="v00-borg-confetti" viewBox="0 0 150 92" fill="none" aria-hidden="true">
+        <path d="M18 32c5-4 10-2 12 3" stroke="#FAD0C4" stroke-width="4" stroke-linecap="round"/>
+        <path d="M26 68c4-3 8-2 10 2" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M122 28c6-3 10 0 11 5" stroke="#BBF7D0" stroke-width="4" stroke-linecap="round"/>
+        <path d="M120 62l9 4" stroke="#FBCFE8" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="36" cy="18" r="3" fill="#BFDBFE"/>
+        <circle cx="114" cy="16" r="2.5" fill="#FDE68A"/>
+      </svg>`;
       return `
-      <div class="page">
-        ${navBar(v00Back("later"), "完成测试", "")}
-        <div class="scroll px16 grow" style="padding-top:4px;padding-bottom:24px">
+      <div class="page v00-fit-done-page">
+        <div class="v00-fit-early-nav">${navBar(v00Back("later"), "完成测试", "")}</div>
+        <div class="scroll px16 grow" style="padding-top:2px;padding-bottom:20px">
           <div class="v00-borg-hero">
-            <img src="${A.v00.trophy3d}" alt="" />
-            <h2 class="s22 fb mt8" style="color:#111827">“恭喜您完成测试”</h2>
+            <div class="v00-borg-trophy-wrap">${confettiSVG}<img src="${A.v00.trophy3d}" alt="" /></div>
+            <h2 class="s20 fb mt4" style="color:#111827">“恭喜您完成测试”</h2>
           </div>
           <div class="v00-sec-bar">测试结果</div>
-          <div class="v00-borg-res-box ${sit ? "sit" : ""}">
+          <div class="v00-fit-metrics blue${sit ? " sit" : ""}">
             ${sit
-              ? `<div><b>${dur}</b><span>测试时长</span></div><div><b>${rec.reps} 次</b><span>完成次数</span></div>`
-              : `<div><b>${dur}</b><span>实际步行时间</span></div><div><b>${rec.distance} m</b><span>步行距离</span></div><div><b>${rec.cadence} 步/分</b><span>平均步频</span></div>`}
+              ? `<div class="v00-fit-metric"><span>测试时长</span><div><b>${durNum}</b><small>${durUnit}</small></div></div><div class="v00-fit-metric"><span>完成次数</span><div><b>${rec.reps}</b><small>次</small></div></div>`
+              : `<div class="v00-fit-metric"><span>实际步行时间</span><div><b>${durNum}</b><small>${durUnit}</small></div></div><div class="v00-fit-metric"><span>步行距离</span><div><b>${rec.distance}</b><small>m</small></div></div><div class="v00-fit-metric"><span>平均步频</span><div><b>${rec.cadence}</b><small>步/分</small></div></div>`}
           </div>
-          <div class="v00-sec-bar">本次测试的感受 <span class="s12 t-sec" style="font-weight:500">(单选)</span></div>
+          <div class="v00-sec-bar">本次测试的感受</div>
           <div>
             ${FEELING_OPTIONS.map((o, idx) => {
               const on = fid === o.id;
@@ -25761,40 +25788,42 @@
           </div>
         </div>
       </div>`,
-    // 体测前指南弹窗（真机 BodyTestRunView overlayCard：320×360 白卡）
+    // 体测前指南弹窗（对齐「体能测试弹窗」设计稿）
     testGuide: () => {
       const sit = S.testMode === "sit";
-      const warn = sit ? "如果您起坐时需要他人扶助，请勿独自进行评估" : "如果您因为任何原因不能独立行走，请勿进行评估";
-      const guides = sit
-        ? ["坐在椅子中央，双脚平放地面，双手交叉抱胸", "以自己舒适的节奏反复起立-坐下，跟随动画", "座椅稳固靠墙防滑，感到不适请立即停止"]
-        : ["全程保持匀速原地踏步，跟随动画节奏", "感到胸闷、气促或头晕请立即停止", "在平整空旷处进行，注意脚下安全"];
+      const warn = sit ? "如果您起坐时需要他人扶助，请勿独自进行评估" : "如果您因为任何原因不行独立行走，\n请勿进行评估";
+      const guideItems = sit
+        ? [
+            "1.坐在椅子中央，双脚平放地面，双手交叉抱胸",
+            "2.感到<b>胸闷、气短</b>或<b>头晕</b>请立即停止",
+            "3.座椅稳固靠墙防滑，注意脚下安全",
+          ]
+        : [
+            "1.全程保持匀速原地踏步，跟随动画节奏",
+            "2.感到<b>胸闷、气短</b>或<b>头晕</b>请立即停止",
+            "3.在平整空旷处进行，注意脚下安全",
+          ];
       return `
       <div class="scrim center test-dim">
-        <div class="test-card" onclick="event.stopPropagation()">
-          <h3 class="s20 fb t ta-c">${sit ? "1 分钟坐立实验" : "原地踏步三分钟"}</h3>
-          <div class="col gap12 mt16">
-            <div class="flex gap10" style="align-items:flex-start">
-              ${I.warn.replace("<svg ", '<svg style="width:22px;height:22px;color:#F05A6E" ')}
-              <div class="s14 fsb" style="color:#F05A6E">${warn}</div>
+        <div class="v00-tguide-modal" onclick="event.stopPropagation()">
+          <div class="v00-tguide-head">${sit ? "1分钟坐立实验" : "原地踏步三分钟"}</div>
+          <div class="v00-tguide-body">
+            <div class="v00-tguide-warn">${esc(warn).replace("\n", "<br>")}</div>
+            <div class="v00-tguide-lines">
+              ${guideItems.map((html) => `<div class="v00-tguide-line">${html}</div>`).join("")}
             </div>
-            ${guides.map((g, i) => `
-              <div class="flex gap10" style="align-items:flex-start">
-                <span class="test-num">${i + 1}</span>
-                <div class="s14 fm" style="color:rgba(16,84,224,.82)">${g}</div>
-              </div>`).join("")}
+            <div class="v00-tguide-acts">
+              <button class="cta" data-act="beginCountdown" type="button">准备好了，立即开始</button>
+              <button class="v00-tguide-exit" data-act="exitTest" type="button">退出评估</button>
+            </div>
           </div>
-          <button class="cta mt20" data-act="beginCountdown" type="button">准备好了，立即开始</button>
-          <button class="cta-ghost mt10" style="background:transparent;color:var(--secondary)" data-act="exitTest" type="button">退出评估</button>
         </div>
       </div>`;
     },
-    // 3-2-1 倒计时（同一张白卡，148pt 大数字）
+    // 3-2-1 倒计时（深色半透遮罩中央纯白大数字）
     testCountdown: () => `
-      <div class="scrim center test-dim">
-        <div class="test-card ta-c" onclick="event.stopPropagation()">
-          <div class="count-num">${S.overlayData.n ?? 3}</div>
-          <button class="cta mt20" data-act="startTest" type="button">开始测试</button>
-        </div>
+      <div class="scrim center v00-tcount-scrim" data-act="startTest">
+        <div class="v00-tcount-num">${S.overlayData.n ?? 3}</div>
       </div>`,
     // 散步记录筛选：自然月双列滚轮（「选择日期」年/月滚轮面板）
     walkFilter: () => {
