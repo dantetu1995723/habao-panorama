@@ -24231,7 +24231,6 @@
             <div><div class="lbl">心率 (bpm)</div><div class="val ${done ? "" : "empty"}">${done ? (S.hr ?? 72) : "—"}</div></div>
           </div>` : "";
         const todayYmdView = toYMD(demoDate());
-        const viewDateTag = occYmd === todayYmdView ? "今天" : occYmd < todayYmdView ? "历史" : "未来";
         const viewDateTagCls = occYmd === todayYmdView ? "is-today" : occYmd < todayYmdView ? "is-past" : "is-future";
         const viewDateBannerHTML = `
           <div class="v00-view-date-banner ${viewDateTagCls}">
@@ -24241,7 +24240,6 @@
             </div>
             <div class="v00-vdb-right">
               <span class="v00-vdb-val">${esc(planDateLabel(occYmd, true))}</span>
-              <span class="v00-vdb-tag ${viewDateTagCls}">${viewDateTag}</span>
             </div>
           </div>`;
         const viewDateRows = !d.cycle

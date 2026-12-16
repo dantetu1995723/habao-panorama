@@ -2762,25 +2762,6 @@
 .v00-view-date-banner.is-past .v00-vdb-val {
   color: #4B5563;
 }
-.v00-vdb-tag {
-  font-size: calc(11px * var(--fs));
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  line-height: 1.4;
-}
-.v00-vdb-tag.is-today {
-  background: #1677FF;
-  color: #FFFFFF;
-}
-.v00-vdb-tag.is-future {
-  background: rgba(22, 119, 255, 0.14);
-  color: #1677FF;
-}
-.v00-vdb-tag.is-past {
-  background: rgba(107, 114, 128, 0.14);
-  color: #6B7280;
-}
 .v00-view-card {
   background: #FFFFFF;
   border-radius: 18px;
