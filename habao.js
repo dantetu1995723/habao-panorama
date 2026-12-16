@@ -4717,8 +4717,8 @@
     { id: "admissionRecord", t: "入院记录", req: false, hint: "对准入院记录，保持画面清晰" },
     { id: "labReport", t: "化验单", req: false, hint: "对准化验单，避免反光与遮挡" },
     { id: "ecg", t: "心电图", req: false, hint: "对准心电图，保持画面清晰" },
+    { id: "ct", t: "CT检查", req: false, hint: "对准CT检查报告，避免反光与遮挡" },
     { id: "ultrasound", t: "超声检查", req: false, hint: "对准超声报告，避免反光与遮挡" },
-    { id: "ct", t: "CT", req: false, hint: "对准CT报告，避免反光与遮挡" },
   ];
   function isVisitCapture() { return S.captureMode === "archive" && S.reportKind === "visit"; }
   /// 【V10.309】首次创建计划出院记录改成和普通一样，非必传可删除；全流程出院记录均非必传
@@ -9156,7 +9156,7 @@
     scrollResetOnce = false;
     const glow = ["confirm-plan", "confirm-exercise"].includes(S.screen);
     app().className = glow ? "glow-low" : "";
-    document.querySelector(".phone-screen").classList.toggle("dark-chrome", ["ocr-capture", "stamps", "hardware-scan"].includes(S.screen));
+    document.querySelector(".phone-screen").classList.toggle("dark-chrome", ["ocr-capture", "stamps", "hardware-scan"].includes(S.screen) && !(S.overlay === "catPick" && !isVisitCapture()));
     app().innerHTML = (screens[S.screen] || screens.home)();
     if (keepScroll) {
       const sc = app().querySelector(".scroll");
@@ -10361,6 +10361,9 @@
         if (S.overlay === "exercise" && S.pendingExerciseRemindContext) {
           completePendingExerciseRemindIfNeeded(false);
         }
+        S.managingDocCats = false;
+        S.addingCustomCat = false;
+        S.editingCustomCat = null;
         closeOverlay();
       },
       login() {
@@ -12578,6 +12581,7 @@
       addDocGroup() {
         S.catPickerMode = "newGroup";
         S.catPickerGroup = null;
+        S.managingDocCats = false;
         S.addingCustomCat = false;
         S.editingCustomCat = null;
         if (isVisitCapture()) {
@@ -12649,8 +12653,20 @@
         render();
         setTimeout(() => { document.getElementById("custom-cat-new-input")?.focus(); }, 20);
       },
+      openDocCatManage() {
+        S.addingCustomCat = false;
+        S.editingCustomCat = null;
+        S.managingDocCats = true;
+        render();
+      },
+      closeDocCatManage() {
+        S.addingCustomCat = false;
+        S.editingCustomCat = null;
+        S.managingDocCats = false;
+        render();
+      },
       confirmAddCustomCat() {
-        const raw = (document.getElementById("custom-cat-new-input")?.value || "").trim();
+        const raw = (document.getElementById("custom-cat-new-input")?.value || "").trim().slice(0, 12);
         S.addingCustomCat = false;
         if (!raw) { render(); return; }
         if (DOC_CATS.some((c) => c.t === raw)) {
@@ -12667,6 +12683,10 @@
         if (!S.pendingCats.includes(customKey)) {
           S.pendingCats = [...S.pendingCats, customKey];
         }
+        if (S.captureMode === "archive") {
+          ARCHIVE_DEMO.baseline.customCats = [...(S.sessionCustomCats || [])];
+          syncCurrentPersonArchiveSnapshot();
+        }
         render();
       },
       startRenameCustomCat() {
@@ -12679,7 +12699,7 @@
       },
       saveRenameCustomCat() {
         const oldName = S.editingCustomCat;
-        const newName = (document.getElementById("custom-cat-edit-input")?.value || "").trim();
+        const newName = (document.getElementById("custom-cat-edit-input")?.value || "").trim().slice(0, 12);
         S.editingCustomCat = null;
         if (!oldName || !newName || oldName === newName) { render(); return; }
         if (DOC_CATS.some((c) => c.t === newName)) {
@@ -12705,6 +12725,10 @@
         if (Array.isArray(S.pendingCats)) {
           S.pendingCats = S.pendingCats.map((k) => (k === oldKey ? newKey : k));
         }
+        if (S.captureMode === "archive") {
+          ARCHIVE_DEMO.baseline.customCats = [...(S.sessionCustomCats || [])];
+          syncCurrentPersonArchiveSnapshot();
+        }
         render();
       },
       cancelCustomCatInput() {
@@ -12720,6 +12744,10 @@
         S.docGroups = (S.docGroups || []).filter((g) => g.cat !== customKey && g.customTitle !== name);
         if (Array.isArray(S.pendingCats)) {
           S.pendingCats = S.pendingCats.filter((k) => k !== customKey);
+        }
+        if (S.captureMode === "archive") {
+          ARCHIVE_DEMO.baseline.customCats = [...(S.sessionCustomCats || [])];
+          syncCurrentPersonArchiveSnapshot();
         }
         render();
       },
@@ -12810,6 +12838,7 @@
             syncCurrentPersonArchiveSnapshot();
           }
         }
+        S.managingDocCats = false;
         closeOverlay();
       },
       selectDocGroup() {
@@ -25728,66 +25757,88 @@
       const multi = S.catPickerMode !== "change";
       const selectedCats = multi ? (S.pendingCats || []) : [S.pendingCat];
       const customCats = S.sessionCustomCats || [];
-      return `
-      <div class="scrim bottom" data-act="close">
-        <div class="sheet large" onclick="event.stopPropagation()">
-          <div class="grab"></div>
-          <div class="flex between" style="padding:0 2px 8px">
-            <button class="nav-text" data-act="close" type="button">取消</button>
-            <h3 class="s17" style="margin:0">${multi ? "选择类别（可多选）" : "选择类别"}</h3>
-            <button class="nav-text blue" data-act="confirmDocCat" type="button">确认</button>
+      const docIcoMap = {
+        dischargeRecord: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5Zm2 4h5v2H7V8Zm0 4h10v2H7v-2Zm0 4h7v2H7v-2Zm7-8h3v3h-3V8Z"/></svg>`,
+        surgeryRecord: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M20 4 8.5 15.5M14.5 14.5 20 20M8.5 8.5 12 12"/></svg>`,
+        admissionRecord: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5Zm2 4h5v2H7V8Zm0 4h10v2H7v-2Zm0 4h6v2H7v-2Zm8-8.2 1.8 1.8-2.6 2.6H12v-1.8l3-2.6Z"/></svg>`,
+        labReport: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6v2h-1v4.2l4.7 7.6A2.2 2.2 0 0 1 16.8 20H7.2a2.2 2.2 0 0 1-1.9-3.2L10 9.2V5H9V3Zm2.8 7.4L8.6 15.6h6.8l-3.6-5.2Z"/></svg>`,
+        ecg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6S4 15.4 4 9.5A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 20 9.5c0 5.9-8 11.1-8 11.1Z"/><path d="M6.8 11.5h2.4l1.3-2.5 2 4.8 1.5-2.3h2.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
+        ct: `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 12 7.5 6.5a7 7 0 0 1 9 0L12 12Zm0 0 4.5 5.5a7 7 0 0 1-9 0L12 12Z" fill="#fff" opacity=".88"/><circle cx="12" cy="12" r="2.1" fill="#1668F7"/></svg>`,
+        ultrasound: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4.5 16.5a6.5 6.5 0 0 1 0-9M7.5 14.5a3.8 3.8 0 0 1 0-5M19.5 16.5a6.5 6.5 0 0 0 0-9M16.5 14.5a3.8 3.8 0 0 0 0-5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>`,
+        custom: `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="2.6"/><circle cx="7.5" cy="15.5" r="2.6"/><circle cx="16.5" cy="15.5" r="2.6"/></svg>`,
+      };
+      const subSheetHTML = (S.addingCustomCat || S.editingCustomCat) ? (() => {
+        const isEdit = !!S.editingCustomCat;
+        const inpId = isEdit ? "custom-cat-edit-input" : "custom-cat-new-input";
+        const val = isEdit ? S.editingCustomCat : "";
+        return `
+        <div class="v00-doccat-subscrim" data-act="cancelCustomCatInput">
+          <div class="sheet v00-cat-sheet" onclick="event.stopPropagation()">
+            <div class="v00-cat-sheet-head">
+              <button class="v00-cat-sheet-btn cancel" data-act="cancelCustomCatInput" type="button">取消</button>
+              <div class="v00-cat-sheet-title">${isEdit ? "编辑类别" : "新建类别"}</div>
+              <button class="v00-cat-sheet-btn save" data-act="${isEdit ? "saveRenameCustomCat" : "confirmAddCustomCat"}" type="button">保存</button>
+            </div>
+            <div class="v00-cat-sheet-body">
+              <div class="v00-cat-sheet-lbl">类别名称</div>
+              <input class="v00-cat-sheet-inp" id="${inpId}" maxlength="12" placeholder="请输入类别名称" value="${esc(val)}" />
+            </div>
           </div>
-          <div class="cat-list">
-            ${DOC_CATS.map((c) => {
-              const lockedReq = multi && requiresDischargeCapture() && c.id === "dischargeRecord";
-              const on = lockedReq || selectedCats.includes(c.id);
-              return `
-              <button class="cat-row ${on ? "on" : ""}" data-act="pickDocCat" data-c="${c.id}" type="button">
-                <span class="cat-ico">${I.doc}</span>
-                <div class="grow ta-l" style="display:flex;flex-direction:column;gap:3px">
-                  <b>${c.t}</b>
-                  ${lockedReq ? `<span class="s12 fm" style="color:var(--blue);opacity:.85;line-height:1.2">首次创建计划必传</span>` : ""}
+        </div>`;
+      })() : "";
+
+      if (S.managingDocCats && multi) {
+        return `
+        <div class="v00-doccat-full is-manage" onclick="event.stopPropagation()">
+          <div class="v00-clean-nav">${navBar(v00Back("closeDocCatManage"), "管理类别")}</div>
+          <div class="v00-doccat-manage-body">
+            ${customCats.length ? customCats.map((name) => `
+              <div class="v00-doccat-mcard">
+                <span class="v00-doccat-ico">${docIcoMap.custom}</span>
+                <span class="v00-doccat-name">${esc(name)}</span>
+                <div class="v00-catm-acts">
+                  <button class="v00-catm-act edit" data-act="startRenameCustomCat" data-name="${esc(name)}" type="button">${I.pencil}<span>编辑</span></button>
+                  <button class="v00-catm-act del" data-act="delCustomCatInPicker" data-name="${esc(name)}" type="button">${I.trash}<span>删除</span></button>
                 </div>
-                ${on ? `<span class="cat-check">${I.check}</span>` : ""}
-              </button>`;
-            }).join("")}
-            ${multi ? customCats.map((name) => {
-              const key = `custom:${name}`;
-              const on = selectedCats.includes(key);
-              if (S.editingCustomCat === name) {
-                return `
-                <div class="cat-row" style="display:flex;align-items:center;gap:8px;background:#fff">
-                  <input id="custom-cat-edit-input" class="field" style="flex:1;height:38px;padding:0 12px;font-size:15px" value="${name}" placeholder="请输入类别名称" />
-                  <button class="cap" style="background:var(--blue);color:#fff;padding:6px 12px" data-act="saveRenameCustomCat" type="button">保存</button>
-                  <button class="cap" style="padding:6px 10px" data-act="cancelCustomCatInput" type="button">取消</button>
-                </div>`;
-              }
-              return `
-              <div class="cat-row ${on ? "on" : ""}" style="display:flex;align-items:center;gap:8px">
-                <button class="flex grow center" style="background:none;border:0;padding:0;gap:12px;text-align:left;color:inherit;font:inherit;cursor:pointer" data-act="pickDocCat" data-c="${key}" type="button">
-                  <span class="cat-ico">${I.doc}</span>
-                  <span class="grow ta-l"><b>${name}</b></span>
-                </button>
-                <button class="cap" style="padding:4px 10px;font-size:12px" data-act="startRenameCustomCat" data-name="${name}" type="button">改名</button>
-                <button class="cap red" style="padding:4px 10px;font-size:12px" data-act="delCustomCatInPicker" data-name="${name}" type="button">删除</button>
-                <button style="background:none;border:0;padding:2px;cursor:pointer" data-act="pickDocCat" data-c="${key}" type="button">
-                  ${on ? `<span class="cat-check">${I.check}</span>` : `<span style="display:inline-block;width:20px;height:20px;border-radius:50%;border:1.8px solid rgba(100,116,139,.35)"></span>`}
-                </button>
-              </div>`;
-            }).join("") : ""}
-            ${multi ? (S.addingCustomCat ? `
-              <div class="cat-row" style="display:flex;align-items:center;gap:8px;background:#fff">
-                <input id="custom-cat-new-input" class="field" style="flex:1;height:38px;padding:0 12px;font-size:15px" placeholder="输入自定义类别名称，如：病理报告" />
-                <button class="cap" style="background:var(--blue);color:#fff;padding:6px 12px" data-act="confirmAddCustomCat" type="button">添加</button>
-                <button class="cap" style="padding:6px 10px" data-act="cancelCustomCatInput" type="button">取消</button>
-              </div>
-            ` : `
-              <button class="cat-row" style="border:1.5px dashed rgba(16,84,224,.35);background:rgba(16,84,224,.05);color:var(--blue);justify-content:center;font-weight:700" data-act="startAddCustomCat" type="button">
-                <span>＋ 新增自定义类别</span>
-              </button>
-            `) : ""}
+              </div>`).join("") : `
+              <div class="white-island ta-c" style="padding:36px 20px">
+                <div class="s15 fb t">还没有自定义类别</div>
+                <div class="s13 t-sec mt6">返回上一页点击「+ 添加自定义类别」即可创建</div>
+              </div>`}
           </div>
+          ${subSheetHTML}
+        </div>`;
+      }
+
+      return `
+      <div class="v00-doccat-full" onclick="event.stopPropagation()">
+        <div class="v00-clean-nav">${navBar(v00Back("close"), "选择类别", multi ? `<button class="nav-text blue flex center gap4" data-act="openDocCatManage" type="button">${I.slider}<span>管理</span></button>` : "")}</div>
+        <div class="v00-doccat-list">
+          ${DOC_CATS.map((c) => {
+            const on = selectedCats.includes(c.id);
+            return `
+            <button class="v00-doccat-row ${on ? "on" : ""}" data-act="pickDocCat" data-c="${c.id}" type="button">
+              <span class="v00-doccat-ico">${docIcoMap[c.id] || docIcoMap.dischargeRecord}</span>
+              <span class="v00-doccat-name">${c.t}</span>
+              <span class="v00-doccat-chk">${on ? I.check : ""}</span>
+            </button>`;
+          }).join("")}
+          ${multi ? customCats.map((name) => {
+            const key = `custom:${name}`;
+            const on = selectedCats.includes(key);
+            return `
+            <button class="v00-doccat-row ${on ? "on" : ""}" data-act="pickDocCat" data-c="${esc(key)}" type="button">
+              <span class="v00-doccat-ico">${docIcoMap.custom}</span>
+              <span class="v00-doccat-name">${esc(name)}</span>
+              <span class="v00-doccat-chk">${on ? I.check : ""}</span>
+            </button>`;
+          }).join("") : ""}
+          ${multi ? `<button class="v00-doccat-add" data-act="startAddCustomCat" type="button">+ 添加自定义类别</button>` : ""}
         </div>
+        <div class="v00-doccat-foot">
+          <button class="cta" data-act="confirmDocCat" type="button">确认</button>
+        </div>
+        ${subSheetHTML}
       </div>`;
     },
     archivePick: () => `

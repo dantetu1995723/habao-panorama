@@ -6026,3 +6026,136 @@
   font-variant-numeric: tabular-nums;
   text-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
 }
+
+/* === 拍照选择类别 / 新建类别 / 管理类别（V0.0 对齐设计稿） === */
+.v00-doccat-full {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+.v00-doccat-full.is-manage {
+  background: #F6F7FB;
+}
+.v00-doccat-full .v00-clean-nav {
+  border-bottom: 1px solid #F1F5F9;
+}
+.v00-doccat-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: #FFFFFF;
+}
+.v00-doccat-row {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #F3F4F6;
+  background: #FFFFFF;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.v00-doccat-row:active {
+  background: #F8FAFC;
+}
+.v00-doccat-ico {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1668F7;
+  flex-shrink: 0;
+}
+.phone-screen .v00-doccat-ico svg {
+  width: 18px;
+  height: 18px;
+}
+.v00-doccat-name {
+  flex: 1;
+  min-width: 0;
+  font-size: calc(15px * var(--fs));
+  font-weight: 500;
+  color: #111827;
+}
+.v00-doccat-chk {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1.5px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.v00-doccat-row.on .v00-doccat-chk {
+  background: #1668F7;
+  border-color: #1668F7;
+}
+.phone-screen .v00-doccat-chk svg {
+  width: 12px;
+  height: 12px;
+}
+.v00-doccat-add {
+  width: 100%;
+  border: 0;
+  background: #FFFFFF;
+  padding: 16px 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: calc(14.5px * var(--fs));
+  font-weight: 500;
+  color: #1668F7;
+  cursor: pointer;
+}
+.v00-doccat-foot {
+  background: #FFFFFF;
+  padding: 12px 18px 28px;
+  flex-shrink: 0;
+}
+.v00-doccat-foot .cta {
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  font-size: calc(16px * var(--fs));
+}
+.v00-doccat-manage-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v00-doccat-mcard {
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 16px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+}
+.v00-doccat-subscrim {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  background: rgba(15, 23, 42, 0.48);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.v00-doccat-subscrim .v00-cat-sheet {
+  width: 100%;
+}
