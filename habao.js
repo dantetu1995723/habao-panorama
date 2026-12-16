@@ -5105,6 +5105,7 @@
       if (bondNeedsBindAck(b, nm)) {
         if (!focusOther) focusOther = bondOtherName(b, nm);
         b.acceptedPopupShown = true;
+        b.unacknowledgedBindFor = (b.unacknowledgedBindFor || []).filter((x) => x !== nm);
       }
     });
     S.bindAcceptedPopupPage = 0;
@@ -5155,14 +5156,14 @@
     if (idx === -1) return null;
     const b = S.careBonds[idx];
     if (b.status === "pending" && bondNeedsIncomingConfirm(b, nm)) {
+      const other = bondOtherName(b, nm);
+      const rel = bondRelationForViewer(b, nm);
       b.confirmed = true;
       b.status = "confirmed";
       b.hasUnreadAcceptReturn = false;
-      b.unacknowledgedBindFor = [];
-      b.acceptedPopupShown = true;
+      b.unacknowledgedBindFor = other ? [other] : [];
+      b.acceptedPopupShown = false;
       syncLegacyListsFromBonds();
-      const other = bondOtherName(b, nm);
-      const rel = bondRelationForViewer(b, nm);
       logFamilyCollaborateOp({
         entryId: b.id,
         actorName: nm,
@@ -5316,10 +5317,8 @@
     const nm = personName || S.currentPersonName || "李建国";
     return unacknowledgedBindOrUnbindBondsFor(nm).filter((b) => bondOtherName(b, nm) === actorName).length;
   }
-  function hasUnseenFamilyRedDotFor(personName) {
-    ensureCareGraph();
-    const nm = personName || S.currentPersonName || "李建国";
-    return unacknowledgedBindOrUnbindBondsFor(nm).length > 0;
+  function hasUnseenFamilyRedDotFor() {
+    return false;
   }
   function acknowledgeHomePopupProxyRequestsFor(personName) {
     ensureCareGraph();
@@ -7134,6 +7133,23 @@
         leftId: curBond.id,
         rightLabel: "去绑定",
         rightAct: "goFamilyManageFromBindPopup",
+        rightId: curBond.id,
+      });
+    }
+    const unshownAccepted = unshownAcceptedBindBondsFor(cur);
+    if (unshownAccepted.length > 0) {
+      const curBond = unshownAccepted[0];
+      const other = bondOtherName(curBond, cur);
+      return v00NoticeModalShell({
+        iconSVG: v00NoticeFamilySVG(),
+        halo: true,
+        title: "家属绑定成功",
+        bodyHTML: `<p class="v00-notice-line">${formatUnifiedEventHTML({ actor: other, targetName: cur, place: "家属管理", action: "同意了家属绑定" }, cur)}</p>`,
+        leftLabel: "取消",
+        leftAct: "dismissHomeAcceptedPopup",
+        leftId: curBond.id,
+        rightLabel: "去家属管理",
+        rightAct: "goFamilyManageFromAcceptedPopup",
         rightId: curBond.id,
       });
     }
@@ -14025,8 +14041,8 @@
         bond.confirmed = true;
         bond.status = "confirmed";
         bond.hasUnreadAcceptReturn = false;
-        bond.unacknowledgedBindFor = [];
-        bond.acceptedPopupShown = true;
+        bond.unacknowledgedBindFor = requester ? [requester] : [];
+        bond.acceptedPopupShown = false;
         syncLegacyListsFromBonds();
         if (!S.selectedProxyFamilyName || !confirmedFamilyBondsFor(viewer).some((b) => bondOtherName(b, viewer) === S.selectedProxyFamilyName)) {
           S.selectedProxyFamilyName = requester;
@@ -16988,7 +17004,6 @@
             <button class="v00-dbg-dot" data-act="openDebug" type="button" aria-label="开发菜单">${I.ellipsis}</button>
             <button class="v00-avatar-btn" data-go="profile" type="button" aria-label="个人中心">
               ${I.person}
-              ${hasUnseenFamilyRedDotFor(S.currentPersonName) ? `<span style="position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#FF4048;border:2px solid #fff"></span>` : ""}
             </button>
           </div>
         </div>
@@ -19480,7 +19495,7 @@
             </button>
             <button class="v00-prof-row" data-go="family" type="button">
               <span class="v00-prof-ico">${I.two}</span><h4>家属管理</h4>
-              <span class="v00-prof-tail">${pendingFamIn > 0 ? `<span class="v00-prof-dot"></span>` : ""}<span>已绑定${famCount}人</span>${I.chevR}</span>
+              <span class="v00-prof-tail"><span>已绑定${famCount}人</span>${I.chevR}</span>
             </button>
             <button class="v00-prof-row" data-go="notify" type="button">
               <span class="v00-prof-ico">${I.bell}</span><h4>打卡通知</h4>
