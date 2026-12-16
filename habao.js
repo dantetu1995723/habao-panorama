@@ -9717,29 +9717,22 @@
   function bindMonthWheel() {
     const box = document.getElementById("month-wheel-box");
     if (!box) return;
-    const ITEM_H = 42;
+    const ITEM_H = 44;
     const now = demoDate();
     const curYear = now.getFullYear();
     const curMonth = now.getMonth() + 1;
-    const preview = document.getElementById("wf-preview");
-    const yearCol = box.querySelector('.month-wheel-col[data-wheel="year"]');
-    const monthCol = box.querySelector('.month-wheel-col[data-wheel="month"]');
+    const yearCol = box.querySelector('.v00-wheel-col[data-wheel="year"]');
+    const monthCol = box.querySelector('.v00-wheel-col[data-wheel="month"]');
     if (!yearCol || !monthCol) return;
 
-    const updatePreview = () => {
-      if (preview && S.overlayData) {
-        preview.textContent = `已选：${S.overlayData.year}年${S.overlayData.month}月`;
-      }
-    };
-
     const syncColActive = (col, val) => {
-      col.querySelectorAll(".month-wheel-item").forEach((el) => {
+      col.querySelectorAll(".v00-wheel-item").forEach((el) => {
         el.classList.toggle("on", Number(el.dataset.val) === val);
       });
     };
 
     const attachItemClicks = (col, kind) => {
-      col.querySelectorAll(".month-wheel-item").forEach((item, idx) => {
+      col.querySelectorAll(".v00-wheel-item").forEach((item, idx) => {
         item.onclick = (e) => {
           e.stopPropagation();
           if (col._dragMoved) return;
@@ -9753,11 +9746,11 @@
       const maxM = yearVal === curYear ? curMonth : 12;
       const curM = Math.min(Math.max(Number(S.overlayData.month) || 1, 1), maxM);
       S.overlayData.month = curM;
-      const prevCount = monthCol.querySelectorAll(".month-wheel-item").length;
+      const prevCount = monthCol.querySelectorAll(".v00-wheel-item").length;
       if (prevCount !== maxM) {
         monthCol.innerHTML = Array.from({ length: maxM }, (_, i) => {
           const m = i + 1;
-          return `<div class="month-wheel-item${m === curM ? " on" : ""}" data-val="${m}">${m}月</div>`;
+          return `<div class="v00-wheel-item${m === curM ? " on" : ""}" data-val="${m}">${m}月</div>`;
         }).join("");
         attachItemClicks(monthCol, "month");
       }
@@ -9766,7 +9759,7 @@
     };
 
     const applyIndex = (col, kind, idx) => {
-      const items = col.querySelectorAll(".month-wheel-item");
+      const items = col.querySelectorAll(".v00-wheel-item");
       if (!items.length || !S.overlayData) return;
       const clamped = Math.min(Math.max(idx, 0), items.length - 1);
       const val = Number(items[clamped].dataset.val);
@@ -9776,11 +9769,10 @@
       if (kind === "year" && prev !== val) {
         rebuildMonths(val);
       }
-      updatePreview();
     };
 
     const setupCol = (col, kind) => {
-      const items = Array.from(col.querySelectorAll(".month-wheel-item"));
+      const items = Array.from(col.querySelectorAll(".v00-wheel-item"));
       const curVal = Number(S.overlayData?.[kind]);
       const initIdx = Math.max(0, items.findIndex((el) => Number(el.dataset.val) === curVal));
       col.scrollTop = initIdx * ITEM_H;
@@ -10517,11 +10509,11 @@
       walkResume() { go("walk-session", "cover"); },
       walkReturn() {
         openOverlay("confirm", {
-          title: "是否停止当前运动？",
-          body: "停止后将结束本次运动，可在运动页保存并打卡。",
+          warmModal: true,
+          title: "是否停止当前运动",
+          body: "停止后将结束本次运动，可在运动页保存并打卡",
           cancel: "继续运动",
           ok: "停止运动",
-          danger: true,
           action: "confirmWalkStop",
         });
       },
@@ -10592,10 +10584,19 @@
         render();
       },
       shareWalk() {
+        let durMin = el.dataset.dur ? Number(el.dataset.dur) : NaN;
+        if (Number.isNaN(durMin) && el.dataset.time) {
+          const m = String(el.dataset.time).match(/(\d{1,2}):(\d{2})\s*[–—~-]\s*(\d{1,2}):(\d{2})/);
+          if (m) {
+            const diff = (Number(m[3]) * 60 + Number(m[4])) - (Number(m[1]) * 60 + Number(m[2]));
+            durMin = diff > 0 ? diff : 12;
+          }
+        }
         openOverlay("walkPoster", {
-          km: el.dataset.km, steps: el.dataset.steps,
-          dur: el.dataset.time ? el.dataset.time.split("–")[1] : undefined,
-          path: el.dataset.path, date: "2026年9月11日",
+          km: el.dataset.km || "0.42",
+          steps: el.dataset.steps || "580",
+          durMin: Number.isFinite(durMin) && durMin > 0 ? durMin : 12,
+          path: el.dataset.path || 0,
         });
       },
       delWalk() {
@@ -10614,6 +10615,7 @@
           ? `删除后将同时删除 ${checkInTimeText} 打卡的运动计划「${linked.title}」，且不可恢复。`
           : `删除后将同时移除 ${checkInTimeText} 打卡的关联运动计划，且不可恢复。`;
         openOverlay("confirm", {
+          warmModal: true,
           title: "删除这条运动记录？",
           body,
           cancel: "取消",
@@ -10666,11 +10668,11 @@
       },
       walkDiscard() {
         openOverlay("confirm", {
+          warmModal: true,
           title: "不保存本次运动？",
           body: "本次散步数据将不会保存，也不会完成运动打卡。",
           cancel: "再想想",
-          ok: "确认不保存",
-          danger: true,
+          ok: "不保存",
           action: "confirmWalkDiscard",
         });
       },
@@ -18963,7 +18965,60 @@
         </div>`;
       }
       const linkedWalkTask = S.walkTaskId ? SEED.find((t) => String(t.id) === String(S.walkTaskId)) : null;
-      const finishPlanLabel = linkedWalkTask ? `关联：${esc(linkedWalkTask.title)}` : "将新建：自主散步";
+      if (S.walkSaved) {
+        const shareBoxIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5l-8.5 8.5"/><path d="M19 14v3.5a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2H10"/></svg>`;
+        const pinIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>`;
+        const stepsIco = `<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="9" cy="9" rx="2.4" ry="4"/><ellipse cx="15" cy="14" rx="2.4" ry="4"/></svg>`;
+        return `
+        <div class="page v00-wend-page">
+          <div class="v00-wend-map-wrap">
+            <img class="v00-walk-map-img" src="${A.v00.mapBg}" alt="散步地图" />
+            <div class="v00-wend-top-bar">
+              <button class="v00-wend-circle-btn" data-act="walkDiscard" type="button" aria-label="返回">${I.chevL}</button>
+              <button class="v00-wend-circle-btn" data-act="shareWalk" data-km="0.42" data-steps="580" data-dur="6" data-path="0" type="button" aria-label="分享">${shareBoxIco}</button>
+            </div>
+            <div class="v00-wend-pins">
+              <span class="v00-wend-pin end">终</span>
+              <span class="v00-wend-pin start">起</span>
+            </div>
+          </div>
+          <div class="v00-wend-sheet">
+            <div class="v00-wend-title">运动结束</div>
+            <div class="v00-wend-timeline">
+              <div>
+                <div class="lbl">开始时间</div>
+                <div class="hm">15:56</div>
+              </div>
+              <div class="v00-wend-line">
+                <span class="walk-ic">${I.walk}</span>
+                <i></i>
+              </div>
+              <div style="text-align:right">
+                <div class="lbl">结束时间</div>
+                <div class="hm">16:02</div>
+              </div>
+            </div>
+            <div class="v00-wend-grid3">
+              <div class="v00-wend-tile">
+                <div class="top"><span class="v00-wend-ico">${pinIco}</span><span>散步距离</span></div>
+                <div class="val">0.42<small>km</small></div>
+              </div>
+              <div class="v00-wend-tile">
+                <div class="top"><span class="v00-wend-ico">${stepsIco}</span><span>步数</span></div>
+                <div class="val">580<small>步</small></div>
+              </div>
+              <div class="v00-wend-tile">
+                <div class="top"><span class="v00-wend-ico">${I.clock}</span><span>用时</span></div>
+                <div class="val">6<small>min</small></div>
+              </div>
+            </div>
+            <div class="v00-dp-foot">
+              <button class="v00-dp-cancel" data-act="walkDiscard" type="button">不保存</button>
+              <button class="v00-dp-ok" data-act="walkSave" type="button">打卡并保存</button>
+            </div>
+          </div>
+        </div>`;
+      }
       return `
       <div class="page v00-walk-page">
         <div class="v00-walk-nav">
@@ -18973,30 +19028,13 @@
         </div>
         <div class="v00-walk-map-wrap">
           <img class="v00-walk-map-img" src="${A.v00.mapBg}" alt="散步地图" />
-          ${!S.walking && !S.walkSaved ? `
+          ${!S.walking ? `
             <div class="walk-contra-demo" style="top:12px">
               <span class="walk-contra-demo-lbl">演示禁忌症</span>
               <button class="walk-contra-opt ${!S.walkContraDemo ? "on" : ""}" data-act="setWalkContra" data-val="0" type="button">未命中</button>
               <button class="walk-contra-opt ${S.walkContraDemo ? "on hit" : ""}" data-act="setWalkContra" data-val="1" type="button">命中</button>
             </div>` : ""}
-          ${S.walkSaved ? `
-            <div class="walk-finish-card">
-              <div class="walk-finish-head">
-                <span class="walk-finish-title">${I.check}本次散步已结束</span>
-                <span class="walk-finish-plan">${finishPlanLabel}</span>
-              </div>
-              <div class="walk-finish-metrics">
-                <div class="walk-finish-metric"><div class="val">0.42<small>km</small></div><div class="lab">散步距离</div></div>
-                <div class="walk-finish-div"></div>
-                <div class="walk-finish-metric"><div class="val">580<small>步</small></div><div class="lab">步数</div></div>
-                <div class="walk-finish-div"></div>
-                <div class="walk-finish-metric"><div class="val">06:18</div><div class="lab">用时</div></div>
-              </div>
-              <div class="walk-finish-acts">
-                <button class="walk-finish-save" data-act="walkSave" type="button">${I.check}保存并打卡</button>
-                <button class="walk-finish-cancel" data-act="walkDiscard" type="button">${I.x}不保存</button>
-              </div>
-            </div>` : S.walking ? `
+          ${S.walking ? `
             <div class="walk-dock">
               <button class="walk-side" data-go="walk-records" type="button">${I.hist}<span>记录</span></button>
               <button class="walk-main ghost" data-act="walkResume" type="button">${I.chevL}返回运动</button>
@@ -19034,6 +19072,7 @@
       <div class="page v00-clean-page v00-wrec-page">
         <div class="v00-clean-nav">${navBar(v00Back("back"), "散步记录", `<button class="nav-text blue" data-act="openWalkFilter" type="button">选择时间</button>`)}</div>
         <div class="scroll px16" style="padding-top:8px;padding-bottom:28px">
+          ${f ? `<div class="v00-wrec-filter-bar"><span>已选时间：${f.year}年${f.month}月</span><button data-act="clearWalkFilter" type="button">清除</button></div>` : ""}
           ${days.length ? days.map((d) => {
             const parts = String(d.ymd || "").split("-");
             const dayLabel = parts.length === 3 ? `${Number(parts[0])}/${Number(parts[1])}/${Number(parts[2])}` : d.label;
@@ -23449,11 +23488,13 @@
           }).join("")}
         </div>
       </div>` : "";
+    const recenterIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>`;
     return `
       <div class="page v00-sess-page">
         <img class="v00-walk-map-img" src="${A.v00.mapBg}" alt="散步地图" />
         <div class="v00-sess-back">${v00Back("walkReturn")}</div>
         <div class="grow"></div>
+        ${S.paused ? `<button class="v00-sess-recenter" data-act="sessRecenter" type="button" aria-label="回正">${recenterIco}</button>` : ""}
         <div class="v00-sess-drawer">
           ${S.paused ? `
             <div class="v00-paused-title">运动已暂停</div>
@@ -23505,19 +23546,43 @@
     ] },
   ];
 
-  function walkRecordCard(item, ymd = "") {
-    const card = Array.isArray(item) ? item : item.card;
-    const recKey = Array.isArray(item) ? `${card[0]}|${card[2]}` : (item.key || `${card[0]}|${card[2]}`);
-    const taskId = Array.isArray(item) ? "" : (item.taskId || "");
-    const [km, steps, time, pathI] = card;
-    const timeText = String(time || "").replace(/\s*[–—-]\s*/g, "～");
+  function walkMapSVG(pathI = 0) {
     const mapRoutes = [
       { d: "M154 22 L154 128", s: [154, 124], e: [154, 24] },
       { d: "M108 118 L154 118 L154 44 L208 44", s: [108, 118], e: [208, 44] },
       { d: "M118 32 L154 32 L154 102 L198 102", s: [118, 32], e: [198, 102] },
       { d: "M138 124 L138 74 L176 74 L176 26", s: [138, 124], e: [176, 26] },
     ];
-    const mr = mapRoutes[(pathI || 0) % mapRoutes.length];
+    const mr = mapRoutes[(Number(pathI) || 0) % mapRoutes.length];
+    return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-label="散步路线">
+      <rect width="320" height="150" fill="#EEF1F6"/>
+      <path d="M22 18 H134 V134 H22 Z" rx="10" fill="#E6EBF2"/>
+      <path d="M174 16 H298 V64 H174 Z" fill="#E6EBF2"/>
+      <path d="M174 82 H246 V134 H174 Z" fill="#E6EBF2"/>
+      <path d="M262 82 H304 V134 H262 Z" fill="#E6EBF2"/>
+      <path d="M46 42 C58 26,96 28,108 50 C118 68,110 106,86 116 C56 126,34 102,42 74 Z" fill="#EEF1F6" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M0 74 H320 M154 0 V150 M16 14 V138 M254 0 V150 M0 16 H320 M174 128 H320" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M84 0 V150 M214 64 V150" fill="none" stroke="#FFFFFF" stroke-width="3.2"/>
+      <text x="94" y="42" font-size="8" fill="#9CA3AF">18栋</text>
+      <text x="94" y="92" font-size="8" fill="#9CA3AF">19栋</text>
+      <text x="94" y="132" font-size="8" fill="#9CA3AF">20栋</text>
+      <text x="218" y="38" font-size="8.5" fill="#9CA3AF">布鲁斯国际广场</text>
+      <text x="192" y="76.5" font-size="8.5" fill="#6B7280">益州东一路</text>
+      <text x="184" y="114" font-size="8" fill="#9CA3AF">20座</text>
+      <path d="${mr.d}" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${mr.s[0]}" cy="${mr.s[1]}" r="9.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="${mr.s[0]}" y="${mr.s[1]}" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">起</text>
+      <circle cx="${mr.e[0]}" cy="${mr.e[1]}" r="9.5" fill="#1677FF" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="${mr.e[0]}" y="${mr.e[1]}" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">终</text>
+    </svg>`;
+  }
+
+  function walkRecordCard(item, ymd = "") {
+    const card = Array.isArray(item) ? item : item.card;
+    const recKey = Array.isArray(item) ? `${card[0]}|${card[2]}` : (item.key || `${card[0]}|${card[2]}`);
+    const taskId = Array.isArray(item) ? "" : (item.taskId || "");
+    const [km, steps, time, pathI] = card;
+    const timeText = String(time || "").replace(/\s*[–—-]\s*/g, "～");
     const shareBoxIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5l-8.5 8.5"/><path d="M19 14v3.5a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2H10"/></svg>`;
     return `<div class="v00-wrec-card">
       <div class="v00-wrec-top">
@@ -23526,27 +23591,7 @@
         <div><div class="lbl">时间</div><div class="num">${timeText}</div></div>
       </div>
       <div class="v00-wrec-map">
-        <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-label="散步路线">
-          <rect width="320" height="150" fill="#EEF1F6"/>
-          <path d="M22 18 H134 V134 H22 Z" rx="10" fill="#E6EBF2"/>
-          <path d="M174 16 H298 V64 H174 Z" fill="#E6EBF2"/>
-          <path d="M174 82 H246 V134 H174 Z" fill="#E6EBF2"/>
-          <path d="M262 82 H304 V134 H262 Z" fill="#E6EBF2"/>
-          <path d="M46 42 C58 26,96 28,108 50 C118 68,110 106,86 116 C56 126,34 102,42 74 Z" fill="#EEF1F6" stroke="#FFFFFF" stroke-width="4"/>
-          <path d="M0 74 H320 M154 0 V150 M16 14 V138 M254 0 V150 M0 16 H320 M174 128 H320" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
-          <path d="M84 0 V150 M214 64 V150" fill="none" stroke="#FFFFFF" stroke-width="3.2"/>
-          <text x="94" y="42" font-size="8" fill="#9CA3AF">18栋</text>
-          <text x="94" y="92" font-size="8" fill="#9CA3AF">19栋</text>
-          <text x="94" y="132" font-size="8" fill="#9CA3AF">20栋</text>
-          <text x="218" y="38" font-size="8.5" fill="#9CA3AF">布鲁斯国际广场</text>
-          <text x="192" y="76.5" font-size="8.5" fill="#6B7280">益州东一路</text>
-          <text x="184" y="114" font-size="8" fill="#9CA3AF">20座</text>
-          <path d="${mr.d}" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="${mr.s[0]}" cy="${mr.s[1]}" r="9.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="${mr.s[0]}" y="${mr.s[1]}" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">起</text>
-          <circle cx="${mr.e[0]}" cy="${mr.e[1]}" r="9.5" fill="#1677FF" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="${mr.e[0]}" y="${mr.e[1]}" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">终</text>
-        </svg>
+        ${walkMapSVG(pathI)}
       </div>
       <div class="v00-wrec-actions">
         <button class="v00-wrec-act share" data-act="shareWalk" data-km="${km}" data-steps="${steps}" data-time="${time}" data-path="${pathI}" type="button">${shareBoxIco}<span>分享</span></button>
@@ -24580,14 +24625,10 @@
     },
     exercise: () => `
       <div class="scrim bottom" data-act="close">
-        <div class="sheet" style="min-height:400px" onclick="event.stopPropagation()">
-          <div class="grab"></div>
-          <div class="s18 fsb t ta-c" style="padding:6px 8px 8px">${esc(S.overlayData?.remindTitle || (SEED.find((t) => t.id === S.overlayData.id) || {}).title || "晨间散步")}</div>
-          <div class="col gap16" style="margin-top:12px;padding:16px 6px 24px">
-            <button class="ex-choice primary" data-act="exerciseGo" type="button"><span class="ico">${I.walk}</span>进入运动，开始散步</button>
-            <button class="ex-choice secondary" data-act="exerciseDone" type="button"><span class="ico">${I.check}</span>我已完成散步，直接打卡</button>
-            <button class="ex-choice secondary" data-act="close" type="button"><span class="ico">${I.x}</span>暂不打卡</button>
-          </div>
+        <div class="sheet v00-ex-choice-sheet" onclick="event.stopPropagation()">
+          <button class="v00-ex-choice primary" data-act="exerciseGo" type="button">进行运动，开始散步</button>
+          <button class="v00-ex-choice" data-act="exerciseDone" type="button">我已完成散步，直接打卡</button>
+          <button class="v00-ex-choice" data-act="close" type="button">暂不打卡</button>
         </div>
       </div>`,
     familyCheckin: () => {
@@ -24825,6 +24866,20 @@
         </div>
       </div>`,
     confirm: () => {
+      if (S.overlayData.warmModal) {
+        return `
+        <div class="scrim center" data-act="close">
+          <div class="v00-warm-modal" onclick="event.stopPropagation()">
+            <h3 class="v00-warm-title">${S.overlayData.title || "确认"}</h3>
+            <p class="v00-warm-body">${S.overlayData.body || ""}</p>
+            <div class="v00-warm-foot">
+              <button class="v00-warm-btn cancel" data-act="${S.overlayData.cancelAction || "close"}" type="button">${S.overlayData.cancel || "取消"}</button>
+              <span class="v00-warm-sep"></span>
+              <button class="v00-warm-btn ok" data-act="confirmOk" type="button">${S.overlayData.ok || "确定"}</button>
+            </div>
+          </div>
+        </div>`;
+      }
       return `
       <div class="scrim center" data-act="close">
         <div class="popup" onclick="event.stopPropagation()">
@@ -25610,7 +25665,7 @@
           <button class="cta mt20" data-act="startTest" type="button">开始测试</button>
         </div>
       </div>`,
-    // 散步记录筛选：自然月双列滚轮（真机 WalkRecordsView 贴底自然月滚轮面板）
+    // 散步记录筛选：自然月双列滚轮（「选择日期」年/月滚轮面板）
     walkFilter: () => {
       const now = demoDate();
       const curYear = now.getFullYear();
@@ -25625,60 +25680,56 @@
       const months = Array.from({ length: maxMonth }, (_, i) => i + 1);
       return `
       <div class="scrim bottom" data-act="close">
-        <div class="sheet" onclick="event.stopPropagation()">
-          <div class="grab"></div>
-          <div class="flex between" style="padding:2px 4px 12px">
-            <button class="nav-text" data-act="clearWalkFilter" type="button">清除筛选</button>
-            <h3 class="s17">筛选月份</h3>
-            <button class="nav-text" data-act="pickWalkMonth" type="button">完成</button>
-          </div>
-          <div class="month-wheel-box" id="month-wheel-box" data-no-drag-scroll="1">
-            <div class="month-wheel-band"></div>
-            <div class="month-wheel-cols">
-              <div class="month-wheel-col" data-wheel="year">
-                ${years.map((y) => `<div class="month-wheel-item${y === year ? " on" : ""}" data-val="${y}">${y}年</div>`).join("")}
+        <div class="sheet v00-dp-sheet" onclick="event.stopPropagation()">
+          <div class="v00-dp-title">选择日期</div>
+          <div class="v00-wheel-box" id="month-wheel-box" data-no-drag-scroll="1">
+            <div class="v00-wheel-band"></div>
+            <div class="v00-wheel-cols">
+              <div class="v00-wheel-col" data-wheel="year">
+                ${years.map((y) => `<div class="v00-wheel-item${y === year ? " on" : ""}" data-val="${y}">${y}年</div>`).join("")}
               </div>
-              <div class="month-wheel-col" data-wheel="month">
-                ${months.map((m) => `<div class="month-wheel-item${m === month ? " on" : ""}" data-val="${m}">${m}月</div>`).join("")}
+              <div class="v00-wheel-col" data-wheel="month">
+                ${months.map((m) => `<div class="v00-wheel-item${m === month ? " on" : ""}" data-val="${m}">${m}月</div>`).join("")}
               </div>
             </div>
           </div>
-          <p class="s13 t-sec ta-c mt12" id="wf-preview">已选：${year}年${month}月</p>
+          <div class="v00-dp-foot">
+            <button class="v00-dp-cancel" data-act="close" type="button">取消</button>
+            <button class="v00-dp-ok" data-act="pickWalkMonth" type="button">确定</button>
+          </div>
         </div>
       </div>`;
     },
-    // 散步路径海报（真机 WalkRecordsView / WalkView：图钉胶囊 + 完整日期 + 白卡路径 + 三栏读数）
+    // 散步打卡分享面板（对齐「散步打卡」设计图）
     walkPoster: () => {
       const d = S.overlayData || {};
-      const r = WALK_ROUTES[Number(d.path || 0) % 4];
-      const date = d.date || "2026年9月11日";
+      const km = d.km || "0.42";
+      const steps = d.steps || "580";
+      const durMin = d.durMin || 12;
+      const pinIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>`;
+      const stepsIco = `<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="9" cy="9" rx="2.4" ry="4"/><ellipse cx="15" cy="14" rx="2.4" ry="4"/></svg>`;
       return `
       <div class="scrim bottom" data-act="close">
-        <div class="sheet ta-c" onclick="event.stopPropagation()">
-          <div class="grab"></div>
-          <div class="poster-full">
-            <div class="poster-brand">
-              <div class="poster-head"><img src="${A.logo}" width="26" height="26" alt="" /><span>哈宝 · 康复打卡</span></div>
-              <span class="poster-badge">散步打卡</span>
+        <div class="sheet v00-wshare-sheet" onclick="event.stopPropagation()">
+          <div class="v00-wshare-title">${I.walk}<span>散步打卡</span></div>
+          <div class="v00-wrec-map" style="margin-top:0">${walkMapSVG(d.path || 0)}</div>
+          <div class="v00-wshare-rows">
+            <div class="v00-wshare-row">
+              <div class="l"><span class="v00-wshare-ico">${pinIco}</span><span>散步距离</span></div>
+              <div class="r"><b>${esc(String(km))}</b><small>km</small></div>
             </div>
-            <div class="poster-title">${date}</div>
-            <div class="poster-route" style="width:100%;margin-top:4px;background:#fff;box-shadow:0 8px 20px rgba(16,84,224,.08)">
-              <svg viewBox="0 0 100 88" preserveAspectRatio="xMidYMid meet">
-                <path d="${r.d}" fill="none" stroke="#1054E0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="${r.s[0]}" cy="${r.s[1]}" r="6" fill="#fff"/><circle cx="${r.s[0]}" cy="${r.s[1]}" r="4.5" fill="#1AA64A"/>
-                <circle cx="${r.e[0]}" cy="${r.e[1]}" r="6" fill="#fff"/><circle cx="${r.e[0]}" cy="${r.e[1]}" r="4.5" fill="#F0644A"/>
-              </svg>
+            <div class="v00-wshare-row">
+              <div class="l"><span class="v00-wshare-ico">${stepsIco}</span><span>步数</span></div>
+              <div class="r"><b>${esc(String(steps))}</b><small>步</small></div>
             </div>
-            <div class="poster-stats" style="width:100%;margin-top:4px">
-              <div><b>${d.km || "0.68"}</b><small>km 散步距离</small></div>
-              <div><b>${d.steps || "920"}</b><small>步数</small></div>
-              <div><b>${d.dur || "12:34"}</b><small>用时</small></div>
+            <div class="v00-wshare-row">
+              <div class="l"><span class="v00-wshare-ico">${I.clock}</span><span>用时</span></div>
+              <div class="r"><b>${esc(String(durMin))}</b><small>min</small></div>
             </div>
-            <div class="poster-foot-brand"><span></span><i>循光而行 · 一天一节律</i><span></span></div>
           </div>
-          <div class="flex center gap16">
-            ${[["微信", "demoShare", "#07C160"], ["小红书", "demoShare", "#FF2442"], ["保存图片", "savedAlbum", "#1054E0"], ["取消", "close", "#828EA5"]]
-              .map(([t, a, c]) => `<button class="share-ch" data-act="${a}" type="button" style="--ch:${c}"><i></i><span>${t}</span></button>`).join("")}
+          <div class="v00-dp-foot">
+            <button class="v00-dp-cancel" data-act="close" type="button">取消</button>
+            <button class="v00-dp-ok" data-act="savedAlbum" type="button">分享</button>
           </div>
         </div>
       </div>`;
