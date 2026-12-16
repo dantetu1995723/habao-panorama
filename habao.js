@@ -9531,7 +9531,12 @@
     box.querySelectorAll(".time-col").forEach((col) => {
       let y0 = null;
       let acc = 0;
-      col.onpointerdown = (e) => { y0 = e.clientY; acc = 0; col.setPointerCapture(e.pointerId); };
+      col.onpointerdown = (e) => {
+        if (e.target && e.target.closest("button")) return;
+        y0 = e.clientY;
+        acc = 0;
+        col.setPointerCapture(e.pointerId);
+      };
       col.onpointermove = (e) => {
         if (y0 == null) return;
         acc += e.clientY - y0;
@@ -9542,6 +9547,7 @@
         }
       };
       col.onpointerup = () => { y0 = null; };
+      col.onpointercancel = () => { y0 = null; };
     });
   }
 
