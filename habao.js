@@ -4060,6 +4060,7 @@
       { name: "王芳", gender: "女", age: 55, height: 162, weight: 58, phone: "139****2210", phoneRaw: "13900132210" },
       { name: "张桂兰", gender: "女", age: 56, height: 160, weight: 61, phone: "137****9021", phoneRaw: "13700139021" },
       { name: "李明", gender: "男", age: 30, height: 175, weight: 68, phone: "136****8899", phoneRaw: "13600138899" },
+      { name: "赵秀英", gender: "女", age: 52, height: 162, weight: 56, phone: "135****6677", phoneRaw: "13500136677" },
     ],
     careBonds: [
       { id: "b1", guardianName: "王芳", guardianPhone: "139****2210", guardianPhoneRaw: "13900132210", wardName: "李建国", wardPhone: "138****5678", wardPhoneRaw: "13800135678", relation: "配偶", confirmed: true, initiatedBy: "ward" },
@@ -4935,12 +4936,16 @@
         { name: "王芳", gender: "女", age: 55, height: 162, weight: 58, phone: "139****2210", phoneRaw: "13900132210" },
         { name: "张桂兰", gender: "女", age: 78, height: 158, weight: 56, phone: "137****9021", phoneRaw: "13700139021" },
         { name: "李明", gender: "男", age: 30, height: 175, weight: 68, phone: "136****8899", phoneRaw: "13600138899" },
+        { name: "赵秀英", gender: "女", age: 52, height: 162, weight: 56, phone: "135****6677", phoneRaw: "13500136677" },
       ];
     } else {
       const retiredSet = new Set(["李浩然", "陈建华"]);
       S.demoPeople = S.demoPeople.filter((p) => !retiredSet.has(p.name));
       if (!S.demoPeople.some((p) => p.name === "李明")) {
         S.demoPeople.push({ name: "李明", gender: "男", age: 30, height: 175, weight: 68, phone: "136****8899", phoneRaw: "13600138899" });
+      }
+      if (!S.demoPeople.some((p) => p.name === "赵秀英")) {
+        S.demoPeople.push({ name: "赵秀英", gender: "女", age: 52, height: 162, weight: 56, phone: "135****6677", phoneRaw: "13500136677" });
       }
     }
     if (!S.careBonds) {
@@ -5159,12 +5164,13 @@
       const rel = bondRelationForViewer(b, nm);
       b.confirmed = true;
       b.status = "confirmed";
+      b.incomingPopupShown = true;
       b.hasUnreadAcceptReturn = false;
       b.unacknowledgedBindFor = other ? [other] : [];
       b.acceptedPopupShown = false;
       syncLegacyListsFromBonds();
       logFamilyCollaborateOp({
-        entryId: b.id,
+        entryId: `${b.id}_acc`,
         actorName: nm,
         targetName: other,
         action: "同意了家属绑定",
@@ -8605,6 +8611,7 @@
   }
   function go(id, how) {
     if (id === "health-record") { S.hrEditing = false; S.hrDraft = null; }
+    if (id === "family-add") { S.famDraftName = ""; S.famDraftPhone = ""; S.famRel = ""; }
     if (how === false || how === "jump") return jump(id);
     if (how == null || how === true) how = inferHow(S.screen, id);
     present(id, how);
@@ -14039,6 +14046,7 @@
         const rel = bondRelationForViewer(bond, viewer);
         bond.confirmed = true;
         bond.status = "confirmed";
+        bond.incomingPopupShown = true;
         bond.hasUnreadAcceptReturn = false;
         bond.unacknowledgedBindFor = requester ? [requester] : [];
         bond.acceptedPopupShown = false;
@@ -14047,7 +14055,7 @@
           S.selectedProxyFamilyName = requester;
         }
         logFamilyCollaborateOp({
-          entryId: bond.id,
+          entryId: `${bond.id}_acc`,
           actorName: viewer,
           targetName: requester,
           action: "同意了家属绑定",
@@ -14070,6 +14078,7 @@
         bond.incomingPopupShown = true;
         bond.hasUnreadAcceptReturn = false;
         syncLegacyListsFromBonds();
+        removeFamilyCollaborateOp(`${bond.id}_req`, requester, viewer);
         removeFamilyCollaborateOp(bond.id, requester, viewer);
         toast(`已拒绝${requester}的绑定申请`);
         render();
@@ -14209,6 +14218,8 @@
         if (bond.status !== "pending") { closeOverlay(); return; }
         const actor = S.currentPersonName || "李建国";
         const other = bondOtherName(bond, actor);
+        removeFamilyCollaborateOp(`${bond.id}_req`, actor, other);
+        removeFamilyCollaborateOp(bond.id, actor, other);
         S.careBonds.splice(bondIdx, 1);
         syncLegacyListsFromBonds();
         S.overlay = null;
@@ -15651,17 +15662,21 @@
         render();
         toast(`已绑定患者${name}，当前正在守护`);
       },
-      // 绑定校验：关系必填 / 手机号 11 位必填 / 不能绑自己 / 已绑定 / 最多 5 位 → 弹出「确认家属绑定」弹窗
+      // 绑定校验：关系必填 / 11 位规范手机号 / 匹配已注册哈宝账号 / 不能绑自己 / 查重 / 双方 5 人名额 → 弹出「确认家属绑定」弹窗
       bindFam() {
         ensureCareGraph();
         const phone = ($("input[name=fphone]")?.value ?? S.famDraftPhone ?? "").replace(/\D/g, "");
         const rel = S.famRel || "";
         const me = currentDemoPerson();
         if (!rel) { toast("请选择关系"); return; }
-        if (!phone || phone.length !== 11) { toast("请填写 11 位手机号"); return; }
+        if (!/^1[3-9]\d{9}$/.test(phone)) { toast("请输入正确的 11 位手机号"); return; }
         if (phone === me.phoneRaw) { toast("不能绑定自己的手机号"); return; }
         const matchedDemo = (S.demoPeople || []).find((p) => p.phoneRaw === phone);
-        const name = matchedDemo ? matchedDemo.name : `家属${phone.slice(-4)}`;
+        if (!matchedDemo) {
+          toast("该手机号尚未注册哈宝账号（可试：赵秀英 13500136677）");
+          return;
+        }
+        const name = matchedDemo.name;
 
         // 清理此前被拒绝或已解绑的同人记录
         S.careBonds = S.careBonds.filter((b) => !(
@@ -15686,7 +15701,7 @@
           toast("最多绑定 5 位家属");
           return;
         }
-        if (matchedDemo && occupiedFamilySlotsFor(matchedDemo.name) >= 5) {
+        if (occupiedFamilySlotsFor(matchedDemo.name) >= 5) {
           toast("对方已满 5 位家属");
           return;
         }
@@ -15709,13 +15724,12 @@
         const { phone, rel, name } = S.overlayData || {};
         if (!phone || !rel || !name) { closeOverlay(); return; }
         const me = currentDemoPerson();
-        const isNewlyCreated = !(S.demoPeople || []).some((p) => p.phoneRaw === phone || p.name === name);
-        const targetP = ensureDemoPersonExists(name, phone, rel === "配偶" && me.gender === "男" && name !== "陈建华" ? "女" : "男", 55);
-        // 新绑定的用户默认设为免费用户（未购买 VIP）
-        if (isNewlyCreated && targetP.name !== "李建国") {
-          S.vipByPerson[targetP.name] = false;
-        } else if (S.vipByPerson[targetP.name] === undefined && targetP.name !== "李建国") {
-          S.vipByPerson[targetP.name] = false;
+        const targetP = (S.demoPeople || []).find((p) => p.phoneRaw === phone || p.name === name);
+        if (!targetP) { closeOverlay(); toast("未找到该用户账号"); return; }
+        if (occupiedFamilySlotsFor(me.name) >= 5) {
+          closeOverlay();
+          toast("最多绑定 5 位家属");
+          return;
         }
         if (occupiedFamilySlotsFor(targetP.name) >= 5) {
           closeOverlay();
@@ -15750,7 +15764,7 @@
         S.overlay = null;
         syncLegacyListsFromBonds();
         logFamilyCollaborateOp({
-          entryId: newBondId,
+          entryId: `${newBondId}_req`,
           actorName: me.name,
           targetName: targetP.name,
           action: "发起了家属绑定",
@@ -19539,11 +19553,11 @@
           </div>
 
           <div class="v00-prof-group">
-            <button class="v00-prof-row" data-go="activity" type="button">
+            <button class="v00-prof-row" data-go="${isVip ? "activity" : "vip"}" type="button">
               <span class="v00-prof-ico">${I.sparkle}</span><h4>操作记录</h4>
               <span class="v00-prof-tail">${vipLockTail}${I.chevR}</span>
             </button>
-            <button class="v00-prof-row" data-go="family-add" type="button">
+            <button class="v00-prof-row" data-go="${isVip ? "family-add" : "vip"}" type="button">
               <span class="v00-prof-ico">${I.personPlus}</span><h4>添加家属</h4>
               <span class="v00-prof-tail">${vipLockTail}${I.chevR}</span>
             </button>
@@ -24616,6 +24630,8 @@
     debugMenu: () => `
       <div class="scrim dbg-scrim" data-act="close">
         <div class="dbg-menu" onclick="event.stopPropagation()">
+          <button class="dbg-row" data-act="openDemoPersonSheet" type="button">${I.two}<span>切换测试身份<em>${esc(S.currentPersonName || "李建国")}</em></span></button>
+          <div class="dbg-sep"></div>
           <button class="dbg-row" data-act="debugSeed" type="button">${I.spark}<span>生成 Demo</span></button>
           <button class="dbg-row danger" data-act="debugRegenerate" type="button">${I.undo}<span>重新生成</span></button>
           <button class="dbg-row" data-act="debugTestLogin" type="button">${I.person}<span>测试登录步骤</span></button>
@@ -25090,9 +25106,12 @@
               return `
                 <button type="button" data-act="switchDemoPerson" data-name="${esc(p.name)}" style="display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:16px;border:${isCur ? "1.5px solid var(--blue)" : "1px solid rgba(16,84,224,.10)"};background:#fff;box-shadow:0 3px 10px rgba(16,84,224,.05);cursor:pointer;text-align:left;font-family:inherit;width:100%">
                   <div style="width:44px;height:44px;border-radius:999px;background:${isCur ? "var(--blue)" : "rgba(16,84,224,.10)"};color:${isCur ? "#fff" : "var(--blue)"};font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${esc(p.name.slice(0, 1))}</div>
-                  <div style="min-width:0;flex:1;display:flex;align-items:center;gap:8px">
-                    <span class="s18 fb t">${esc(p.name)}</span>
-                    ${unread > 0 ? `<span style="padding:2px 8px;border-radius:999px;background:#EF4444;color:#fff;font-size:11px;font-weight:700">${unread} 条待处理</span>` : ""}
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <span class="s18 fb t">${esc(p.name)}</span>
+                      ${unread > 0 ? `<span style="padding:2px 8px;border-radius:999px;background:#EF4444;color:#fff;font-size:11px;font-weight:700">${unread} 条待处理</span>` : ""}
+                    </div>
+                    <div class="s12 t-sec" style="margin-top:3px;font-variant-numeric:tabular-nums">${esc(p.phoneRaw || "")} · ${personHasVip(p.name) ? "VIP" : "免费"}</div>
                   </div>
                   ${isCur ? `<span style="width:22px;height:22px;border-radius:999px;background:var(--blue);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">✓</span>` : `<span class="neutral-chev">${I.chevR}</span>`}
                 </button>`;
