@@ -26,6 +26,7 @@
       vipShield: "assets/v00/vip-shield.png?v=2",
       bannerPlan: "assets/v00/banner-plan.png",
       bannerBp: "assets/v00/banner-bp.png",
+      bpShareMonitor: "assets/v00/bp-share-monitor.png",
       emptyBox: "assets/v00/empty-box.png",
       artExercise: "assets/v00/card-art-exercise.png?v=2",
       artMedication: "assets/v00/card-art-medication.png?v=2",
@@ -16306,7 +16307,11 @@
       // V10.50：题号矩阵由贴底 sheet 改成全屏「答题进度」页（章节分卡 + 6 列圆号）
       openQGrid() { present("q-progress", "cover"); },
       qJump() { S.qIndex = +el.dataset.i; scrollResetOnce = true; back(); },
-      shareVitals() { openOverlay("reportPoster", { kind: "vitals" }); },
+      shareVitals() { openOverlay("reportPoster", { kind: "vitals", mode: "sheet" }); },
+      openBpSharePoster() {
+        S.overlayData = { ...(S.overlayData || {}), kind: "vitals", mode: "poster" };
+        render();
+      },
       shareAnalysis() { openOverlay("reportPoster", { kind: "report" }); },
       qFinish() {
         S.qDone = false;
@@ -24650,22 +24655,84 @@
     // 指标 / 分析分享海报（真机 RecordsView 与 FollowUpAnalysisView 的分享出口）
     reportPoster: () => {
       const kind = S.overlayData.kind || "vitals";
-      const avg = vitalsWeekAvg();
-      const week = vitalsWeekData();
-      const bodyHTML = kind === "vitals" ? `
-        <div class="poster-vitals-sum">
-          <div><small>平均血压</small><b>${week.length ? `${avg.sys}/${avg.dia}` : "—"} <i>mmHg</i></b></div>
-          <span class="v-div"></span>
-          <div><small>平均心率</small><b class="hr">${week.length ? avg.hr : "—"} <i>bpm</i></b></div>
-        </div>
-        <div class="poster-scroll-list">
-          ${week.length ? week.slice().reverse().map((d, i) => `
-            <div class="poster-v-row">
-              <span class="t-sec s12" style="min-width:44px;text-align:left">${i === 0 ? "今天" : i === 1 ? "昨天" : d.day}</span>
-              <span class="fb t s13">${d.sys}/${d.dia} <small class="t-sec">mmHg</small></span>
-              <span class="fb s13" style="color:#E84855;margin-left:auto">${d.hr} <small class="t-sec">bpm</small></span>
-            </div>`).join("") : `<div class="ta-c py12"><img src="${A.stamp.monitor}" width="68" alt="" /><div class="s13 t-sec mt6">这一段还没有测量记录</div></div>`}
-        </div>` : `
+      if (kind === "vitals") {
+        const mode = S.overlayData.mode || "sheet";
+        const avg = vitalsWeekAvg();
+        const week = vitalsWeekData();
+        const dates = vitalsWindowDates();
+        const userName = S.name || "张富贵";
+        const rowLabelFor = (d) => {
+          if (d.dayIdx === 6) return "今天";
+          if (d.dayIdx === 5) return "昨天";
+          const dt = dates[d.dayIdx];
+          return dt ? `${dt.getMonth() + 1}月${dt.getDate()}日` : d.day;
+        };
+        const rowsHTML = week.length
+          ? `<div class="v00-bpshare-rows">
+              ${week.slice().reverse().map((d) => `
+                <div class="v00-bpshare-row">
+                  <span class="dt">${esc(rowLabelFor(d))}</span>
+                  <span class="bp"><b>${d.sys}/${d.dia}</b> <small>mmHg</small></span>
+                  <span class="hr"><b>${d.hr}</b> <small>bpm</small></span>
+                </div>`).join("")}
+            </div>`
+          : `<div class="v00-bpshare-empty"><img src="${A.stamp.monitor}" width="54" alt="" /><span>这一段还没有测量记录</span></div>`;
+        const bpCardHTML = `
+          <div class="v00-bpshare-card${mode === "poster" ? " in-poster" : ""}">
+            <div class="v00-bpshare-hero">
+              <div class="v00-bpshare-hero-l">
+                <span class="v00-bpshare-pill"><img src="${A.v00.mascotHead}" alt="" /><span>哈宝健康卡</span></span>
+                <div class="v00-bpshare-user"><img class="v00-bpshare-avatar" src="${A.v00.avatar3d}" alt="${esc(userName)}" /><span>${esc(userName)}</span></div>
+                <div class="v00-bpshare-title">最近7天血压</div>
+              </div>
+              <img class="v00-bpshare-monitor" src="${A.v00.bpShareMonitor}" alt="血压计" />
+            </div>
+            <div class="v00-bpshare-motto"><span></span><i>循光而行 · 一天一节律</i><span></span></div>
+            <div class="v00-bpshare-kpis">
+              <div class="v00-bpshare-kpi">
+                <div class="v00-bpshare-kpi-lbl">平均血压</div>
+                <div class="v00-bpshare-kpi-val"><b>${week.length ? `${avg.sys}/${avg.dia}` : "—"}</b><small>mmHg</small></div>
+              </div>
+              <div class="v00-bpshare-kpi">
+                <div class="v00-bpshare-kpi-lbl">平均心率</div>
+                <div class="v00-bpshare-kpi-val"><b>${week.length ? avg.hr : "—"}</b><small>bpm</small></div>
+              </div>
+            </div>
+            <div class="v00-bpshare-sec-wrap"><span class="v00-bpshare-sec-tag">每日均值</span></div>
+            ${rowsHTML}
+          </div>`;
+
+        if (mode === "poster") {
+          return `
+          <div class="scrim center-scrim" data-act="close">
+            <div class="v00-bpshare-poster-wrap" onclick="event.stopPropagation()">
+              <div class="v00-bpshare-poster">
+                <div class="v00-bpshare-brand">
+                  <img src="${A.v00.appIconHi}" alt="" />
+                  <span>哈瑞特哈宝</span>
+                </div>
+                ${bpCardHTML}
+                <div class="v00-bpshare-join">加入哈宝，一起每日打卡</div>
+              </div>
+              <div class="stamp-share-channels">
+                ${[["微信", "demoShare", "#07C160"], ["小红书", "demoShare", "#FF2442"], ["保存图片", "savedAlbum", "#1054E0"], ["取消", "close", "#828EA5"]]
+                  .map(([t, a, c]) => `<button class="share-ch" data-act="${a}" type="button" style="--ch:${c}"><i></i><span>${t}</span></button>`).join("")}
+              </div>
+            </div>
+          </div>`;
+        }
+        return `
+        <div class="scrim bottom" data-act="close">
+          <div class="sheet v00-bpshare-sheet" onclick="event.stopPropagation()">
+            ${bpCardHTML}
+            <div class="v00-dp-foot">
+              <button class="v00-dp-cancel" data-act="close" type="button">取消</button>
+              <button class="v00-dp-ok" data-act="openBpSharePoster" type="button">分享</button>
+            </div>
+          </div>
+        </div>`;
+      }
+      const bodyHTML = `
         <div class="s12 t-sec" style="margin-top:-4px">AI 根据当前资料实时更新</div>
         <div class="poster-scroll-list">
           ${[
@@ -24685,9 +24752,9 @@
           <div class="poster-full">
             <div class="poster-brand">
               <div class="poster-head"><img src="${A.logo}" width="26" height="26" alt="" /><span>哈宝 · 康复打卡</span></div>
-              <span class="poster-badge">${kind === "vitals" ? "血压监测" : "身体报告"}</span>
+              <span class="poster-badge">身体报告</span>
             </div>
-            <div class="poster-title">${kind === "vitals" ? "最近7天血压" : "明细分析"}</div>
+            <div class="poster-title">明细分析</div>
             ${bodyHTML}
             <div class="poster-foot-brand"><span></span><i>循光而行 · 一天一节律</i><span></span></div>
           </div>
