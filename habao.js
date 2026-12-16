@@ -4154,7 +4154,7 @@
     // 开发菜单：首页方案序号（真机 TodayScheme，0-3；本原型只渲染方案一）
     scheme: 0,
     // 设计代际（真机 DesignGeneration）：日常预览默认 V0.1，主账号李建国已开通 VIP，新绑定用户与其余家属默认为免费用户；真机模拟（coldStart）回 V0.0。
-    gen: "0.1",
+    gen: "0.0",
     // VIP（真机 VIPStore）：按人物独立记录（vipByPerson），默认仅「李建国」为 VIP，新绑定用户默认均为免费用户（false）。
     vip: true,
     vipUntil: 1824681600000,
@@ -4909,11 +4909,6 @@
   function syncPersonVipState(personName) {
     const nm = (personName || S.currentPersonName || "李建国").trim();
     if (!S.vipByPerson) S.vipByPerson = { "李建国": true };
-    if (S.gen === "0.0") {
-      S.vip = false;
-      S.vipUntil = null;
-      return;
-    }
     const isVip = !!S.vipByPerson[nm];
     S.vip = isVip;
     if (isVip) {
@@ -13795,7 +13790,6 @@
         d.setFullYear(d.getFullYear() + 1);
         S.vip = true;
         S.vipUntil = d.getTime();
-        if (S.gen === "0.0") S.gen = "0.1";
         S.overlay = null;
         render();
         toast("已开通 VIP");
@@ -15237,17 +15231,12 @@
           toast(`已切至「${BLOCKS[b].title}」：${greeting(b)}`);
         }, 60);
       },
-      // 设计版本（真机 DesignGenerationStore.select）：V0.0 对应非 VIP 状态，V0.1 对应已开通 VIP 状态，方便直接对比 UI。
+      // 设计版本：全量统一为 V0.0（VIP 状态按当前人物独立开关预览）
       debugGen() {
-        S.gen = el.dataset.gen;
-        if (S.gen === "0.0") {
-          S.vip = false;
-          S.vipUntil = null;
-        } else {
-          syncPersonVipState(S.currentPersonName);
-        }
+        S.gen = "0.0";
+        syncPersonVipState(S.currentPersonName);
         closeOverlay();
-        toast(`设计版本 V${S.gen}｜${genIsV01() && S.vip ? "VIP 已开通状态" : "免费用户状态（点按购买横幅或加锁项进入 VIP 购买界面）"}`);
+        toast(`当前统一版本：V0.0｜${S.vip ? "VIP 已开通状态" : "免费用户状态"}`);
       },
       // 真机 V10.52 起调试菜单不再切方案（TodaySchemeFourView 只留文件、不再是首页），
       // 本原型的入口已撤，渲染与状态留档——要临时预览方案四，把开发菜单那两行加回来即可。
@@ -17152,7 +17141,7 @@
     return BP_HW_PRESETS[Math.abs(step) % BP_HW_PRESETS.length];
   }
   function isHwSyncEnabled() {
-    return S.gen !== "0.0" && !!S.vip;
+    return false;
   }
   function boundBPHardwareKinds() {
     if (!isHwSyncEnabled()) return [];
@@ -21943,7 +21932,7 @@
   function rxShort(title) { return String(title || "").replace(/^服用/, "").replace(/(肠溶片|缓释片|钙片)$/, ""); }
   function rxDayIndex(p, ymd) { return Math.round((parseYMD(ymd) - parseYMD(p.start)) / 86400000) + 1; }
   function rxEnsureVip() {
-    S.gen = "0.1";
+    S.gen = "0.0";
     if (S.vip) return;
     const d = new Date();
     d.setFullYear(d.getFullYear() + 1);
@@ -22867,10 +22856,10 @@
     if (!cat) return true;
     return S.notifySelf && !!S.cats[cat];
   }
-  /// V0.1 / V0.2 出现个人中心 VIP 与哈宝问诊的入口。除个人中心页外，其他地方交互恢复为与 V0.0 一致。
-  function genIsV01() { return S.gen === "0.1" || S.gen === "0.2"; }
-  function genIsV02() { return S.gen === "0.2"; }
-  function genHasVip() { return genIsV01() && !!S.vip; }
+  /// 统一版本 V0.0（含个人中心 VIP、添加家属、家属管理、操作记录等全部既有能力）。
+  function genIsV01() { return true; }
+  function genIsV02() { return false; }
+  function genHasVip() { return !!S.vip; }
   /// 守护人概念重构中：除个人中心页外，其他地方不启用守护人/家属交互分流与通知
   function genHasFamily() { return false; }
   function vipExpiryText() {
@@ -24695,11 +24684,10 @@
           <button class="dbg-row danger" data-act="debugRegenerate" type="button">${I.undo}<span>重新生成</span></button>
           <button class="dbg-row" data-act="debugTestLogin" type="button">${I.person}<span>测试登录步骤</span></button>
           <div class="dbg-sep"></div>
-          ${["0.0", "0.1"].map((v) => `
-            <button class="dbg-row" data-act="debugGen" data-gen="${v}" type="button">
-              ${S.gen === v ? I.check : `<span style="width:19px;height:19px;flex:0 0 19px"></span>`}
-              <span>设计版本 V${v}<em>${S.gen === v ? "当前" : ""}</em></span>
-            </button>`).join("")}
+          <button class="dbg-row" data-act="debugGen" data-gen="0.0" type="button">
+            ${I.check}
+            <span>设计版本 V0.0<em>当前</em></span>
+          </button>
           <div class="dbg-sep"></div>
           <div style="padding:8px 14px 4px;font-size:12px;font-weight:700;color:var(--text-sec)">时段副标题预览（拨盘联动）</div>
           ${BLOCKS.map((b) => `
