@@ -24231,15 +24231,13 @@
             <div><div class="lbl">心率 (bpm)</div><div class="val ${done ? "" : "empty"}">${done ? (S.hr ?? 72) : "—"}</div></div>
           </div>` : "";
         const todayYmdView = toYMD(demoDate());
-        const viewDateTagCls = occYmd === todayYmdView ? "is-today" : occYmd < todayYmdView ? "is-past" : "is-future";
+        const viewDatePastCls = occYmd < todayYmdView ? "is-past" : "";
         const viewDateBannerHTML = `
-          <div class="v00-view-date-banner ${viewDateTagCls}">
-            <div class="v00-vdb-left">
-              <span class="v00-vdb-ico">${I.cal}</span>
-              <span class="v00-vdb-lbl">查看日期</span>
-            </div>
-            <div class="v00-vdb-right">
-              <span class="v00-vdb-val">${esc(planDateLabel(occYmd, true))}</span>
+          <div class="v00-view-date-bar">
+            <div class="v00-view-date-pill ${viewDatePastCls}">
+              <span class="ico">${I.cal}</span>
+              <span class="lbl">查看日期</span>
+              <span class="val">${esc(planDateLabel(occYmd, true))}</span>
             </div>
           </div>`;
         const viewDateRows = !d.cycle
