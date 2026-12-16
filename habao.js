@@ -23956,49 +23956,52 @@
         ? `<span class="diff-badge routine-badge" style="margin-left:auto;${done ? `background:${accent.muted};color:${accent.fg}` : ""}">基础作息</span>`
         : "";
 
+      const catBtn = ({ selected, label, icon, act, extra = "", locked = false }) => {
+        const cls = `v00-cat-btn${selected ? " on" : ""}`;
+        const attr = locked || !act ? "disabled" : `data-act="${act}" ${extra}`;
+        return `<button class="${cls}" ${attr} type="button">${icon ? `${icon}` : ""}<span>${esc(label)}</span></button>`;
+      };
+
       const contentCard = `
-        <div class="v02-editor-card">
-          ${modHead(I.doc, mode !== "add" && rxOn() && S.rx && S.rx[t.id] ? `事项内容<span class="rx-chip" style="margin-left:8px">医嘱</span>` : "事项内容", routineBadgeHTML)}
-          <div class="sec-label" style="margin-top:0">事项名称</div>
+        <div class="v02-editor-card v00-ed-card">
+          ${isBaselineRoutineDetail ? `<span class="v00-ed-routine-tag">基础作息</span>` : ""}
+          <div class="v00-sched-sec-lbl" style="margin-top:0">事项名称</div>
           ${editable && !isBaselineRoutineDetail
-            ? `<input class="voice-box w100" name="taskTitle" style="color:${accent.fg};border:0;font-size:calc(16px * var(--fs));font-weight:600;min-height:${d.cat === "monitoring" && viewing ? "42px" : "46px"}" placeholder="填写事项名称" value="${String(d.title || "").replace(/"/g, "&quot;")}" />`
-            : `<div class="v02-ro-box" style="background:${accent.muted};color:${accent.fg};font-size:calc(16px * var(--fs));font-weight:600;min-height:${d.cat === "monitoring" && viewing ? "42px" : "46px"}">${esc(contentPrimary)}</div>`}
-          <div class="sec-label">补充备注</div>
+            ? `<input class="v00-ed-input" name="taskTitle" placeholder="填写事项名称" value="${String(d.title || "").replace(/"/g, "&quot;")}" />`
+            : `<div class="v00-ed-input is-ro">${esc(contentPrimary)}</div>`}
+          <div class="v00-sched-sec-lbl">补充备注</div>
           ${editable
-            ? `<textarea class="voice-box w100" name="taskNote" style="color:${accent.fg};border:0;resize:none;font-family:inherit;font-size:calc(16px * var(--fs));font-weight:600;min-height:${d.cat === "monitoring" && viewing ? "42px" : "46px"}" placeholder="补充说明，例如剂量 / 注意事项">${d.note || ""}</textarea>`
-            : `<div class="v02-ro-box note" style="background:${accent.muted};color:${trimmedNote ? accent.fg : "var(--secondary)"};opacity:${trimmedNote ? 1 : 0.78};font-size:calc(16px * var(--fs));font-weight:600;min-height:${d.cat === "monitoring" && viewing ? "42px" : "46px"}">${trimmedNote ? esc(trimmedNote) : "暂无补充备注"}</div>`}
+            ? `<textarea class="v00-ed-textarea" name="taskNote" placeholder="补充说明，例如剂量 / 注意事项">${esc(d.note || "")}</textarea>`
+            : `<div class="v00-ed-textarea is-ro">${trimmedNote ? esc(trimmedNote) : "暂无补充备注"}</div>`}
           ${vitalsHTML}
-          <div class="sec-label">事项分类</div>
+          <div class="v00-sched-sec-lbl">事项分类</div>
           ${isBaselineRoutineDetail
-            ? `<div class="grid3 tight">${visibleCatKeys.map((c) =>
-                chip({ selected: c === d.cat, label: CAT[c].chip, icon: CAT_ICON[c](), act: "", extra: `data-c="${c}"`, locked: true })).join("")}
+            ? `<div class="v00-cat-grid3">${visibleCatKeys.map((c) =>
+                catBtn({ selected: c === d.cat, label: CAT[c].chip, icon: CAT_ICON[c](), act: "", extra: `data-c="${c}"`, locked: true })).join("")}
                 ${!allowedCats ? (S.customCats || []).map((c) =>
-                  chip({ selected: d.cat === "custom" && d.customId === c.id, label: c.name, icon: I[UNIFIED_CUSTOM_ICON], act: "", extra: `data-id="${c.id}"`, locked: true })).join("") : ""}
+                  catBtn({ selected: d.cat === "custom" && d.customId === c.id, label: c.name, icon: I[UNIFIED_CUSTOM_ICON], act: "", extra: `data-id="${c.id}"`, locked: true })).join("") : ""}
               </div>`
             : (isCatLocked
               ? `<div class="v02-active-chip" style="background:${accent.muted};color:${accent.fg}">
                   <span style="display:inline-flex;opacity:.85">${catIcoHTML}</span>
                   <span style="font-size:calc(15px * var(--fs));font-weight:600">${esc(catLabel)}</span>
                 </div>`
-              : `<div class="grid3 tight">${visibleCatKeys.map((c) =>
-                  chip({ selected: c === d.cat, label: CAT[c].chip, icon: CAT_ICON[c](), act: "draftCat", extra: `data-c="${c}"` })).join("")}
+              : `<div class="v00-cat-grid3">${visibleCatKeys.map((c) =>
+                  catBtn({ selected: c === d.cat, label: CAT[c].chip, icon: CAT_ICON[c](), act: "draftCat", extra: `data-c="${c}"` })).join("")}
                   ${!allowedCats ? (S.customCats || []).map((c) =>
-                    chip({ selected: d.cat === "custom" && d.customId === c.id, label: c.name, icon: I[UNIFIED_CUSTOM_ICON], act: "pickCustomCat", extra: `data-id="${c.id}"` })).join("") : ""}
-                  ${!allowedCats ? chip({ selected: false, label: "自定义", icon: I.plus, act: "openCustomCat" }) : ""}
+                    catBtn({ selected: d.cat === "custom" && d.customId === c.id, label: c.name, icon: I[UNIFIED_CUSTOM_ICON], act: "pickCustomCat", extra: `data-id="${c.id}"` })).join("") : ""}
+                  ${!allowedCats ? catBtn({ selected: false, label: "自定义", icon: I.plus, act: "openCustomCat" }) : ""}
                 </div>`)}
         </div>`;
 
-      // 模块二：时刻与提醒（1:1 对称「提醒时间 & 打卡时间」+ 醒目「时间段」+「到点提醒」）
+      // 模块二：时刻与提醒（提醒时间行 + 3列时间段 + 到点推送通知）
       const periodChip = (b) => {
         const sel = b.id === d.block;
         const lkd = viewing || lockTime || isBaselineRoutineDetail;
-        const bg = sel ? accent.fg : lkd ? "rgba(130,142,165,.10)" : accent.muted;
-        const fg = sel ? "#fff" : lkd ? "rgba(130,142,165,.55)" : accent.fg;
-        const subFg = sel ? "rgba(255,255,255,.95)" : lkd ? "rgba(130,142,165,.50)" : accent.fg;
-        const dis = lkd && !sel;
-        return `<button class="v02-period-chip" style="background:${bg};color:${fg}" ${!dis && editable && !lockTime && !isBaselineRoutineDetail ? `data-act="draftBlock" data-b="${b.id}"` : "disabled"} type="button">
+        const canClick = editable && !lkd;
+        return `<button class="v00-period-btn${sel ? " on" : ""}" ${canClick ? `data-act="draftBlock" data-b="${b.id}"` : "disabled"} type="button">
           <span class="p-name">${b.title}</span>
-          <span class="p-range" style="color:${subFg};opacity:${sel ? 1 : 0.88}">${b.range}</span>
+          <span class="p-range">${b.range}</span>
         </button>`;
       };
 
@@ -24029,38 +24032,14 @@
         : "";
 
       const timeAndRemindCard = `
-        <div class="v02-editor-card">
-          ${modHead(I.bell, "时刻与提醒", routineBadgeHTML)}
-          <div class="v02-twin-times">
-            <button class="v02-time-box" style="background:${accent.muted};color:${accent.fg}" ${editable ? 'data-act="editDraftTime"' : "disabled"} type="button">
-              <div class="v02-time-top">
-                <span class="ico" style="color:${accent.fg};opacity:.75">${I.bell}</span>
-                <span class="lab">提醒时间</span>
-                ${editable ? `<span class="chev" style="color:${accent.fg}">${I.chevUD}</span>` : ""}
-              </div>
-              <div class="v02-time-val" style="color:${accent.fg}">${pad(d.hour)}:${pad(d.min)}</div>
-            </button>
-            <div class="v02-time-box ${done ? "" : "idle"}" style="${done ? `background:${accent.muted};color:${accent.fg}` : ""}">
-              <div class="v02-time-top">
-                <span class="ico" style="color:${done ? accent.fg : "var(--secondary)"};opacity:.75">${done ? I.check : I.clock}</span>
-                <span class="lab">打卡时间</span>
-                ${done && editable ? `<span class="chev" style="color:${accent.fg}">${I.chevUD}</span>` : ""}
-              </div>
-              ${done
-                ? `<div class="v02-time-val" style="color:${accent.fg}">07:18</div>`
-                : `<div class="v02-time-val idle-txt">未打卡</div>`}
-            </div>
-          </div>
-          <div class="sec-label">时间段</div>
-          ${isBaselineRoutineDetail
-            ? `<div class="v02-grid4 tight">${BLOCKS.map(periodChip).join("")}</div>`
-            : ((viewing || lockTime)
-              ? `<div class="v02-active-chip" style="background:${accent.muted};color:${accent.fg}">
-                  <span style="display:inline-flex;opacity:.85">${I.clock}</span>
-                  <span style="font-size:calc(15px * var(--fs));font-weight:700">${blkObj.title}</span>
-                  <span style="font-size:calc(14px * var(--fs));font-weight:600;font-variant-numeric:tabular-nums;opacity:.85">${blkObj.range}</span>
-                </div>`
-              : `<div class="v02-grid4 tight">${BLOCKS.map(periodChip).join("")}</div>`)}
+        <div class="v02-editor-card v00-ed-card">
+          ${isBaselineRoutineDetail ? `<span class="v00-ed-routine-tag">基础作息</span>` : ""}
+          <button class="v00-sched-date-row" style="margin-top:0;padding-top:4px" ${editable ? 'data-act="editDraftTime"' : "disabled"} type="button">
+            <span class="v00-sched-date-lbl">提醒时间</span>
+            <span class="v00-sched-date-val"><span>${pad(d.hour)}:${pad(d.min)}</span>${editable ? I.chevR : ""}</span>
+          </button>
+          <div class="v00-sched-sec-lbl">时间段</div>
+          <div class="v00-period-grid3">${BLOCKS.map(periodChip).join("")}</div>
           ${!hideRemindDelete ? `
             <div class="v00-ed-remind-row">
               <span class="v00-ed-remind-lbl">到点推送通知</span>
@@ -24206,7 +24185,8 @@
         </div>` : ""}`;
 
       const scheduleCard = `
-        <div class="v02-editor-card">
+        <div class="v02-editor-card v00-ed-card">
+          ${isBaselineRoutineDetail ? `<span class="v00-ed-routine-tag">基础作息</span>` : ""}
           <div class="v00-sched-sec-lbl" style="margin-top:0">计划类型</div>
           ${planTypeHTML}
           ${execDateRowHTML}
