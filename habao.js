@@ -5931,6 +5931,40 @@
       bucket.remindedTasks = remMap;
     }
   }
+  /// 批量提交基础康复计划时，按实际新增 / 修改 / 删除的具体事项逐条发送标准事项代理事件
+  function applyAndLogProxyBatch({ senderName, recipientName, batch }) {
+    ensureCareGraph();
+    const bucket = ensurePersonStore(recipientName);
+    const isCurrentBound = (S.boundPersonKey || "李建国") === recipientName;
+    const taskList = isCurrentBound ? SEED : (bucket.tasks || (bucket.tasks = []));
+    const stamp = Date.now();
+    const res = mergeBaselineInto(
+      taskList,
+      (batch || []).filter(Boolean).map((item) => ({ ...item })),
+      (item, idx) => item.id || `proxy_fc_${stamp}_${idx}`
+    );
+    taskList.sort((a, b) => ((a.h ?? 8) * 60 + (a.m ?? 0)) - ((b.h ?? 8) * 60 + (b.m ?? 0)));
+    if (!isCurrentBound) {
+      bucket.tasks = taskList;
+    } else {
+      S.enrolled = true;
+    }
+    const emitBatchItem = (kind, task) => {
+      if (!task) return;
+      sendProxyRequestFor({
+        senderName,
+        recipientName,
+        kind,
+        targetTaskId: task.id,
+        taskSnapshot: { ...task },
+        skipDirectMutation: true,
+      });
+    };
+    (res.created || []).forEach((t) => emitBatchItem("createPlan", t));
+    (res.changed || []).forEach((t) => emitBatchItem("updatePlan", t));
+    (res.ended || []).forEach((t) => emitBatchItem("deletePlan", t));
+    return res;
+  }
   function bondInvolves(b, personName) {
     return b && (b.guardianName === personName || b.wardName === personName);
   }
@@ -7700,13 +7734,13 @@
   }
   /// 写入规则：新旧基础日程按 类别+归一化标题 配对（优先精确时刻周期配对，再按时刻顺序配对）。配上 → 原地更新（保留 id 与打卡历史）；
   /// 旧有新无 → 系列截止到昨天（今天起消失，历史保留）；新有旧无 → 从今天起新建。
-  /// 手建计划与运动计划永远不碰。返回 { updated, created, ended }
+  /// 手建计划与运动计划永远不碰。返回 { updated, kept, changed, created, ended }
   function mergeBaselineInto(list, items, makeId) {
     const today = toYMD(demoDate());
     const yesterday = addDaysYMD(today, -1);
     const old = activeBaselineTasks(list);
     const used = new Set();
-    const out = { updated: [], created: [], ended: [] };
+    const out = { updated: [], kept: [], changed: [], created: [], ended: [] };
     const asDraft = (item) => ({ ...item, time: `${pad(item.h ?? 8)}:${pad(item.m ?? 0)}` });
     const pending = [];
     (items || []).forEach((item, idx) => {
@@ -7714,9 +7748,15 @@
       const exact = old.find((t) => !used.has(t) && baselineKey(t) === baselineKey(item) && isSameBaselineScheduleJS(asDraft(item), t));
       if (exact) {
         used.add(exact);
+        const contentChanged = (exact.title || "") !== (item.title || "") || (exact.note || "") !== (item.note || "");
         const keepStart = exact.cycle !== false && item.cycle !== false ? exact.onceDate : (item.onceDate || today);
         Object.assign(exact, { ...item, id: exact.id, origin: BASELINE_ORIGIN, onceDate: keepStart });
         out.updated.push(exact);
+        if (contentChanged) {
+          out.changed.push(exact);
+        } else {
+          out.kept.push(exact);
+        }
       } else {
         pending.push({ item, idx });
       }
@@ -7728,6 +7768,7 @@
         const keepStart = hit.cycle !== false && item.cycle !== false ? hit.onceDate : (item.onceDate || today);
         Object.assign(hit, { ...item, id: hit.id, origin: BASELINE_ORIGIN, onceDate: keepStart });
         out.updated.push(hit);
+        out.changed.push(hit);
       } else {
         const t = { ...item, id: makeId(item, idx), origin: BASELINE_ORIGIN, onceDate: item.onceDate || today };
         list.push(t);
@@ -7743,17 +7784,12 @@
   }
 
   // 确认页提交：整批草稿落成计划（真机 confirmMedications + syncMedications / syncAppointments）；
-  // kind = "exercise" 时只整批替换运动（真机 syncExerciseTasks），不碰基础日程
+  // kind = "exercise" 时只对运动计划按名称+排期配对增删改，不碰基础日程
   // V10.312：非运动 = 康复基础日程，按 mergeBaselineInto 整套替换上一版基础日程，手建计划不动
   function commitConfirmDrafts(kind) {
     const drafts = (S.confirmDrafts || []).filter((x) => x.on !== false);
-    if (!drafts.length) return 0;
+    if (!drafts.length) return { count: 0, created: [], changed: [], ended: [] };
     const isExercise = kind === "exercise";
-    if (isExercise) {
-      for (let i = SEED.length - 1; i >= 0; i--) {
-        if (SEED[i].cat === "exercise") SEED.splice(i, 1);
-      }
-    }
     const items = drafts.map((x) => {
       const [hh, mm] = String(x.time || "08:00").split(":").map(Number);
       const isCyc = x.cycle !== false;
@@ -7783,8 +7819,45 @@
       S.mutedToday[t.id] = t.muteFirst === true;
       delete t.muteFirst;
     };
+    let diff = { created: [], changed: [], ended: [] };
     if (isExercise) {
-      items.forEach((t) => { t.id = nextTaskId(); SEED.push(t); place(t); });
+      const oldEx = SEED.filter((t) => t.cat === "exercise");
+      const usedEx = new Set();
+      const pendingEx = [];
+      const asDraft = (item) => ({ ...item, time: `${pad(item.h ?? 8)}:${pad(item.m ?? 0)}` });
+      const normExTitle = (t) => String(t.title || "").trim();
+      items.forEach((item) => {
+        const exact = oldEx.find((t) => !usedEx.has(t) && normExTitle(t) === normExTitle(item) && isSameBaselineScheduleJS(asDraft(item), t));
+        if (exact) {
+          usedEx.add(exact);
+          const contentChanged = (exact.title || "") !== (item.title || "") || (exact.note || "") !== (item.note || "");
+          Object.assign(exact, { ...item, id: exact.id });
+          place(exact);
+          if (contentChanged) diff.changed.push(exact);
+        } else {
+          pendingEx.push(item);
+        }
+      });
+      pendingEx.forEach((item) => {
+        const hit = oldEx.find((t) => !usedEx.has(t) && normExTitle(t) === normExTitle(item));
+        if (hit) {
+          usedEx.add(hit);
+          Object.assign(hit, { ...item, id: hit.id });
+          place(hit);
+          diff.changed.push(hit);
+        } else {
+          const t = { ...item, id: nextTaskId() };
+          SEED.push(t);
+          place(t);
+          diff.created.push(t);
+        }
+      });
+      for (let i = SEED.length - 1; i >= 0; i--) {
+        if (SEED[i].cat === "exercise" && !usedEx.has(SEED[i]) && !diff.created.includes(SEED[i])) {
+          diff.ended.push(SEED[i]);
+          SEED.splice(i, 1);
+        }
+      }
     } else {
       const res = mergeBaselineInto(SEED, items, () => nextTaskId());
       [...res.updated, ...res.created].forEach(place);
@@ -7794,10 +7867,14 @@
         S.restOtherItems._initIds.forEach((id) => {
           if (!keptIds.has(String(id))) {
             const hit = SEED.find((t) => String(t.id) === String(id) && !isBaselineTask(t));
-            if (hit) hit.endDate = yesterday;
+            if (hit) {
+              hit.endDate = yesterday;
+              res.ended.push(hit);
+            }
           }
         });
       }
+      diff = { created: res.created, changed: res.changed, ended: res.ended };
       S.restRows = null;
       S.restOtherItems = null;
     }
@@ -7808,7 +7885,7 @@
     const n = drafts.length;
     S.confirmDrafts = null;
     resetBasisEdits();
-    return n;
+    return { count: n, ...diff };
   }
 
   function zoneCleared(id) {
@@ -10956,7 +11033,7 @@
           const me = currentDemoPerson();
           const famName = S.proxyTargetPersonName;
           const isFirst = !!S.proxyIsFirstCreate;
-          const batch = (S.confirmDrafts || []).map((d, i) => {
+          const batch = (S.confirmDrafts || []).filter((d) => d.on !== false).map((d, i) => {
             const [hh, mm] = String(d.time || "08:00").split(":").map((n) => parseInt(n, 10) || 0);
             const isCyc = d.cycle !== false;
             return {
@@ -10979,51 +11056,18 @@
               note: d.note || (d.cat === "medication" ? confirmMedNote(d.title) : ""),
             };
           });
-          const summaryTitle = isFirst
-            ? `排定基础康复计划（共 ${batch.length} 项）`
-            : `更新基础康复计划（共 ${batch.length} 项）`;
-          const summaryNote = `含作息、用药、复查等共 ${batch.length} 项`;
-          const snapshot = {
-            id: `proxy_batch_${Date.now()}`,
-            title: summaryTitle,
-            cat: "medication",
-            h: 8,
-            m: 0,
-            cycle: true,
-            rule: "daily",
-            note: summaryNote,
-          };
-          sendProxyRequestFor({
-            senderName: me.name,
-            recipientName: famName,
-            kind: isFirst ? "firstCreatePlan" : "refreshMedicationPlan",
-            targetTaskId: snapshot.id,
-            taskSnapshot: snapshot,
-            batchTasks: batch,
-            summaryNote,
-          });
+          applyAndLogProxyBatch({ senderName: me.name, recipientName: famName, batch });
           closeFlow();
           toast(isFirst ? `已为${famName}排定基础康复计划（共 ${batch.length} 项）` : `已为${famName}更新基础康复计划（共 ${batch.length} 项）`);
           return;
         }
         const wasEnrolled = S.enrolled;
-        // 操作记录：资料 + 各类计划合成一条（真机 recordPlanConfirmed）
-        const written = (S.confirmDrafts || []).filter((d) => d.on !== false).map((d) => ({ title: d.title, cat: d.cat }));
-        // V10.312：被整套替换的是上一版基础日程（手建计划不动），按类统计旧条数
-        const replacing = {};
-        if (wasEnrolled) {
-          activeBaselineTasks(SEED).forEach((t) => {
-            const g = t.cat === "medication" ? "用药" : t.cat === "appointment" ? "复查" : "日常";
-            replacing[g] = (replacing[g] || 0) + 1;
-          });
-        }
-        const material = opMaterialChange();
-        // 确认即提交：整批草稿按「整套替换上一版基础日程」合并落库
-        commitConfirmDrafts();
-        logOp(wasEnrolled ? "更新了基础康复计划" : "排定了基础康复计划", wasEnrolled ? "健康计划" : entryPlace(), [
-          ["资料", material],
-          ...opPlanLines(written, replacing),
-        ]);
+        const opPlace = wasEnrolled ? "健康计划" : entryPlace();
+        // 确认即提交：按实际新增 / 修改 / 删除的具体事项逐条写入操作记录
+        const diff = commitConfirmDrafts();
+        (diff.created || []).forEach((t) => logOp("新建了计划", opPlace, [["计划", t.title]]));
+        (diff.changed || []).forEach((t) => logOp("修改了计划", opPlace, [["计划", t.title]]));
+        (diff.ended || []).forEach((t) => logOp("删除了计划", opPlace, [["计划", t.title]]));
         S.docStock = null;
         S.enrolled = true;
         if (!wasEnrolled) {
@@ -11069,9 +11113,10 @@
       },
       confirmExercise() {
         const written = (S.confirmDrafts || []).map((d) => ({ title: d.title, cat: "exercise" }));
-        const replacing = opPlanCounts(["运动"]);
-        commitConfirmDrafts("exercise");
-        logOp("生成了运动计划", "健康计划", opPlanLines(written, replacing));
+        const diff = commitConfirmDrafts("exercise");
+        (diff.created || []).forEach((t) => logOp("新建了计划", "健康计划", [["计划", t.title]]));
+        (diff.changed || []).forEach((t) => logOp("修改了计划", "健康计划", [["计划", t.title]]));
+        (diff.ended || []).forEach((t) => logOp("删除了计划", "健康计划", [["计划", t.title]]));
         completePendingExerciseInviteIfNeeded({ created: true, tasks: written });
         finishGeneratedPlan("已写入运动计划");
       },
@@ -14707,31 +14752,7 @@
           // V10.312：更新时沿用对方上一版基础日程里的作息 / 测血压等，避免整套替换时被截止
           : activeBaselineTasks(ensurePersonStore(famName).tasks || []).filter((t) => t.cat !== "medication" && t.cat !== "appointment").map((t) => ({ ...t }));
         const batch = [...medTasks, ...apptTasks, ...bpTasks, ...restItems];
-        const summaryTitle = isFirstCreate
-          ? `排定基础康复计划（共 ${batch.length} 项）`
-          : `更新基础康复计划（共 ${batch.length} 项）`;
-        const summaryNote = isFirstCreate
-          ? `含用药 ${medTasks.length} 项、复查 ${apptTasks.length} 项、日常与测血压 ${bpTasks.length + restItems.length} 项`
-          : `含用药 ${medTasks.length} 项、复查 ${apptTasks.length} 项`;
-        const snapshot = {
-          id: `proxy_batch_${Date.now()}`,
-          title: summaryTitle,
-          cat: "medication",
-          h: 8,
-          m: 0,
-          cycle: true,
-          rule: "daily",
-          note: summaryNote,
-        };
-        sendProxyRequestFor({
-          senderName: me.name,
-          recipientName: famName,
-          kind: isFirstCreate ? "firstCreatePlan" : "refreshMedicationPlan",
-          targetTaskId: snapshot.id,
-          taskSnapshot: snapshot,
-          batchTasks: batch,
-          summaryNote,
-        });
+        applyAndLogProxyBatch({ senderName: me.name, recipientName: famName, batch });
         S.proxyEditorDraft = null;
         toast(isFirstCreate ? `已为${famName}排定基础康复计划（共 ${batch.length} 项），对方进入首页将收到弹窗通知` : `已为${famName}更新基础康复计划，对方进入首页将收到弹窗通知`);
         render();
