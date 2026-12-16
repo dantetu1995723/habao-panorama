@@ -24834,14 +24834,10 @@
     },
     appointment: () => `
       <div class="scrim bottom" data-act="close">
-        <div class="sheet" style="min-height:400px" onclick="event.stopPropagation()">
-          <div class="grab"></div>
-          <div class="s18 fsb t-appt ta-c" style="padding:6px 8px 8px">${esc(S.overlayData?.proxyTask?.title || (SEED.find((t) => t.id === S.overlayData.id) || {}).title || "心内科复查")}</div>
-          <div class="col gap16" style="margin-top:12px;padding:16px 6px 24px">
-            <button class="ex-choice appt" data-act="appointmentGo" type="button"><span class="ico">${I.cam}</span>上传复查资料</button>
-            <button class="ex-choice secondary appt-sec" data-act="appointmentDone" type="button"><span class="ico">${I.check}</span>已完成复查，直接打卡</button>
-            <button class="ex-choice secondary appt-sec" data-act="close" type="button"><span class="ico">${I.x}</span>暂不打卡</button>
-          </div>
+        <div class="sheet v00-ex-choice-sheet" onclick="event.stopPropagation()">
+          <button class="v00-ex-choice primary" data-act="appointmentGo" type="button">上传复查资料</button>
+          <button class="v00-ex-choice" data-act="appointmentDone" type="button">已完成复查，直接打卡</button>
+          <button class="v00-ex-choice" data-act="close" type="button">暂不打卡</button>
         </div>
       </div>`,
     vitals: () => {
