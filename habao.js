@@ -19026,9 +19026,9 @@
         }))
         .filter((d) => d.items.length);
       return `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "散步记录", `<button class="cap" data-act="openWalkFilter" type="button">筛选</button>`)}
-        <div class="scroll px20" style="padding-top:14px;padding-bottom:28px">
+      <div class="page v00-clean-page v00-wrec-page">
+        ${navBar(v00Back("back"), "散步记录", `<button class="nav-text blue" data-act="openWalkFilter" type="button">选择时间</button>`)}
+        <div class="scroll px20" style="padding-top:10px;padding-bottom:28px">
           ${days.length ? days.map((d) => {
             const parts = String(d.ymd || "").split("-");
             const dayLabel = parts.length === 3 ? `${Number(parts[0])}/${Number(parts[1])}/${Number(parts[2])}` : d.label;
@@ -23505,25 +23505,30 @@
     const recKey = Array.isArray(item) ? `${card[0]}|${card[2]}` : (item.key || `${card[0]}|${card[2]}`);
     const taskId = Array.isArray(item) ? "" : (item.taskId || "");
     const [km, steps, time, pathI] = card;
+    const timeText = String(time || "").replace(/\s*[–—-]\s*/g, "～");
     const routes = WALK_ROUTES;
     const r = routes[pathI % 4];
+    const shareBoxIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5l-8.5 8.5"/><path d="M19 14v3.5a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2H10"/></svg>`;
     return `<div class="v00-wrec-card">
       <div class="v00-wrec-top">
         <div><div class="lbl">散步距离</div><div class="num">${km}<small>km</small></div></div>
         <div><div class="lbl">步数</div><div class="num">${steps}</div></div>
-        <div><div class="lbl">时间</div><div class="num">${time}</div></div>
-        <button class="v00-wrec-share" data-act="shareWalk" data-km="${km}" data-steps="${steps}" data-time="${time}" data-path="${pathI}" type="button">${I.shareNodes}<span>分享</span></button>
+        <div><div class="lbl">时间</div><div class="num">${timeText}</div></div>
       </div>
       <div class="v00-wrec-map">
         <img src="${A.v00.mapBg}" alt="散步路线" />
         <svg viewBox="0 0 100 88" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
           <path d="${r.d}" fill="none" stroke="#1677FF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="${r.s[0]}" cy="${r.s[1]}" r="7" fill="#16A34A" stroke="#fff" stroke-width="1.6"/>
+          <text x="${r.s[0]}" y="${r.s[1]}" font-size="6.8" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">起</text>
           <circle cx="${r.e[0]}" cy="${r.e[1]}" r="7" fill="#1677FF" stroke="#fff" stroke-width="1.6"/>
+          <text x="${r.e[0]}" y="${r.e[1]}" font-size="6.8" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">终</text>
         </svg>
       </div>
-      <div class="v00-wrec-foot">
-        <button class="v00-wrec-del" data-act="delWalk" data-key="${esc(recKey)}" data-task-id="${esc(taskId)}" data-ymd="${esc(ymd)}" data-km="${km}" data-time="${time}" type="button">${I.trash}<span>删除记录</span></button>
+      <div class="v00-wrec-actions">
+        <button class="v00-wrec-act share" data-act="shareWalk" data-km="${km}" data-steps="${steps}" data-time="${time}" data-path="${pathI}" type="button">${shareBoxIco}<span>分享</span></button>
+        <span class="v00-wrec-act-sep"></span>
+        <button class="v00-wrec-act del" data-act="delWalk" data-key="${esc(recKey)}" data-task-id="${esc(taskId)}" data-ymd="${esc(ymd)}" data-km="${km}" data-time="${time}" type="button">${I.trash}<span>删除</span></button>
       </div>
     </div>`;
   }
