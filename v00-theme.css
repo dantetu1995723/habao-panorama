@@ -4728,6 +4728,13 @@
 .v00-warm-btn.cancel { color: #6B7280; font-weight: 500; }
 .v00-warm-btn.ok { color: #111827; font-weight: 700; }
 .v00-warm-sep { width: 1px; background: #F3F4F6; flex-shrink: 0; }
+.v00-warm-modal.is-blue {
+  background: linear-gradient(180deg, #E3EEFF 0%, #FFFFFF 42%);
+}
+.v00-warm-modal.is-blue .v00-warm-btn.ok {
+  color: #1677FF;
+  font-weight: 600;
+}
 
 .v00-sess-recenter {
   position: relative;

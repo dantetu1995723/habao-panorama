@@ -15651,7 +15651,7 @@
         render();
         toast(`已绑定患者${name}，当前正在守护`);
       },
-      // 绑定校验：关系必填 / 手机号 11 位必填 / 不能绑自己 / 已绑定 / 最多 5 位
+      // 绑定校验：关系必填 / 手机号 11 位必填 / 不能绑自己 / 已绑定 / 最多 5 位 → 弹出「确认家属绑定」弹窗
       bindFam() {
         ensureCareGraph();
         const phone = ($("input[name=fphone]")?.value ?? S.famDraftPhone ?? "").replace(/\D/g, "");
@@ -15686,6 +15686,29 @@
           toast("最多绑定 5 位家属");
           return;
         }
+        if (matchedDemo && occupiedFamilySlotsFor(matchedDemo.name) >= 5) {
+          toast("对方已满 5 位家属");
+          return;
+        }
+        S.famDraftPhone = phone;
+        openOverlay("confirm", {
+          warmModal: true,
+          blueGlow: true,
+          title: "确认家属绑定",
+          body: `确认和${name}绑定？`,
+          cancel: "取消",
+          ok: "确认",
+          action: "confirmBindFam",
+          phone,
+          rel,
+          name,
+        });
+      },
+      confirmBindFam() {
+        ensureCareGraph();
+        const { phone, rel, name } = S.overlayData || {};
+        if (!phone || !rel || !name) { closeOverlay(); return; }
+        const me = currentDemoPerson();
         const isNewlyCreated = !(S.demoPeople || []).some((p) => p.phoneRaw === phone || p.name === name);
         const targetP = ensureDemoPersonExists(name, phone, rel === "配偶" && me.gender === "男" && name !== "陈建华" ? "女" : "男", 55);
         // 新绑定的用户默认设为免费用户（未购买 VIP）
@@ -15695,6 +15718,7 @@
           S.vipByPerson[targetP.name] = false;
         }
         if (occupiedFamilySlotsFor(targetP.name) >= 5) {
+          closeOverlay();
           toast("对方已满 5 位家属");
           return;
         }
@@ -15723,6 +15747,7 @@
         S.famDraftPhone = "";
         S.famRel = "";
         S.famIsAdding = false;
+        S.overlay = null;
         syncLegacyListsFromBonds();
         logFamilyCollaborateOp({
           entryId: newBondId,
@@ -24906,7 +24931,7 @@
       if (S.overlayData.warmModal) {
         return `
         <div class="scrim center" data-act="close">
-          <div class="v00-warm-modal" onclick="event.stopPropagation()">
+          <div class="v00-warm-modal${S.overlayData.blueGlow ? " is-blue" : ""}" onclick="event.stopPropagation()">
             <h3 class="v00-warm-title">${S.overlayData.title || "确认"}</h3>
             <p class="v00-warm-body">${S.overlayData.body || ""}</p>
             <div class="v00-warm-foot">
