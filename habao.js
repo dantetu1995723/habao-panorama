@@ -1787,7 +1787,7 @@
     "confirm-plan": { code: "InfoWithScreeningHost", note: "schedulesOnly。单页直落背景展示生成的计划列表，时段内严格按 HH:mm 由早到晚排布。【V10.320 首项规则】「起床」必须是一天计划的绝对第一个条目：推算测血压规范为起床后静坐测量（wake + 10 分钟，如 07:00 起床 → 07:10 起床测血压），同刻排序保底置顶「起床」卡。【V10.315 极简三态对比】仅在已有存量基础日程再次排定时展示（首次排定保持纯净），全链路砍掉「将停用」与停用专区（页面所见即接下来要执行的，关掉/删掉即不再提醒）：① 顶部「对比原基础日程」摘要卡展示「新增 / 已调整 / 保留」三态计数 +「其余 M 项手建与运动计划不受影响，确认后继续保留」；② 各时段与复查卡片标题行右侧实时标注「新增 / 已调整 / 保留」胶囊，「已调整」卡内附琥珀色对比行「原计划：…」（用药自动忽略「服用」前缀匹配同一药品）。右上「确认」按类别+名称整套替换上一版基础日程，手建与运动计划不动；左上「稍后」关整段流。" },
     "confirm-exercise": { code: "ExerciseScheduleConfirmView", note: "运动计划数量角标 + 时段「n 项」+ 操作卡。右上「确认」回首页点亮时钟；「稍后」放弃并关评估流回进入处；自主新建 / 卡片编辑开草稿后回到本页。" },
     "select-type": { code: "CreateScheduleFlowView", note: "【V10.325 分类界面分为「基础计划」与「其他计划」】分类界面重构为极简两组：① 基础计划：内含「基础康复计划」（副标「按病历排好用药、复查与作息」），与首页底缘「基础康复计划」按钮统一同链；② 其他计划：内含「运动」（体测评估）、「测血压」、「饮食」、「作息」及自建类别。右上「管理」推入管理类别。" },
-    "category-manage": { code: "CategoryManageView", note: "纯管理页，不放新建（新建仍在选择类型页底部虚框）。被 push 而非 cover，故不自带导航栈，沿用父栈导航栏。每行：徽标 + 名称 + 副标 + 铅笔 + 垃圾桶，无 chevron。副标就是两类分界：有存量写「N 个计划」，没有写「暂无计划」且压淡。铅笔进改名弹层（只改名，无删除按钮，带影响提示）；垃圾桶弹出居中删除确认弹窗，提醒用户该类别下的存量计划列表（展示时刻、计划名称与循环/单日标签），要删除类别就要一并把该类别下的计划全部删除。零类别时空态引导回选择类型页新建。" },
+    "category-manage": { code: "CategoryManageView", note: "自建类别管理页：顶部返回 + 居中「管理类别」；每个自建类别以独立白卡展示，左侧蓝底圆角心形徽标 + 名称 +「N个计划 / 暂无计划」，右侧并排展示蓝色「编辑」与红色「删除」图标文字按钮。点击「编辑」弹出底缘「编辑类别」输入 sheet（左取消 / 右保存 + 下划线输入框）；点击「删除」弹出顶部微红渐变「删除XXX?」确认弹窗，列出存量计划名称、单日/循环标签与时间范围，底部「取消 / 确定」确认后连同类别与计划一并删除。" },
     "task-add": { code: "AddEditTaskView", note: "V0.0 / V0.1 为「事项」「时间与提醒」两大类折叠；V0.2 重构为**无滚动「三联动态磁贴 + 单屏模块舞台」切换架构**（字段不变）：顶部三联动态磁贴（① 事项内容、② 时刻与提醒、③ 周期与日期）实时回显三大模块核心设定，不切页即可一眼总览；中部单屏舞台一次仅聚焦展示 1 个大模块（支持点按磁贴、点按卡头 `‹ 1/3 ›` 步进或左右滑动手势切换），彻底消除滚动与视觉负担。" },
     "task-edit": { code: "AddEditTaskView", note: "标题「更新计划」。V0.2 采用无滚动「三联动态磁贴 + 单屏模块舞台」切换架构：顶部磁贴实时回显事项、时刻与周期摘要，中部单屏切换「事项内容 / 时刻与提醒 / 周期与日期」；「提醒时间」与「打卡时间」1:1 对称同构，「时间段」配备醒目粗体时间范围标注，「起止日期」通栏对齐零截断。修改时间或周期字段保存前弹出「确认更新计划」精简弹窗，简单描述更改让用户确认；仅改名称/备注/血压等直接原地保存。" },
     "task-view": { code: "AddEditTaskView", note: "查看计划（只读，右上「更新」）。V0.2 采用无滚动「三联动态磁贴 + 单屏模块舞台」切换架构，顶部三枚磁贴一眼总览事项、时刻与周期，中部单屏切换三大模块；「到点提醒」收纳在「时刻与提醒」模块内且在查看态下可直接切换；底部固定操作坞并排展示删除或「取消本次打卡」按钮，无需滚动。" },
@@ -9257,11 +9257,10 @@
       const syncName = () => {
         S.customDraft.name = cname.value.slice(0, 6);
         if (cname.value.length > 6) cname.value = S.customDraft.name;
-        const preview = document.getElementById("custom-cat-preview");
-        if (preview) preview.textContent = S.customDraft.name.trim() || "类别名称";
       };
       cname.oninput = syncName;
       cname.addEventListener("compositionend", syncName);
+      setTimeout(() => { try { cname.focus(); } catch (_) {} }, 60);
     }
     const flexDurInput = document.getElementById("flex-dur-days");
     if (flexDurInput && S.draft) {
@@ -17746,29 +17745,32 @@
     // 自建类别纯管理页：只做改与删，新建仍在选择类型页底部（真机 CategoryManageView）
     "category-manage": () => {
       const cats = S.customCats || [];
+      const catBadgeSVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff" opacity=".2"/><path d="M12 18.2s-5.5-3.4-5.5-7.4a3.2 3.2 0 0 1 5.5-2.2 3.2 3.2 0 0 1 5.5 2.2c0 4-5.5 7.4-5.5 7.4Z" fill="#fff"/></svg>`;
       const body = cats.length
-        ? `<div class="type-island">${cats.map((c) => {
+        ? `<div class="v00-catm-list">${cats.map((c) => {
             const n = catUsage(c.id);
             return `
-          <div class="type-row">
-            <div class="b48 badge" style="background:${UNIFIED_CUSTOM_COLOR}">${I[UNIFIED_CUSTOM_ICON]}</div>
-            <div class="grow">
-              <h4>${c.name}</h4>
-              <p class="${n ? "" : "dim"}">${n ? `${n} 个计划` : "暂无计划"}</p>
+          <div class="v00-catm-card">
+            <div class="v00-catm-ico">${catBadgeSVG}</div>
+            <div class="v00-catm-meta">
+              <div class="v00-catm-name">${esc(c.name)}</div>
+              <div class="v00-catm-sub ${n ? "" : "dim"}">${n ? `${n}个计划` : "暂无计划"}</div>
             </div>
-            <button class="ico-btn edit" data-act="openCatRename" data-id="${c.id}" type="button" aria-label="编辑${c.name}">${I.pencil}</button>
-            <button class="ico-btn del" data-act="openCatRemoval" data-id="${c.id}" type="button" aria-label="删除${c.name}">${I.trash}</button>
+            <div class="v00-catm-acts">
+              <button class="v00-catm-act edit" data-act="openCatRename" data-id="${c.id}" type="button">${I.pencil}<span>编辑</span></button>
+              <button class="v00-catm-act del" data-act="openCatRemoval" data-id="${c.id}" type="button">${I.trash}<span>删除</span></button>
+            </div>
           </div>`;
           }).join("")}</div>`
-        : `<div class="white-island ta-c" style="padding:34px 20px">
+        : `<div class="white-island ta-c" style="padding:36px 20px">
             <div style="color:var(--secondary);opacity:.4;margin-bottom:12px">${I[UNIFIED_CUSTOM_ICON]}</div>
             <div class="s15 fb t">还没有自建类别</div>
-            <div class="s13 t-sec" style="margin-top:6px">在「选择类型」页底部点「新建类别」即可创建</div>
+            <div class="s13 t-sec" style="margin-top:6px">在「选择类型」页底部点「自定义」即可创建</div>
           </div>`;
       return `
-      <div class="page">
-        ${navBar(cap(I.chevL, "返回"), "管理类别")}
-        <div class="scroll px20" style="padding-top:16px;padding-bottom:30px">${body}</div>
+      <div class="page v00-clean-page">
+        <div class="v00-clean-nav">${navBar(v00Back("back"), "管理类别")}</div>
+        <div class="scroll grow" style="padding:14px 16px 30px">${body}</div>
       </div>`;
     },
 
@@ -25453,34 +25455,18 @@
     },
     customCat: () => {
       const d = S.customDraft || { name: "" };
-      const preview = (d.name || "").trim() || "类别名称";
-      // 同一个弹层承担新建与改名：改名态没有删除按钮（删除在管理页行上），
-      // 但多一条影响提示 —— 改名不改归属，可引用处会同步换名字
       const renaming = S.catRenameId != null;
-      const n = renaming ? catUsage(S.catRenameId) : 0;
-      const hint = renaming
-        ? `<div class="cat-hint">${I.info}<span>${n
-            ? `改名后，${n} 个计划和它们的打卡记录会同步显示新名称`
-            : "该类别下还没有计划，改名不影响任何记录"}</span></div>`
-        : "";
       return `
       <div class="scrim bottom" data-act="close">
-        <div class="sheet" onclick="event.stopPropagation()">
-          <div class="grab"></div>
-          <div class="flex between" style="padding:0 2px 8px">
-            <button class="nav-text nav-hit" data-act="close" type="button">取消</button>
-            <h3 class="s17" style="margin:0">${renaming ? "编辑类别" : "新建类别"}</h3>
-            <button class="nav-text blue nav-hit" data-act="${renaming ? "saveCatRename" : "saveCustomCat"}" type="button">保存</button>
+        <div class="sheet v00-cat-sheet" onclick="event.stopPropagation()">
+          <div class="v00-cat-sheet-head">
+            <button class="v00-cat-sheet-btn cancel" data-act="close" type="button">取消</button>
+            <div class="v00-cat-sheet-title">${renaming ? "编辑类别" : "新建类别"}</div>
+            <button class="v00-cat-sheet-btn save" data-act="${renaming ? "saveCatRename" : "saveCustomCat"}" type="button">保存</button>
           </div>
-          <div class="cat-list">
-            <div class="custom-preview">
-              <div class="custom-badge" style="background:${UNIFIED_CUSTOM_COLOR}">${I[UNIFIED_CUSTOM_ICON]}</div>
-              <div><div class="s20 fb t" id="custom-cat-preview">${preview}</div><div class="s13 t-sec">自建类别</div></div>
-            </div>
-            <div class="sec-label">类别名称</div>
-            <input class="field" id="custom-cat-name" maxlength="6" placeholder="例如：喝水、体重" value="${(d.name || "").replace(/"/g, "&quot;")}" />
-            <div class="s12 t-sec">最多 6 个字</div>
-            ${hint}
+          <div class="v00-cat-sheet-body">
+            <div class="v00-cat-sheet-lbl">类别名称</div>
+            <input class="v00-cat-sheet-inp" id="custom-cat-name" maxlength="6" placeholder="请输入类别名称" value="${esc(d.name || "")}" />
           </div>
         </div>
       </div>`;
@@ -25491,8 +25477,9 @@
       if (!c) return "";
       const plans = catPlans(c.id);
       const hasPlans = plans.length > 0;
+      const warnSVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#EF4444"/><rect x="11" y="7" width="2" height="6" rx="1" fill="#fff"/><circle cx="12" cy="16.5" r="1.2" fill="#fff"/></svg>`;
       const listHTML = hasPlans
-        ? `<div class="cat-del-plan-list">
+        ? `<div class="v00-catdel-list">
             ${plans.map((p) => {
               const hm = p.time || `${pad(p.h ?? 8)}:${pad(p.m ?? 0)}`;
               const title = String(p.title || "").trim() || c.name;
@@ -25500,36 +25487,37 @@
               const cycleLab = isCycle ? "循环计划" : "单日计划";
               const taskObj = { ...p, cycle: isCycle };
               const timeText = taskCardTimeLabel(taskObj, hm);
-              const dateLabel = taskDateFieldLabel(taskObj);
-              const dateText = taskDateRangeLabel(taskObj);
-              return `<div class="cat-del-plan-row">
-                <div class="cat-del-row-top">
-                  <span class="cat-del-title">${esc(title)}</span>
-                  <span class="cat-del-cycle">${cycleLab}</span>
+              const dateText = taskDateRangeLabel(taskObj).replace(/\s*–\s*/g, "–");
+              return `<div class="v00-catdel-item">
+                <div class="v00-catdel-item-top">
+                  <span class="v00-catdel-item-title">${esc(title)}</span>
+                  <span class="v00-catdel-pill ${isCycle ? "cycle" : "once"}">${cycleLab}</span>
                 </div>
-                ${planCardMetaBoxHTML({ timeText, dateLabel, dateText })}
+                <div class="v00-catdel-item-time">${esc(dateText)} ${esc(timeText)}</div>
               </div>`;
             }).join("")}
           </div>`
-        : `<div class="cat-del-empty">当前类别下暂无存量计划</div>`;
+        : `<div class="v00-catdel-empty">当前类别下暂无存量计划</div>`;
 
       return `
       <div class="scrim center" data-act="close">
-        <div class="popup" style="max-width:360px;border-radius:28px;padding:24px 22px 20px" onclick="event.stopPropagation()">
-          <h3 style="font-size:22px;font-weight:800;color:var(--blue);margin:0;text-align:center">删除「${esc(c.name)}」？</h3>
-          <p style="font-size:14px;color:var(--secondary);line-height:1.5;margin:8px 0 14px;text-align:center">${hasPlans
-            ? `要删除该类别，将一并删除以下 ${plans.length} 个存量计划，删除后不可恢复：`
-            : "要删除该类别，将一并清空其下存量计划，删除后不可恢复："}</p>
-          <div class="cat-del-box">
-            <div class="cat-del-head">
+        <div class="v00-catdel-modal" onclick="event.stopPropagation()">
+          <div class="v00-catdel-top">
+            <div class="v00-catdel-title-row">${warnSVG}<span>删除${esc(c.name)}?</span></div>
+            <p class="v00-catdel-sub">${hasPlans
+              ? `要删除该类别，将一并删除以下 ${plans.length} 个存量计划，删除后不可恢复：`
+              : "要删除该类别，删除后不可恢复，确认删除？"}</p>
+          </div>
+          <div class="v00-catdel-body">
+            <div class="v00-catdel-sec">
               <span>存量计划</span>
-              <em class="${hasPlans ? "has" : ""}">${hasPlans ? `共 ${plans.length} 项` : "0 项"}</em>
+              <em>共${plans.length}项</em>
             </div>
             ${listHTML}
           </div>
-          <div class="duo" style="margin-top:16px">
-            <button class="cancel" data-act="close" type="button">取消</button>
-            <button class="danger" data-act="doDiscardCatPlans" type="button">${hasPlans ? "全部删除" : "删除"}</button>
+          <div class="v00-catdel-foot">
+            <button class="v00-catdel-btn cancel" data-act="close" type="button">取消</button>
+            <button class="v00-catdel-btn ok" data-act="doDiscardCatPlans" type="button">确定</button>
           </div>
         </div>
       </div>`;
