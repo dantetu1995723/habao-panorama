@@ -23846,8 +23846,8 @@
     };
     const anchor = mode === "edit" && showOcc ? (d.occurrence || d.onceDate) : d.onceDate;
     const endYmd = resolvedDraftEndYmd(d, anchor);
-    const occLabel = viewing ? "今天日期" : "新开始日期";
-    const occYmd = viewing ? toYMD(demoDate()) : (d.occurrence || defaultNewPlanStartYmd(t));
+    const occLabel = viewing ? "查看日期" : "新开始日期";
+    const occYmd = viewing ? (S.taskOccurrence || toYMD(demoDate())) : (d.occurrence || defaultNewPlanStartYmd(t));
     const occurrenceRow = showOcc
       ? dateRow(occLabel, occYmd, "openOccurrenceDate", false)
       : "";
@@ -24088,7 +24088,7 @@
         datesRowsHTML = viewing
           ? `${alignedDateRow("执行日期", d.onceDate, "openOnceDate", true)}
              ${dateSep}
-             ${alignedDateRow("今天日期", occYmd, "openOccurrenceDate", true)}`
+             ${alignedDateRow("查看日期", occYmd, "openOccurrenceDate", true)}`
           : alignedDateRow("日期", d.onceDate, "openOnceDate", lockStart);
       } else if (mode === "edit" && showOcc) {
         datesRowsHTML = `
@@ -24101,7 +24101,7 @@
         datesRowsHTML = `
           ${alignedDateRow("开始日期", d.onceDate, "openOnceDate", true)}
           ${dateSep}
-          ${alignedDateRow("今天日期", occYmd, "openOccurrenceDate", true)}
+          ${alignedDateRow("查看日期", occYmd, "openOccurrenceDate", true)}
           ${dateSep}
           ${alignedDateRow("结束时间", endYmd, "openSeriesEnd", true)}`;
       } else {
@@ -24230,11 +24230,23 @@
             <div><div class="lbl">舒张压 (mmHg)</div><div class="val ${done ? "" : "empty"}">${done ? (S.dia ?? 80) : "—"}</div></div>
             <div><div class="lbl">心率 (bpm)</div><div class="val ${done ? "" : "empty"}">${done ? (S.hr ?? 72) : "—"}</div></div>
           </div>` : "";
+        const todayYmdView = toYMD(demoDate());
+        const viewDateTag = occYmd === todayYmdView ? "今天" : occYmd < todayYmdView ? "历史" : "未来";
+        const viewDateTagCls = occYmd === todayYmdView ? "is-today" : occYmd < todayYmdView ? "is-past" : "is-future";
+        const viewDateBannerHTML = `
+          <div class="v00-view-date-banner ${viewDateTagCls}">
+            <div class="v00-vdb-left">
+              <span class="v00-vdb-ico">${I.cal}</span>
+              <span class="v00-vdb-lbl">查看日期</span>
+            </div>
+            <div class="v00-vdb-right">
+              <span class="v00-vdb-val">${esc(planDateLabel(occYmd, true))}</span>
+              <span class="v00-vdb-tag ${viewDateTagCls}">${viewDateTag}</span>
+            </div>
+          </div>`;
         const viewDateRows = !d.cycle
-          ? `<div class="v00-kv-row"><span class="k">执行日期</span><span class="v">${esc(planDateLabel(d.onceDate, true))}</span></div>
-             <div class="v00-kv-row"><span class="k">今天日期</span><span class="v">${esc(planDateLabel(occYmd, true))}</span></div>`
+          ? `<div class="v00-kv-row"><span class="k">执行日期</span><span class="v">${esc(planDateLabel(d.onceDate, true))}</span></div>`
           : `<div class="v00-kv-row"><span class="k">开始日期</span><span class="v">${esc(planDateLabel(d.onceDate, true))}</span></div>
-             <div class="v00-kv-row"><span class="k">今天日期</span><span class="v">${esc(planDateLabel(occYmd, true))}</span></div>
              <div class="v00-kv-row"><span class="k">结束日期</span><span class="v">${esc(planDateLabel(endYmd, true))}</span></div>`;
         let viewDockHTML = "";
         if (canUndo) {
@@ -24250,6 +24262,7 @@
         return `<div class="page">
           ${navBar(v00Back("back"), "查看计划", editNavBtn)}
           <div class="scroll px16 grow" style="padding-top:10px;padding-bottom:24px">
+            ${viewDateBannerHTML}
             <div class="v00-view-card">
               <div class="v00-sec-bar">事项内容${isBaselineRoutineDetail ? `<span class="diff-badge routine-badge" style="margin-left:auto">基础作息</span>` : ""}</div>
               <div class="v00-kv-row"><span class="k">事项名称</span><span class="v">${esc(contentPrimary)}</span></div>
@@ -24267,7 +24280,7 @@
               <div class="v00-sec-bar">周期与日期</div>
               <div class="v00-kv-row"><span class="k">计划类型</span><span class="v">${d.cycle ? "循环计划" : "单日计划"}</span></div>
               ${d.cycle ? `<div class="v00-kv-row"><span class="k">循环规则</span><span class="v">${esc(viewRecurrenceSummary)}</span></div>` : ""}
-              <div class="v00-date-tint">${viewDateRows}</div>
+              ${viewDateRows}
               <div class="v00-kv-row"><span class="k">持续时间</span><span class="v">${esc(viewDurationSummary)}</span></div>
             </div>
           </div>
