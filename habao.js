@@ -18400,11 +18400,11 @@
       </div>`;
       return `
       <div class="page v00-fit-test-page">
-        <div class="v00-clean-nav">${navBar(v00Back("later"), sit ? "坐立体测" : "体能测试", demoRight)}</div>
+        <div class="v00-clean-nav v00-btest-nav">${navBar(v00Back("later"), sit ? "坐立体测" : "体能测试", demoRight)}</div>
         <div class="v00-btest-warn full">${I.warn}<span>测试过程有任何不适，请立即停止</span></div>
-        <div class="px16 grow col" style="padding-top:12px;padding-bottom:28px">
+        <div class="v00-btest-main">
           ${sit ? `
-            <div class="flex between mt12" style="align-items:baseline">
+            <div class="flex between mt4" style="align-items:baseline">
               <div class="s40 fh t mono">${reps}<span class="s15 fm t-sec"> 次</span></div>
               <div class="s24 fb t mono">${mmss(remaining)}</div>
             </div>
@@ -18412,7 +18412,7 @@
             <div class="flex center gap6 mt8 s12 fsb ${reached ? "t-green" : "t-sec"}">
               ${reached ? I.check : I.scope}<span>${reached ? `已达到同龄参考（${target} 次）` : `同龄参考 ${target} 次，保持节奏`}</span>
             </div>
-            <div class="island-card ta-c" style="padding:24px;margin-top:16px">
+            <div class="island-card ta-c grow" style="padding:24px;margin-top:16px;display:flex;flex-direction:column;align-items:center;justify-content:center">
               <svg viewBox="0 0 130 100" class="w100" height="118" fill="none" stroke="#1677FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 84h106" stroke-width="3"/>
                 <path d="M88 84V38" stroke-width="3"/>
@@ -18428,30 +18428,31 @@
               <div class="s13 t-sec mt8">跟随动画起立 · 坐下</div>
             </div>` : `
             <div class="v00-btest-card">
-              <div class="s18 fb mono" style="color:#16A34A">${mmss(remaining)}</div>
+              <div class="v00-btest-timer">${mmss(remaining)}</div>
               <div class="v00-btest-bar"><i style="width:${Math.max(12, Math.round((S.testElapsed / total) * 100))}%"></i></div>
               <div class="v00-btest-shoes${S.testRunning ? " running" : ""}" style="--step-dur:${(120 / cadence).toFixed(2)}s">
                 <img class="v00-btest-shoe left" src="${A.v00.sneaker}" alt="左脚" />
                 <img class="v00-btest-shoe right" src="${A.v00.sneaker}" alt="右脚" />
               </div>
             </div>`}
-          <div class="grow"></div>
           <div class="v00-btest-cadence">
             <button class="v00-btest-step-btn ${cadence >= p.max ? "off" : ""}" data-act="cadenceUp" type="button">
               <span class="circ">${I.arrowU}</span>
               <span>${sit ? "加快节奏" : "提高步频"}</span>
             </button>
-            <div class="ta-c">
-              <div class="s13 fb" style="color:#111827">${sit ? "当前坐立节奏" : "当前踏步频率"}</div>
-              <div class="s38 fh mono mt4" style="color:#111827">${cadence}</div>
-              <div class="s12 t-sec">${sit ? "次/分钟" : "步/分钟"}</div>
+            <div class="v00-btest-readout">
+              <div class="lbl">${sit ? "当前坐立节奏" : "当前踏步频率"}</div>
+              <div class="val">${cadence}</div>
+              <div class="unit">${sit ? "次/分钟" : "步/分钟"}</div>
             </div>
             <button class="v00-btest-step-btn ${cadence <= p.min ? "off" : ""}" data-act="cadenceDown" type="button">
               <span class="circ" style="transform:rotate(180deg)">${I.arrowU}</span>
               <span>${sit ? "放慢节奏" : "降低步频"}</span>
             </button>
           </div>
-          <button class="v00-fit-btn-red mt14 hold-fill" data-hold="2000" data-act="finishTest" data-hold-hint="长按2秒停止测试" type="button"><i></i><span>长按2秒停止测试</span></button>
+        </div>
+        <div class="v00-btest-foot">
+          <button class="v00-fit-btn-red hold-fill" data-hold="2000" data-act="finishTest" data-hold-hint="长按2秒停止测试" type="button"><i></i><span>长按2秒停止测试</span></button>
         </div>
       </div>`;
     },
