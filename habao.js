@@ -8700,6 +8700,7 @@
     // V10.49：复诊打卡形态只活在「打卡 → 提交 → 报告页」这一程，离开即清
     S.reportReturnHome = false;
     S.apptCapture = false;
+    S.apptTaskId = null;
     S.apptReturnTarget = null;
     S.archivePlace = null;
     S.docStock = null;
@@ -8769,11 +8770,23 @@
   }
   /// 复查资料提交后完成当天未打卡的复查计划（真机 ReviewVisitCaptureHost）；
   /// 打卡并进上传那条记录，返回完成的计划名
-  function completeTodayAppointments(ymd) {
+  function completeTodayAppointments(ymd, specificId) {
     const done = [];
+    if (!S.s4DoneAt) S.s4DoneAt = {};
+    const target = specificId ? SEED.find((t) => String(t.id) === String(specificId)) : null;
+    if (target) {
+      if (!S.completed[target.id]) {
+        S.completed[target.id] = true;
+        if (!S.s4DoneAt[target.id]) S.s4DoneAt[target.id] = demoNowHM();
+        markProxy(target.id, null, true);
+        done.push(target.title);
+      }
+      return done;
+    }
     liveTasks(ymd).forEach((t) => {
       if (t.cat === "appointment" && !S.completed[t.id]) {
         S.completed[t.id] = true;
+        if (!S.s4DoneAt[t.id]) S.s4DoneAt[t.id] = demoNowHM();
         markProxy(t.id, null, true);
         done.push(t.title);
       }
@@ -8894,6 +8907,8 @@
       S.screen = "report-archive";
       render();
       openOverlay("confirm", {
+        warmModal: true,
+        blueGlow: true,
         title: "复查资料已保存",
         body: "是否立即返回完成复查打卡？",
         cancel: "稍后打卡",
@@ -8904,6 +8919,7 @@
     }
     if (visit) {
       S.unreadReviewArchive = true;
+      completeTodayAppointments();
     } else {
       S.unreadBaselineArchive = true;
     }
@@ -10784,6 +10800,7 @@
       },
       appointmentGo() {
         const fromSchedule = (S.overlayData && S.overlayData.source === "schedule") || S.screen === "schedule";
+        S.apptTaskId = (S.overlayData && S.overlayData.id) || null;
         closeOverlay();
         S.reportKind = "visit";
         // V10.49 / V10.496：拍摄来自首页或健康计划复查打卡，提交后接复查资料合集页并按原入口返回
@@ -12560,7 +12577,7 @@
       },
       ocrSubmit() {
         if (!canSubmitCapture()) { toast(submitBlockedHint()); return; }
-        toast("已保存资料");
+        if (!(isVisitCapture() && S.apptCapture)) toast("已保存资料");
         finishArchive();
       },
       addDocGroup() {
@@ -16623,10 +16640,13 @@
       hr(d) { markManualVitalsStep(); S.hr = stepOrSeed(S.hr, d, 72, 40, 180); render(); },
       confirmAppointmentCheckIn() {
         const returnToSchedule = S.apptReturnTarget === "schedule";
+        const apptId = S.apptTaskId;
+        const apptTask = (apptId && SEED.find((t) => String(t.id) === String(apptId)))
+          || liveTasks(returnToSchedule ? S.calSelYMD : undefined).find((t) => t.cat === "appointment");
         closeOverlay();
-        const doneAppts = completeTodayAppointments(returnToSchedule ? S.calSelYMD : undefined);
+        const doneAppts = completeTodayAppointments(returnToSchedule ? S.calSelYMD : undefined, apptId);
         logOp("完成复查打卡", returnToSchedule ? "健康计划" : "首页", [
-          ["打卡", doneAppts.length ? `${opNames(doneAppts)} 已完成` : "复查计划已完成"],
+          ["计划", opNames(doneAppts.length ? doneAppts : [apptTask?.title || "复查计划"])],
         ]);
         if (returnToSchedule) {
           resetFlowFlags();
@@ -16642,8 +16662,11 @@
           toast("已完成复查打卡，已进入健康计划已完成");
           return;
         }
-        toast("已完成复查打卡并返回首页");
+        const targetBlock = apptTask ? blockOf(apptTask.h).id : s4Cur();
+        S.s4Block = targetBlock;
+        S.block = targetBlock;
         goHome();
+        toast("已完成复查打卡并返回首页");
       },
       confirmOk() {
         const a = S.overlayData.action;
@@ -16998,17 +17021,27 @@
   function bindScheme4() {
     const sc = document.getElementById("s4-lanes");
     if (sc) {
-      s4ScrollTo(s4Cur(), false);
+      let initQuiet = true;
+      const initIdx = s4Cur();
+      sc.style.scrollSnapType = "none";
+      s4ScrollTo(initIdx, false);
+      requestAnimationFrame(() => {
+        s4ScrollTo(initIdx, false);
+        setTimeout(() => {
+          sc.style.scrollSnapType = "";
+          initQuiet = false;
+        }, 160);
+      });
       sc.onscroll = () => {
-        if (S.s4Driver === "dial") return; // 拨盘在驱动，别对打
+        if (initQuiet || S.s4Driver === "dial") return; // 初始定位或拨盘驱动期间，别被惯性/归零 scroll 覆盖
         const lane = sc.querySelector(".s4-lane");
-        if (!lane) return;
+        if (!lane || !lane.offsetWidth) return;
         const id = Math.max(0, Math.min(6, Math.round(sc.scrollLeft / (lane.offsetWidth + 12))));
         // 选中段跟手落状态：中途若有重绘（toast、打卡），泳道不会跳回旧栏
         if (id !== s4Cur()) S.s4Block = id;
         clearTimeout(s4ScrollTimer);
         s4ScrollTimer = setTimeout(() => {
-          if (S.s4Driver === "dial") return;
+          if (initQuiet || S.s4Driver === "dial") return;
           s4Lock("list");
           s4PaintSel(s4Cur()); // 停稳后再换胶囊文案与圆点
         }, 90);
