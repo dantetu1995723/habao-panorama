@@ -1774,7 +1774,7 @@
     "third-party": { code: "ThirdPartySDKListView", note: "《第三方信息共享清单》纯文本展示页，后续由后端返回 HTML 内容渲染。" },
     about: { code: "AboutHabaoView", note: "V10.341：关于我们页（去重极简版）。Logo 下展示「版本 V0.1.0」，下方白卡采用无副标题干净单行列表（用户服务协议、VIP 会员服务协议、支架保险理赔须知、检查新版本 · 已是最新）。" },
     "unregister-verify": { code: "DeleteAccountVerifyView", note: "V10.341：注销账号安全验证页（3 行短词条版）。红框精简为 3 条一目了然的清空影响要点 + 绑定手机号 6 位验证码校验 + 对称双按钮「取消 / 确认注销」。" },
-    "family-add": { code: "FamilyAddView", note: "V0.0「添加家属」独立页：顶部返回 + 居中「添加家属」；下方 2 行白底表单（关系弹层四选一、11 位手机号必填）+ 全宽蓝底「点击绑定」按钮；下方「已添加家属」展示自己发起的待确认与已绑定家属列表，待确认卡片右侧支持点击「撤回」。" },
+    "family-add": { code: "FamilyAddView", note: "V0.0「添加家属」独立页：顶部返回 + 居中「添加家属」；下方 2 行白底表单（关系弹层四选一、11 位手机号必填）+ 全宽蓝底「点击绑定」按钮；下方「已添加家属」展示自己发起的待确认与已绑定家属列表（待确认卡片仅展示状态标签，不提供撤回）。" },
     family: { code: "FamilyManageView", note: "V0.0「家属管理」独立页：右上角展示当前管理家属切换胶囊（跳转「家属选择」）；若有待确认的他人绑定申请，上方展示「申请与你绑定互为家属」卡片（拒绝 / 同意）；下方「管理XXX的计划」沿用周/月日历 + 未完成/已完成与蓝白任务卡，支持代打卡、运动提醒与为家属添加计划；无已绑定家属时展示「暂无内容」空态。" },
     "family-select": { code: "FamilySelectView", note: "V0.0「家属选择」页：列出可切换的已绑定家属（单选圆框 + 头像/姓名/关系/手机号 + 右侧红色「解除」触发解除绑定确认弹窗），底部固定「取消 / 确定」切换管理对象。" },
     vip: { code: "VIPView", note: "VIP 会员页：以纯文本形式展示四项核心权益（哈宝医生、支架保险理赔服务、家属管理、操作记录）；支架保险理赔附带「查看理赔须知」链接，底部附带《VIP会员服务协议》入口。" },
@@ -15662,21 +15662,20 @@
         render();
         toast(`已绑定患者${name}，当前正在守护`);
       },
-      // 绑定校验：关系必填 / 11 位规范手机号 / 匹配已注册哈宝账号 / 不能绑自己 / 查重 / 双方 5 人名额 → 弹出「确认家属绑定」弹窗
+      // 绑定校验：关系必填 / 11 位手机号 / 匹配或自动创建测试用户 / 不能绑自己 / 查重 / 双方 5 人名额 → 弹出「确认家属绑定」弹窗
       bindFam() {
         ensureCareGraph();
         const phone = ($("input[name=fphone]")?.value ?? S.famDraftPhone ?? "").replace(/\D/g, "");
         const rel = S.famRel || "";
         const me = currentDemoPerson();
         if (!rel) { toast("请选择关系"); return; }
-        if (!/^1[3-9]\d{9}$/.test(phone)) { toast("请输入正确的 11 位手机号"); return; }
+        if (!/^\d{11}$/.test(phone)) { toast("请输入正确的 11 位手机号"); return; }
         if (phone === me.phoneRaw) { toast("不能绑定自己的手机号"); return; }
         const matchedDemo = (S.demoPeople || []).find((p) => p.phoneRaw === phone);
-        if (!matchedDemo) {
-          toast("该手机号尚未注册哈宝账号（可试：赵秀英 13500136677）");
-          return;
+        let name = matchedDemo ? matchedDemo.name : `家属${phone.slice(-4)}`;
+        if (!matchedDemo && (S.demoPeople || []).some((p) => p.name === name && p.phoneRaw !== phone)) {
+          name = `家属${phone.slice(-6)}`;
         }
-        const name = matchedDemo.name;
 
         // 清理此前被拒绝或已解绑的同人记录
         S.careBonds = S.careBonds.filter((b) => !(
@@ -15701,7 +15700,7 @@
           toast("最多绑定 5 位家属");
           return;
         }
-        if (occupiedFamilySlotsFor(matchedDemo.name) >= 5) {
+        if (matchedDemo && occupiedFamilySlotsFor(matchedDemo.name) >= 5) {
           toast("对方已满 5 位家属");
           return;
         }
@@ -15724,8 +15723,7 @@
         const { phone, rel, name } = S.overlayData || {};
         if (!phone || !rel || !name) { closeOverlay(); return; }
         const me = currentDemoPerson();
-        const targetP = (S.demoPeople || []).find((p) => p.phoneRaw === phone || p.name === name);
-        if (!targetP) { closeOverlay(); toast("未找到该用户账号"); return; }
+        const targetP = ensureDemoPersonExists(name, phone);
         if (occupiedFamilySlotsFor(me.name) >= 5) {
           closeOverlay();
           toast("最多绑定 5 位家属");
@@ -19988,7 +19986,6 @@
               <div class="v00-fam-name"><span>${esc(other)}</span>${isPending ? `<span class="v00-fam-pending-pill">待确认</span>` : ""}</div>
               <div class="v00-fam-sub">${esc(rel)}<span class="v00-fam-sep">|</span><span>${esc(ph)}</span></div>
             </div>
-            ${isPending ? `<button class="v00-famsel-unbind" data-act="askWithdrawCareBond" data-id="${esc(b.id)}" type="button">撤回</button>` : ""}
           </div>`;
       }).join("") : `
         <div class="v00-fam-card empty">
