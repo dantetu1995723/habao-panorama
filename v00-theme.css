@@ -2471,7 +2471,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin: 12px 2px 8px;
+  margin: 10px 2px 8px;
 }
 .v00-wrec-head .d { font-size: calc(16px * var(--fs)); font-weight: 600; color: #111827; font-variant-numeric: tabular-nums; }
 .v00-wrec-head .km { font-size: calc(22px * var(--fs)); font-weight: 800; color: #111827; font-variant-numeric: tabular-nums; }
@@ -2484,9 +2484,10 @@
   box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
 }
 .v00-wrec-top {
-  display: flex;
-  align-items: flex-start;
-  gap: 22px;
+  display: grid;
+  grid-template-columns: 1fr 0.85fr 1.3fr;
+  align-items: start;
+  gap: 8px;
 }
 .v00-wrec-top .lbl { font-size: calc(12px * var(--fs)); color: #9CA3AF; font-weight: 500; }
 .v00-wrec-top .num {
@@ -2500,23 +2501,23 @@
 .v00-wrec-top .num small { font-size: calc(12px * var(--fs)); font-weight: 500; color: #9CA3AF; margin-left: 2px; }
 .v00-wrec-map {
   position: relative;
-  height: 152px;
+  height: 150px;
   border-radius: 12px;
   overflow: hidden;
   margin-top: 10px;
-  background: #E8ECF2;
+  background: #EEF1F6;
 }
-.v00-wrec-map img {
+.v00-wrec-map svg {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   display: block;
 }
 .v00-wrec-actions {
   display: flex;
   align-items: center;
   height: 44px;
-  margin-top: 4px;
+  margin-top: 10px;
+  border-top: 1px solid #F3F4F6;
 }
 .v00-wrec-act {
   flex: 1;

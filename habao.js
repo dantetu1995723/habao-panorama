@@ -18810,7 +18810,7 @@
       const crossIco = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/></svg>`;
       return `
       <div class="page v00-clean-page v00-q-page">
-        ${navBar(v00Back("back"), "随访问卷")}
+        <div class="v00-clean-nav">${navBar(v00Back("back"), "随访问卷")}</div>
         <div class="scroll px16 grow" style="padding-top:12px;padding-bottom:12px" id="q-swipe">
           <div class="v00-q-brand">${crossIco}<span>HEARTMED 哈瑞特医疗</span></div>
           <div class="v00-q-title">生活质量调查问卷 (SF-36)</div>
@@ -19032,8 +19032,8 @@
         .filter((d) => d.items.length);
       return `
       <div class="page v00-clean-page v00-wrec-page">
-        ${navBar(v00Back("back"), "散步记录", `<button class="nav-text blue" data-act="openWalkFilter" type="button">选择时间</button>`)}
-        <div class="scroll px20" style="padding-top:10px;padding-bottom:28px">
+        <div class="v00-clean-nav">${navBar(v00Back("back"), "散步记录", `<button class="nav-text blue" data-act="openWalkFilter" type="button">选择时间</button>`)}</div>
+        <div class="scroll px16" style="padding-top:8px;padding-bottom:28px">
           ${days.length ? days.map((d) => {
             const parts = String(d.ymd || "").split("-");
             const dayLabel = parts.length === 3 ? `${Number(parts[0])}/${Number(parts[1])}/${Number(parts[2])}` : d.label;
@@ -23511,8 +23511,13 @@
     const taskId = Array.isArray(item) ? "" : (item.taskId || "");
     const [km, steps, time, pathI] = card;
     const timeText = String(time || "").replace(/\s*[–—-]\s*/g, "～");
-    const routes = WALK_ROUTES;
-    const r = routes[pathI % 4];
+    const mapRoutes = [
+      { d: "M154 22 L154 128", s: [154, 124], e: [154, 24] },
+      { d: "M108 118 L154 118 L154 44 L208 44", s: [108, 118], e: [208, 44] },
+      { d: "M118 32 L154 32 L154 102 L198 102", s: [118, 32], e: [198, 102] },
+      { d: "M138 124 L138 74 L176 74 L176 26", s: [138, 124], e: [176, 26] },
+    ];
+    const mr = mapRoutes[(pathI || 0) % mapRoutes.length];
     const shareBoxIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5l-8.5 8.5"/><path d="M19 14v3.5a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2H10"/></svg>`;
     return `<div class="v00-wrec-card">
       <div class="v00-wrec-top">
@@ -23521,13 +23526,26 @@
         <div><div class="lbl">时间</div><div class="num">${timeText}</div></div>
       </div>
       <div class="v00-wrec-map">
-        <img src="${A.v00.mapBg}" alt="散步路线" />
-        <svg viewBox="0 0 100 88" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
-          <path d="${r.d}" fill="none" stroke="#1677FF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="${r.s[0]}" cy="${r.s[1]}" r="7" fill="#16A34A" stroke="#fff" stroke-width="1.6"/>
-          <text x="${r.s[0]}" y="${r.s[1]}" font-size="6.8" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">起</text>
-          <circle cx="${r.e[0]}" cy="${r.e[1]}" r="7" fill="#1677FF" stroke="#fff" stroke-width="1.6"/>
-          <text x="${r.e[0]}" y="${r.e[1]}" font-size="6.8" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">终</text>
+        <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-label="散步路线">
+          <rect width="320" height="150" fill="#EEF1F6"/>
+          <path d="M22 18 H134 V134 H22 Z" rx="10" fill="#E6EBF2"/>
+          <path d="M174 16 H298 V64 H174 Z" fill="#E6EBF2"/>
+          <path d="M174 82 H246 V134 H174 Z" fill="#E6EBF2"/>
+          <path d="M262 82 H304 V134 H262 Z" fill="#E6EBF2"/>
+          <path d="M46 42 C58 26,96 28,108 50 C118 68,110 106,86 116 C56 126,34 102,42 74 Z" fill="#EEF1F6" stroke="#FFFFFF" stroke-width="4"/>
+          <path d="M0 74 H320 M154 0 V150 M16 14 V138 M254 0 V150 M0 16 H320 M174 128 H320" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M84 0 V150 M214 64 V150" fill="none" stroke="#FFFFFF" stroke-width="3.2"/>
+          <text x="94" y="42" font-size="8" fill="#9CA3AF">18栋</text>
+          <text x="94" y="92" font-size="8" fill="#9CA3AF">19栋</text>
+          <text x="94" y="132" font-size="8" fill="#9CA3AF">20栋</text>
+          <text x="218" y="38" font-size="8.5" fill="#9CA3AF">布鲁斯国际广场</text>
+          <text x="192" y="76.5" font-size="8.5" fill="#6B7280">益州东一路</text>
+          <text x="184" y="114" font-size="8" fill="#9CA3AF">20座</text>
+          <path d="${mr.d}" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="${mr.s[0]}" cy="${mr.s[1]}" r="9.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="${mr.s[0]}" y="${mr.s[1]}" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">起</text>
+          <circle cx="${mr.e[0]}" cy="${mr.e[1]}" r="9.5" fill="#1677FF" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="${mr.e[0]}" y="${mr.e[1]}" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">终</text>
         </svg>
       </div>
       <div class="v00-wrec-actions">
