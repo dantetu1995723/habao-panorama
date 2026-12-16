@@ -3117,6 +3117,61 @@
   color: #111827;
   font-weight: 600;
 }
+.v00-q-opt.is-multi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.v00-q-opt-txt {
+  flex: 1;
+  line-height: 1.45;
+}
+.v00-q-chk {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid #D1D5DB;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #FFFFFF;
+}
+.v00-q-chk svg {
+  width: 12px;
+  height: 12px;
+}
+.v00-q-opt.is-multi.on .v00-q-chk {
+  background: #1677FF;
+  border-color: #1677FF;
+}
+.v00-q-wheel {
+  padding: 12px 4px 6px;
+}
+.v00-q-score {
+  text-align: center;
+  font-size: calc(34px * var(--fs));
+  font-weight: 800;
+  color: #1677FF;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 14px;
+}
+.v00-q-range {
+  width: 100%;
+  accent-color: #1677FF;
+  height: 6px;
+  cursor: pointer;
+}
+.v00-q-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: calc(12px * var(--fs));
+  color: #9CA3AF;
+  font-variant-numeric: tabular-nums;
+}
 .v00-q-foot {
   display: flex;
   gap: 12px;

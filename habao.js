@@ -1586,12 +1586,27 @@
       kind: "single",
     },
     {
-      id: "A-04",
-      section: "单选题",
-      group: "以下这些问题都和日常活动有关。请您想一想，您的健康状况是否限制了这些活动？如果有限制，程度如何？",
-      title: "您目前是否饮酒？",
-      options: ["从不饮酒", "偶尔饮酒", "经常饮酒", "已戒酒"],
-      kind: "single",
+      id: "A-05",
+      section: "多选题",
+      group: "可选择多项符合您近况的饮食习惯，若均不符合请勾选最后一项。",
+      title: "您目前的饮食情况符合以下哪项心脏健康饮食要求？（可多选）",
+      options: [
+        "每天都吃蔬菜和水果，总量在 1 斤左右",
+        "每周至少吃 2 次鱼，总量超过 2 两/每周",
+        "每周至少吃 3 次全谷类食物",
+        "吃的淡，食盐摄入量约小于 4g/每天",
+        "以上都不符合",
+      ],
+      kind: "multi",
+      exclusive: ["以上都不符合"],
+    },
+    {
+      id: "A-12",
+      section: "评分题",
+      group: "100 代表您想象中最好的健康状况，0 代表您想象中最差的健康状况",
+      title: "您今天的健康状况？",
+      options: [],
+      kind: "wheel",
     },
   ];
 
@@ -18792,8 +18807,19 @@
               <div class="v00-q-bubble">${esc(q.title)}</div>
             </div>
             <div class="v00-q-opts">
-              ${q.kind === "wheel" ? `<div class="s38 fh t ta-c" id="q-wheel-val">${ans || 70} 分</div><input class="w100" type="range" min="0" max="100" value="${ans || 70}" oninput="window.__qnum(this.value)" />` :
-                q.options.map((o) => `<button class="v00-q-opt ${selected.includes(o) ? "on" : ""}" data-act="qPick" data-v="${o.replace(/"/g, "&quot;")}" type="button">${esc(o)}</button>`).join("")}
+              ${q.kind === "wheel" ? `<div class="v00-q-wheel">
+                  <div class="v00-q-score" id="q-wheel-val">${ans ?? 70} 分</div>
+                  <input class="v00-q-range" type="range" min="0" max="100" value="${ans ?? 70}" oninput="window.__qnum(this.value)" />
+                  <div class="v00-q-scale"><span>0 最差</span><span>50</span><span>100 最好</span></div>
+                </div>` :
+                q.options.map((o) => {
+                  const isOn = selected.includes(o);
+                  const valAttr = o.replace(/"/g, "&quot;");
+                  if (q.kind === "multi") {
+                    return `<button class="v00-q-opt is-multi ${isOn ? "on" : ""}" data-act="qPick" data-v="${valAttr}" type="button"><span class="v00-q-opt-txt">${esc(o)}</span><span class="v00-q-chk">${isOn ? I.check : ""}</span></button>`;
+                  }
+                  return `<button class="v00-q-opt ${isOn ? "on" : ""}" data-act="qPick" data-v="${valAttr}" type="button">${esc(o)}</button>`;
+                }).join("")}
             </div>
           </div>
         </div>
