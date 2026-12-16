@@ -24233,11 +24233,10 @@
         const todayYmdView = toYMD(demoDate());
         const viewDatePastCls = occYmd < todayYmdView ? "is-past" : "";
         const viewDateBannerHTML = `
-          <div class="v00-view-date-bar">
-            <div class="v00-view-date-pill ${viewDatePastCls}">
-              <span class="ico">${I.cal}</span>
-              <span class="lbl">查看日期</span>
-              <span class="val">${esc(planDateLabel(occYmd, true))}</span>
+          <div class="v00-view-card v00-view-date-card ${viewDatePastCls}">
+            <div class="v00-sec-bar">
+              <span>查看日期</span>
+              <span class="v00-vdc-val">${esc(planDateLabel(occYmd, true))}</span>
             </div>
           </div>`;
         const viewDateRows = !d.cycle

@@ -2701,46 +2701,23 @@
   background: #1677FF;
   flex-shrink: 0;
 }
-.v00-view-date-bar {
-  display: flex;
-  justify-content: center;
-  margin: 2px 0 12px;
+.v00-view-date-card {
+  padding: 14px 16px;
 }
-.v00-view-date-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
+.v00-view-date-card .v00-sec-bar {
+  margin-bottom: 0;
 }
-.v00-view-date-pill .ico {
-  display: inline-flex;
-  align-items: center;
-  color: #1677FF;
-  flex-shrink: 0;
-}
-.v00-view-date-pill .ico svg {
-  width: 14px;
-  height: 14px;
-}
-.v00-view-date-pill .lbl {
-  font-size: calc(12.5px * var(--fs));
-  font-weight: 500;
-  color: #6B7280;
-}
-.v00-view-date-pill .val {
-  font-size: calc(13.5px * var(--fs));
+.v00-vdc-val {
+  margin-left: auto;
+  font-size: calc(14.5px * var(--fs));
   font-weight: 700;
-  color: #111827;
+  color: #1677FF;
   font-variant-numeric: tabular-nums;
 }
-.v00-view-date-pill.is-past {
-  background: rgba(255, 255, 255, 0.72);
+.v00-view-date-card.is-past .v00-sec-bar::before {
+  background: #9CA3AF;
 }
-.v00-view-date-pill.is-past .ico,
-.v00-view-date-pill.is-past .val {
+.v00-view-date-card.is-past .v00-vdc-val {
   color: #6B7280;
 }
 .v00-view-card {
