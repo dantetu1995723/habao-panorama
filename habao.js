@@ -7132,7 +7132,7 @@
         iconSVG: v00NoticeFamilySVG(),
         halo: true,
         title: "家属绑定邀请",
-        bodyHTML: `<p class="v00-notice-line">${formatUnifiedEventHTML({ actor: sender, targetName: cur, place: "添加家属", action: "发起了家属绑定" }, cur, { appendBindGuide: true })}</p>`,
+        bodyHTML: `<p class="v00-notice-line">${formatUnifiedEventHTML({ actor: sender, targetName: cur, place: "添加家属", action: "发起了家属绑定" }, cur)}</p>`,
         leftLabel: "拒绝",
         leftAct: "rejectCareBond",
         leftId: curBond.id,
@@ -23153,10 +23153,7 @@
       const bindTargetHTML = personHTML(other);
       const bindPlace = place || (act === "发起了家属绑定" ? "添加家属" : "家属管理");
       const bindVerb = act === "发起了家属绑定" ? "申请绑定" : (act === "同意了家属绑定" ? "同意绑定" : "解除绑定");
-      const sentence = `${actorHTML}在${hl(bindPlace)}${bindVerb}${bindTargetHTML}`;
-      return (act === "发起了家属绑定" && opts.appendBindGuide)
-        ? `${sentence}，请去${hl("家属管理")}操作`
-        : sentence;
+      return `${actorHTML}在${hl(bindPlace)}${bindVerb}${bindTargetHTML}`;
     }
 
     const effTarget = (target && target !== actor) ? target : (act === "提醒了" ? opResolvedTarget(evt) : "");
