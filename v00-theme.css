@@ -5423,3 +5423,33 @@
   color: #111827;
   letter-spacing: 0.04em;
 }
+
+/* === 当前计划 / 确认计划 分段恢复胶囊横向滚动 === */
+.confirm-period-head {
+  align-items: center;
+}
+.confirm-period-add-chips {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 1px 0;
+}
+.confirm-period-add-chips::-webkit-scrollbar {
+  display: none;
+}
+.confirm-period-add-chips .routine-head-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.confirm-period-add-chips .routine-head-chip:first-child {
+  margin-left: auto;
+}
