@@ -12640,15 +12640,11 @@
         render();
       },
       delVisitOrdInPicker() {
-        const deletedOrd = +el.dataset.ord;
         const curMax = Math.max(3, S.pendingVisitMaxOrd || configuredVisitMaxOrd());
-        if (!deletedOrd || deletedOrd <= 3 || curMax <= 3) return;
-        S.docGroups = (S.docGroups || [])
-          .filter((g) => (g.ord || 1) !== deletedOrd)
-          .map((g) => ((g.ord || 1) > deletedOrd ? { ...g, ord: (g.ord || 1) - 1 } : g));
-        S.pendingVisitOrds = (S.pendingVisitOrds || [])
-          .filter((ord) => ord !== deletedOrd)
-          .map((ord) => (ord > deletedOrd ? ord - 1 : ord));
+        if (curMax <= 3) return;
+        const deletedOrd = curMax;
+        S.docGroups = (S.docGroups || []).filter((g) => (g.ord || 1) !== deletedOrd);
+        S.pendingVisitOrds = (S.pendingVisitOrds || []).filter((ord) => ord !== deletedOrd);
         S.pendingVisitMaxOrd = Math.max(3, curMax - 1);
         render();
       },
@@ -25723,20 +25719,20 @@
                 const ord = idx + 1;
                 const on = selected.includes(ord);
                 return `
-                <div class="cat-row ${on ? "on" : ""}" style="display:flex;align-items:center;gap:10px">
-                  <button class="flex grow center" style="background:none;border:0;padding:0;gap:12px;text-align:left;color:inherit;font:inherit;cursor:pointer" data-act="pickDocCat" data-ord="${ord}" type="button">
-                    <span class="cat-ico">${I.doc}</span>
-                    <span class="grow ta-l"><b>${cnOrdinal(ord)}次复查</b></span>
-                  </button>
-                  ${ord > 3 ? `<button class="cap red" style="padding:4px 10px;font-size:12px" data-act="delVisitOrdInPicker" data-ord="${ord}" type="button">删除</button>` : ""}
-                  <button style="background:none;border:0;padding:2px;cursor:pointer" data-act="pickDocCat" data-ord="${ord}" type="button">
-                    ${on ? `<span class="cat-check">${I.check}</span>` : `<span style="display:inline-block;width:20px;height:20px;border-radius:50%;border:1.8px solid rgba(100,116,139,.35)"></span>`}
-                  </button>
-                </div>`;
+                <button class="cat-row ${on ? "on" : ""}" data-act="pickDocCat" data-ord="${ord}" type="button">
+                  <span class="cat-ico">${I.doc}</span>
+                  <span class="grow ta-l"><b>${cnOrdinal(ord)}次复查</b></span>
+                  ${on ? `<span class="cat-check">${I.check}</span>` : `<span style="display:inline-block;width:20px;height:20px;border-radius:50%;border:1.8px solid rgba(100,116,139,.35)"></span>`}
+                </button>`;
               }).join("")}
-              <button class="cat-row" style="border:1.5px dashed rgba(16,84,224,.35);background:rgba(16,84,224,.05);color:var(--blue);justify-content:center;font-weight:700" data-act="addVisitOrdInPicker" type="button">
-                <span>＋ 新增复查（${nextTitle}）</span>
-              </button>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <button class="cat-row" style="border:1.5px dashed rgba(22,104,247,.35);background:rgba(22,104,247,.06);color:#1668F7;justify-content:center;font-weight:700" data-act="addVisitOrdInPicker" type="button">
+                  <span>＋ 新增复查</span>
+                </button>
+                <button class="cat-row" style="border:1.5px dashed rgba(239,68,68,${totalCount > 3 ? ".35" : ".2"});background:rgba(239,68,68,${totalCount > 3 ? ".05" : ".02"});color:${totalCount > 3 ? "#EF4444" : "#9CA3AF"};justify-content:center;font-weight:700;${totalCount > 3 ? "" : "opacity:.55;pointer-events:none"}" ${totalCount > 3 ? 'data-act="delVisitOrdInPicker"' : "disabled"} type="button">
+                  <span>－ 删除复查</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>`;
