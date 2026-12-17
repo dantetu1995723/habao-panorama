@@ -6143,3 +6143,35 @@
   gap: 10px;
   box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
 }
+
+/* === 基础报告 / 复查报告右上角「资料」胶囊与更新红点 === */
+.cap.archive-nav-cap {
+  position: relative;
+  overflow: visible;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  gap: 5px;
+  background: #FFFFFF;
+  color: #1F2937;
+  font-size: calc(13.5px * var(--fs));
+  font-weight: 500;
+  border: 0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.cap.archive-nav-cap svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  color: #374151;
+}
+.archive-red-dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #EF4444;
+  pointer-events: none;
+}

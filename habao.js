@@ -1761,7 +1761,7 @@
     schedule: { code: "RehabPanoramaView", note: "选中日驱动整页：周图标题写该周起止区间（周日起始，翻周才变、点选周内某天不动），列表与「未完成 / 已完成」计数随子计划过滤，历史日提示条日期动态、过去日号略淡。计划卡上不再盖家属章。周/月图左右滑翻页。列表操作卡：勾选 + 底栏查看/删除；有补充备注时收进卡内，用药 / 复查与其它类型同一套脚注（空不占行）。副行展示时刻与单日/循环/类别胶囊，下方循环计划展示「开始日期 – 结束日期」起止区间（与首页保持一致），单日计划展示当天日期；循环两钮「仅删本次 / 长期删除」，单日一钮删除。今日之前、以及该日已打卡，不展示删除，操作条只留「查看」。点查看先进查看计划，右上更新才进编辑。未完成与已完成全程统一采用蓝白色系（去绿改蓝白）。" },
     vitals: { code: "HealthMonitorModuleView", note: "固定展示最近7天滚动窗口（每日零点自动顺延，无翻页）。展示整体 AI 评估卡与血压趋势/心率趋势折线图（横坐标为 x日；已移除底栏「进入哈宝医生」按钮）。" },
     report: { code: "FollowUpModuleView", note: "V10.270：综合结论 + 三等分入口（基础报告 / 复查报告 / 问卷随访）。资料增删与问卷提交后展示「AI 正在解析生成解读中…」更新中间态。" },
-    "report-sub": { code: "BodyReportSubReportView", note: "V10.453：基础报告 / 复查报告主界面专注展示 AI 解读，移除卡顶双 Tab 栏，将「资料合集」移至导航栏右上角胶囊（有新上传资料时带红点）进入独立「资料合集」界面；底栏保留「新增报告资料」大主按钮，拍完提交后自动触发 AI 解读刷新并回到本页。" },
+    "report-sub": { code: "BodyReportSubReportView", note: "V10.453：基础报告 / 复查报告主界面专注展示 AI 解读，移除卡顶双 Tab 栏，将「资料」入口胶囊置于导航栏右上角（有资料更新时右上角亮红点，进入查看后清除）点击进入独立「资料合集」界面；底栏保留「新增报告资料」大主按钮，拍完提交后自动触发 AI 解读刷新并回到本页。" },
     "report-archive": { code: "BodyReportArchiveView", note: "V10.453：基础报告 / 复查报告的独立「资料合集」界面。默认只读浏览（缩略图无 × 删除按钮，防误删）；点击导航栏右上角「编辑」进入编辑态（左上变为「取消」、右上变为蓝色「保存」），可点击照片右上角 × 暂存删除单页；点击「保存」提交变更、触发对应子报告及综合结论 AI 报告刷新，并自动回到之前的 AI 解析界面。" },
     walk: { code: "WalkView", note: "大标题 + 44 回首页（dismiss cover，不压栈）。地图主卡底浮层：60 圆钮记录 + 60 主胶囊（横向弹性撑满）。开始运动 / 返回运动态保留底栏；长按「结束」或运动中点「返回」确认停止后，切为贴底悬浮「保存并打卡」收尾卡片：顶部展示完成状态与关联计划标签（关联原计划或将新建自主散步）、中段展示散步距离 / 步数 / 用时三栏冻结读数、底部双按钮分别为蓝底「保存并打卡」主按钮与浅珊瑚红「不保存」次按钮（点击先弹窗二次确认，确认后放弃本次数据与轨迹、回到地图预备态且不落记录不打卡）。点「开始运动」、以及首页「进入运动，开始散步」，都先按出院诊断比对绝对禁忌症；未命中直接进入散步会话，命中则打开通用「运动安全提示（绝对禁忌症）」界面。保存归属：计划入口完成原任务，自由入口按开始时刻新建单日「自主散步」，不猜测也不占用存量计划。" },
     "walk-contra": { code: "AbsoluteContraindicationView", note: "通用绝对运动禁忌症提示界面（散步/运动前风险提示/家属代提醒共用）：顶部警示盾牌徽标 + 高对比度「检测到绝对运动禁忌症」标题与场景副标题 +「命中的禁忌指征」白卡（红底胶囊列出病历命中项）+「安全建议与说明」白卡（3 条清晰建议）+ 底部「我知道了，暂不运动」主按钮。" },
@@ -16520,8 +16520,8 @@
           ARCHIVE_DEMO.baseline.groups = (S.hrDraft.baseline || []).filter((g) => g.pages > 0).map((g) => ({ ...g }));
           ARCHIVE_DEMO.review.groups = (S.hrDraft.review || []).filter((g) => g.pages > 0).map((g, idx) => ({ ...g, ord: g.ord || parseVisitOrd(g.title, idx + 1) }));
           syncCurrentPersonArchiveSnapshot();
-          if (sumPages(ARCHIVE_DEMO.baseline.groups) !== oldBase) markReportMaterialUpdated("baseline");
-          if (sumPages(ARCHIVE_DEMO.review.groups) !== oldRev) markReportMaterialUpdated("review");
+          if (sumPages(ARCHIVE_DEMO.baseline.groups) !== oldBase) { S.unreadBaselineArchive = true; markReportMaterialUpdated("baseline"); }
+          if (sumPages(ARCHIVE_DEMO.review.groups) !== oldRev) { S.unreadReviewArchive = true; markReportMaterialUpdated("review"); }
         }
         S.hrDraft = null;
         S.hrEditing = false;
@@ -18875,7 +18875,8 @@
       const curArchiveGroups = isVisitSub ? visitBaseDisplayGroups() : baselineBaseDisplayGroups();
       const missingReviewTitles = isVisitSub ? curArchiveGroups.filter((g) => g.pages <= 0).map((g) => g.title) : [];
       const hasUnreadArchive = isVisitSub ? !!S.unreadReviewArchive : !!S.unreadBaselineArchive;
-      const rightArchiveBtn = `<button class="cap archive-nav-cap" data-act="openReportArchive" type="button" aria-label="${hasUnreadArchive ? "资料合集，有新资料" : "资料合集"}">${I.doc}<span>资料合集</span>${hasUnreadArchive ? `<span class="tab-red-dot" style="top:-2px;right:-2px" aria-label="有新资料"></span>` : ""}</button>`;
+      const folderLineIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4.2l1.8 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 10.5h18"/></svg>`;
+      const rightArchiveBtn = `<button class="cap archive-nav-cap" data-act="openReportArchive" type="button" aria-label="${hasUnreadArchive ? "资料，有更新" : "资料"}">${folderLineIcon}<span>资料</span>${hasUnreadArchive ? `<span class="archive-red-dot" aria-label="资料已更新"></span>` : ""}</button>`;
       return `
       <div class="page">
         ${navBar(cap(I.chevL, "返回", "", "back"), subTitle, rightArchiveBtn)}
