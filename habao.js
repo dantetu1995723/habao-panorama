@@ -1783,9 +1783,9 @@
     "family-select": { code: "FamilySelectView", note: "V0.0「家属选择」页：列出可切换的已绑定家属（单选圆框 + 头像/姓名/关系/手机号 + 右侧红色「解除」触发解除绑定确认弹窗），底部固定「取消 / 确定」切换管理对象。" },
     vip: { code: "VIPView", note: "VIP 会员页：以纯文本形式展示四项核心权益（哈宝医生、支架保险理赔服务、家属管理、操作记录）；支架保险理赔附带「查看理赔须知」链接，底部附带《VIP会员服务协议》入口。" },
     activity: { code: "ActivityLogView", note: "仅 V0.1（V0.0 个人中心没有这一行）。一天一页、左右滑动换日，进入落在最近一条那天，右上角日期按钮开日历跳到任意一天（只到今天、最早到第一条记录那天）。页内遵循 Who / Where / When / What / How 大一统规则字段，并全面适配「互为家属」与「家属管理」协同逻辑：以 When（时刻 + 细分隔线）做块头，人物胶囊内嵌二元身份标签（本人为 [👤 姓名 · 我]，亲属统一为 [👤 姓名 · 家属]，解绑后追加灰签「已解绑」）；仅展示与当前登录人「我」相关的记录（我自己操作的 + 我在家属管理帮家属操作的 + 家属在家属管理帮我操作的）；跨人代打卡、新增/修改/删除计划在接收方点击「接受」生效时同步写入双方账本，发送提醒在发出时写入（撤回时移除），入口统一记为「家属管理」；长按记录仅提供「删除这条记录」（移除单机时代过时的「改归属」）。" },
-    "ocr-capture": { code: "IntakeCaptureView", note: "V10.275：首次建日程与新增用药复查统一走「拍照 → 资料详情 → 解析」独立通道流程，进入时从空白拍摄起（不预载资料 BASE 存量）。组轨道：点组卡只选中当前组，不进组资料；＋新建组推入全屏「选择类别」页（复查仍开复查次数 sheet）；快门写入当前组；快门左侧相册进当前组已拍页。入组须先拍出院记录才能确认；未拍时点右上「确认」出提示并切到出院组。" },
-    "ocr-cat-select": { code: "IntakeCaptureView", note: "拍照上传资料全屏「选择类别」页：顶部返回与「管理」（推入「管理类别」页），中间列出 7 类标准医疗资料与全部自定义类别（右侧蓝色勾选圆环），列表底部「+ 添加自定义类别」弹出底缘「新建类别」sheet，底部全宽蓝色「确认」按勾选批量更新分组并返回拍摄页。" },
-    "ocr-cat-manage": { code: "IntakeCaptureView", note: "拍照选择类别「管理类别」页：以独立白卡列出全部自定义类别，支持点击「编辑」弹出「编辑类别」底缘 sheet 重命名，或点击「删除」直接移除类别及关联拍摄分组，并同步持久化至当前患者档案配置。" },
+    "ocr-capture": { code: "IntakeCaptureView", note: "V10.275：首次建日程与新增用药复查统一走「拍照 → 资料详情 → 解析」独立通道流程，进入时从空白拍摄起（不预载资料 BASE 存量）。组轨道：点组卡只选中当前组，不进组资料；＋新建组推入全屏「选择类别」页（复查模式同样进入全屏选择/管理页）；快门写入当前组；快门左侧相册进当前组已拍页。入组须先拍出院记录才能确认；未拍时点右上「确认」出提示并切到出院组。" },
+    "ocr-cat-select": { code: "IntakeCaptureView", note: "拍照上传资料全屏「选择类别」页（基础报告与复查报告统一）：基础报告列出 7 类标准医疗资料与自定义类别，底部「+ 添加自定义类别」弹出「新建类别」sheet，右上「管理」可编辑/删除自定义类别；复查报告按次列出「第一次复查 / 第二次复查 / 第三次复查」及新增复查，底部「+ 新增复查」自动顺延添加第四次及以上复查，右上「管理」推入「管理类别」删除第 4 次及以上复查。" },
+    "ocr-cat-manage": { code: "IntakeCaptureView", note: "拍照选择类别「管理类别」页（基础报告与复查报告统一）：基础报告以白卡展示自定义类别支持蓝色「编辑」重命名与红色「删除」；复查报告以白卡展示第 4 次及以上新增复查支持红色「删除」（前三次固定不展示删除），均同步持久化。" },
     "ocr-group": { code: "IntakeCaptureView", note: "单组已拍页。左「拍摄」回取景；右「相册」导入写入本组。组轨道点卡不会进这一页。" },
     "ocr-detail": { code: "IntakeCaptureView", note: "V10.289：仅展示前一个拍摄页中已勾选/保留的分组。基础报告或首次上传报告中含出院记录时排在最上方；选传组为空时显示灰色说明文字。首次建日程与新增用药复查的资料详情右上为「解析」，点击后进入「资料解析结果」页；健康档案与身体报告子页的补拍通道右上为「提交」，提交后直接归入共享资料 BASE（不经过资料解析结果页）。" },
     "ocr-parsed": { code: "OCRParseResultView", note: "【V10.474】仅限创建计划步骤（排定 / 更新康复基础日程），在「上传资料」点击「解析」之后、进入「确认计划」之前的可编辑「解析结果」页（标题「解析结果」）。左上角为「< 返回」，右上角为同规格「提交」按钮。包含四个卡片区块：① 疾病信息（必填，多行文本框 + 清空）、② 用药处方（必填，逐行结构化卡片：药名输入框 + 删除、剂量输入框 + 服药时机枚举下拉「餐前 / 餐后 / 睡觉前」、周期枚举下拉「每日、每晚、每2–5日、每周、每2–5周、每月、每2–6月」+ 次数枚举下拉「1次–6次」+ 底部「+ 添加用药」+ 右上角「清空」）、③ 出院时间（必填，年 / 月 / 日三下拉框）、④ 手术记录（选填，将手术名称与手术时间合并为同一卡片：上方「手术名称」支持「PCI / 球囊 / 瓣膜置换术 / 射频消融术 / 封堵术 / 起搏器植入术」多选 + 「其他」可填写输入框；每选中一项手术下方独立展开「{手术名} · 手术时间」年 / 月 / 日三下拉框）。当三个必填字段非空时右上角「提交」亮起可点，点击进入「确认计划」页。" },
@@ -12610,7 +12610,7 @@
         if (isVisitCapture()) {
           S.pendingVisitOrds = [...new Set(S.docGroups.map((g) => g.ord || 1))];
           S.pendingVisitMaxOrd = Math.max(3, S.pendingVisitMaxOrd || configuredVisitMaxOrd(), ...S.docGroups.map((g) => g.ord || 1));
-          openOverlay("catPick");
+          go("ocr-cat-select", "push");
           return;
         }
         S.pendingCat = S.docGroups[0]?.cat || "dischargeRecord";
@@ -12660,15 +12660,24 @@
         if (!S.pendingVisitOrds.includes(nextOrd)) {
           S.pendingVisitOrds = [...S.pendingVisitOrds, nextOrd];
         }
+        ARCHIVE_DEMO.review.maxOrd = nextOrd;
+        syncCurrentPersonArchiveSnapshot();
         render();
       },
       delVisitOrdInPicker() {
         const curMax = Math.max(3, S.pendingVisitMaxOrd || configuredVisitMaxOrd());
-        if (curMax <= 3) return;
-        const deletedOrd = curMax;
-        S.docGroups = (S.docGroups || []).filter((g) => (g.ord || 1) !== deletedOrd);
-        S.pendingVisitOrds = (S.pendingVisitOrds || []).filter((ord) => ord !== deletedOrd);
+        const targetOrd = +el?.dataset?.ord || curMax;
+        if (curMax <= 3 || targetOrd <= 3) return;
+        S.docGroups = (S.docGroups || []).filter((g) => (g.ord || 1) !== targetOrd);
+        (S.docGroups || []).forEach((g) => {
+          if ((g.ord || 1) > targetOrd) g.ord -= 1;
+        });
+        S.pendingVisitOrds = (S.pendingVisitOrds || [])
+          .filter((ord) => ord !== targetOrd)
+          .map((ord) => (ord > targetOrd ? ord - 1 : ord));
         S.pendingVisitMaxOrd = Math.max(3, curMax - 1);
+        ARCHIVE_DEMO.review.maxOrd = S.pendingVisitMaxOrd;
+        syncCurrentPersonArchiveSnapshot();
         render();
       },
       startAddCustomCat() {
@@ -12823,7 +12832,7 @@
           }
           ARCHIVE_DEMO.review.maxOrd = Math.max(3, S.pendingVisitMaxOrd || configuredVisitMaxOrd());
           syncCurrentPersonArchiveSnapshot();
-          closeOverlay();
+          if (!popTo("ocr-capture")) back();
           return;
         }
         if (S.catPickerMode === "change") {
@@ -18050,6 +18059,33 @@
 
     "ocr-cat-select": () => {
       if (!S.docGroups) seedDocGroups(0);
+      if (isVisitCapture()) {
+        if (!Array.isArray(S.pendingVisitOrds)) {
+          S.pendingVisitOrds = [...new Set((S.docGroups || []).map((g) => g.ord || 1))];
+        }
+        const selected = S.pendingVisitOrds || [];
+        const totalCount = Math.max(3, S.pendingVisitMaxOrd || configuredVisitMaxOrd());
+        return `
+        <div class="page v00-clean-page v00-doccat-page">
+          <div class="v00-clean-nav">${navBar(v00Back("back"), "选择类别", `<button class="nav-text blue flex center gap4" data-act="openDocCatManage" type="button">${I.slider}<span>管理</span></button>`)}</div>
+          <div class="v00-doccat-list">
+            ${Array.from({ length: totalCount }, (_, idx) => {
+              const ord = idx + 1;
+              const on = selected.includes(ord);
+              return `
+              <button class="v00-doccat-row ${on ? "on" : ""}" data-act="pickDocCat" data-ord="${ord}" type="button">
+                <span class="v00-doccat-ico">${docCatSvg("dischargeRecord")}</span>
+                <span class="v00-doccat-name">${cnOrdinal(ord)}次复查</span>
+                <span class="v00-doccat-chk">${on ? I.check : ""}</span>
+              </button>`;
+            }).join("")}
+            <button class="v00-doccat-add" data-act="addVisitOrdInPicker" type="button">+ 新增复查</button>
+          </div>
+          <div class="v00-doccat-foot">
+            <button class="cta" data-act="confirmDocCat" type="button">确认</button>
+          </div>
+        </div>`;
+      }
       if (!Array.isArray(S.sessionCustomCats)) S.sessionCustomCats = [...(ARCHIVE_DEMO.baseline.customCats || [])];
       if (!Array.isArray(S.pendingCats)) S.pendingCats = [...new Set((S.docGroups || []).map((g) => g.cat))];
       const multi = S.catPickerMode !== "change";
@@ -18087,6 +18123,28 @@
     },
 
     "ocr-cat-manage": () => {
+      if (isVisitCapture()) {
+        const totalCount = Math.max(3, S.pendingVisitMaxOrd || configuredVisitMaxOrd());
+        const extraOrds = Array.from({ length: Math.max(0, totalCount - 3) }, (_, idx) => idx + 4);
+        return `
+        <div class="page v00-clean-page v00-doccat-manage-page">
+          <div class="v00-clean-nav">${navBar(v00Back("closeDocCatManage"), "管理类别")}</div>
+          <div class="v00-doccat-manage-body">
+            ${extraOrds.length ? extraOrds.map((ord) => `
+              <div class="v00-doccat-mcard">
+                <span class="v00-doccat-ico">${docCatSvg("dischargeRecord")}</span>
+                <span class="v00-doccat-name">${cnOrdinal(ord)}次复查</span>
+                <div class="v00-catm-acts">
+                  <button class="v00-catm-act del" data-act="delVisitOrdInPicker" data-ord="${ord}" type="button">${I.trash}<span>删除</span></button>
+                </div>
+              </div>`).join("") : `
+              <div class="white-island ta-c" style="padding:36px 20px">
+                <div class="s15 fb t">还没有新增的复查次数</div>
+                <div class="s13 t-sec mt6">前三次为默认复查分组，返回上一页点击「+ 新增复查」即可添加更多</div>
+              </div>`}
+          </div>
+        </div>`;
+      }
       if (!Array.isArray(S.sessionCustomCats)) S.sessionCustomCats = [...(ARCHIVE_DEMO.baseline.customCats || [])];
       const customCats = S.sessionCustomCats || [];
       return `
@@ -25799,45 +25857,7 @@
         </div>
       </div>`;
     },
-    catPick: () => {
-      if (isVisitCapture()) {
-        const selected = S.pendingVisitOrds || [];
-        const totalCount = Math.max(3, S.pendingVisitMaxOrd || configuredVisitMaxOrd());
-        const nextTitle = `${cnOrdinal(totalCount + 1)}次复查`;
-        return `
-        <div class="scrim bottom" data-act="close">
-          <div class="sheet large" onclick="event.stopPropagation()">
-            <div class="grab"></div>
-            <div class="flex between" style="padding:0 2px 8px">
-              <button class="nav-text" data-act="close" type="button">取消</button>
-              <h3 class="s17" style="margin:0">选择复查次数（可多选）</h3>
-              <button class="nav-text blue" data-act="confirmDocCat" type="button">确认</button>
-            </div>
-            <div class="cat-list">
-              ${Array.from({ length: totalCount }, (_, idx) => {
-                const ord = idx + 1;
-                const on = selected.includes(ord);
-                return `
-                <button class="cat-row ${on ? "on" : ""}" data-act="pickDocCat" data-ord="${ord}" type="button">
-                  <span class="cat-ico">${I.doc}</span>
-                  <span class="grow ta-l"><b>${cnOrdinal(ord)}次复查</b></span>
-                  ${on ? `<span class="cat-check">${I.check}</span>` : `<span style="display:inline-block;width:20px;height:20px;border-radius:50%;border:1.8px solid rgba(100,116,139,.35)"></span>`}
-                </button>`;
-              }).join("")}
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-                <button class="cat-row" style="border:1.5px dashed rgba(22,104,247,.35);background:rgba(22,104,247,.06);color:#1668F7;justify-content:center;font-weight:700" data-act="addVisitOrdInPicker" type="button">
-                  <span>＋ 新增复查</span>
-                </button>
-                <button class="cat-row" style="border:1.5px dashed rgba(239,68,68,${totalCount > 3 ? ".35" : ".2"});background:rgba(239,68,68,${totalCount > 3 ? ".05" : ".02"});color:${totalCount > 3 ? "#EF4444" : "#9CA3AF"};justify-content:center;font-weight:700;${totalCount > 3 ? "" : "opacity:.55;pointer-events:none"}" ${totalCount > 3 ? 'data-act="delVisitOrdInPicker"' : "disabled"} type="button">
-                  <span>－ 删除复查</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>`;
-      }
-      return "";
-    },
+    catPick: () => "",
     docCatSheet: () => {
       const mode = S.overlayData?.mode || (S.editingCustomCat ? "edit" : "add");
       const isEdit = mode === "edit";
