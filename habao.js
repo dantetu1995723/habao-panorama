@@ -1782,7 +1782,7 @@
     family: { code: "FamilyManageView", note: "V0.0「家属管理」独立页：右上角展示当前管理家属切换胶囊（跳转「家属选择」）；若有待确认的他人绑定申请，上方展示「申请与你绑定互为家属」卡片（拒绝 / 同意）；下方「管理XXX的计划」沿用周/月日历 + 未完成/已完成与蓝白任务卡，支持代打卡、运动提醒与为家属添加计划；无已绑定家属时展示「暂无内容」空态。" },
     "family-select": { code: "FamilySelectView", note: "V0.0「家属选择」页：列出可切换的已绑定家属（单选圆框 + 头像/姓名/关系/手机号 + 右侧红色「解除」触发解除绑定确认弹窗），底部固定「取消 / 确定」切换管理对象。" },
     vip: { code: "VIPView", note: "VIP 会员页：以纯文本形式展示四项核心权益（哈宝医生、支架保险理赔服务、家属管理、操作记录）；支架保险理赔附带「查看理赔须知」链接，底部附带《VIP会员服务协议》入口。" },
-    activity: { code: "ActivityLogView", note: "仅 V0.1（V0.0 个人中心没有这一行）。一天一页、左右滑动换日，进入落在最近一条那天，右上角日期按钮开日历跳到任意一天（只到今天、最早到第一条记录那天）。页内遵循 Who / Where / When / What / How 大一统规则字段，并全面适配「互为家属」与「家属管理」协同逻辑：以 When（时刻 + 细分隔线）做块头，人物胶囊内嵌二元身份标签（本人为 [👤 姓名 · 我]，亲属统一为 [👤 姓名 · 家属]，解绑后追加灰签「已解绑」）；仅展示与当前登录人「我」相关的记录（我自己操作的 + 我在家属管理帮家属操作的 + 家属在家属管理帮我操作的）；跨人代打卡、新增/修改/删除计划在接收方点击「接受」生效时同步写入双方账本，发送提醒在发出时写入（撤回时移除），入口统一记为「家属管理」；长按记录仅提供「删除这条记录」（移除单机时代过时的「改归属」）。" },
+    activity: { code: "ActivityLogView", note: "仅 V0.1（V0.0 个人中心没有这一行）。一天一页、左右滑动换日，进入落在最近一条那天，右上角日期按钮开日历跳到任意一天（只到今天、最早到第一条记录那天）。页内遵循 Who / Where / When / What / How 大一统规则字段，并全面适配「互为家属」与「家属管理」协同逻辑：以 When（时刻 + 细分隔线）做块头，人物胶囊内嵌二元身份标签（本人为 [👤 姓名 · 我]，亲属统一为 [👤 姓名 · 家属]，解绑后追加灰签「已解绑」）；仅展示与当前登录人「我」相关的记录（我自己操作的 + 我在家属管理帮家属操作的 + 家属在家属管理帮我操作的）；跨人代打卡、新增/修改/删除计划在接收方点击「接受」生效时同步写入双方账本，发送提醒在发出时写入（撤回时移除），入口统一记为「家属管理」；记录为只读留痕，不提供长按删除或编辑。" },
     "ocr-capture": { code: "IntakeCaptureView", note: "V10.275：首次建日程与新增用药复查统一走「拍照 → 资料详情 → 解析」独立通道流程，进入时从空白拍摄起（不预载资料 BASE 存量）。组轨道：点组卡只选中当前组，不进组资料；＋新建组推入全屏「选择类别」页（复查模式同样进入全屏选择/管理页）；快门写入当前组；快门左侧相册进当前组已拍页。入组须先拍出院记录才能确认；未拍时点右上「确认」出提示并切到出院组。" },
     "ocr-cat-select": { code: "IntakeCaptureView", note: "拍照上传资料全屏「选择类别」页（基础报告与复查报告统一）：基础报告列出 7 类标准医疗资料与自定义类别，底部「+ 添加自定义类别」弹出「新建类别」sheet，右上「管理」可编辑/删除自定义类别；复查报告按次列出「第一次复查 / 第二次复查 / 第三次复查」及新增复查，底部「+ 新增复查」自动顺延添加第四次及以上复查，右上「管理」推入「管理类别」删除第 4 次及以上复查。" },
     "ocr-cat-manage": { code: "IntakeCaptureView", note: "拍照选择类别「管理类别」页（基础报告与复查报告统一）：基础报告以白卡展示自定义类别支持蓝色「编辑」重命名与红色「删除」；复查报告以白卡展示第 4 次及以上新增复查支持红色「删除」（前三次固定不展示删除），均同步持久化。" },
@@ -23475,20 +23475,8 @@
     return `<div class="s13 t-sec" style="padding:2px 4px 12px">${hits.length ? `找到 ${hits.length} 条` : "没有找到相关的记录"}</div>`
       + hits.map((op) => opBlockHTML(op, true)).join("");
   }
-  /// 长按一条 → 删除 / 改归属（真机 contextMenu 同款）
-  function bindOpHold() {
-    document.querySelectorAll(".op-card").forEach((card) => {
-      let timer = null;
-      const open = () => { openOverlay("opCard", { id: card.dataset.opId }); };
-      const start = () => { timer = setTimeout(open, 550); };
-      const end = () => { if (timer) { clearTimeout(timer); timer = null; } };
-      card.onpointerdown = start;
-      card.onpointerup = end;
-      card.onpointerleave = end;
-      card.onpointercancel = end;
-      card.oncontextmenu = (e) => { e.preventDefault(); open(); };
-    });
-  }
+  /// 操作记录保持只读展示，不提供长按删除
+  function bindOpHold() {}
   /// 搜索只换结果区，不整屏重绘（重绘会把输入框焦点弄丢）
   function bindOpSearch() {
     const input = document.getElementById("op-search");
@@ -25550,17 +25538,7 @@
         </div>
       </div>`;
     },
-    opCard: () => {
-      const op = (S.ops || []).find((x) => x.id === S.overlayData.id) || {};
-      return `
-      <div class="scrim center" data-act="close">
-        <div class="popup" style="padding:8px 0 12px" onclick="event.stopPropagation()">
-          <div class="s13 t-sec ta-c" style="padding:6px 16px 10px">${esc(opActorName(op))}${esc(opActionName(op))}</div>
-          <button class="op-actor-row" data-act="opDel" data-id="${op.id}" type="button"><span style="color:var(--appt)">删除这条记录</span></button>
-          <button class="op-actor-row" data-act="close" type="button"><span style="color:var(--secondary)">取消</span></button>
-        </div>
-      </div>`;
-    },
+    opCard: () => "",
     stampCal: () => `
       <div class="scrim center" data-act="close">
         <div class="popup" onclick="event.stopPropagation()" style="padding:18px 18px 16px">
