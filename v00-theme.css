@@ -6028,18 +6028,14 @@
 }
 
 /* === 拍照选择类别 / 新建类别 / 管理类别（V0.0 对齐设计稿） === */
-.v00-doccat-full {
-  position: absolute;
-  inset: 0;
-  z-index: 60;
+.page.v00-clean-page.v00-doccat-page {
   background: #FFFFFF;
-  display: flex;
-  flex-direction: column;
 }
-.v00-doccat-full.is-manage {
+.page.v00-clean-page.v00-doccat-manage-page {
   background: #F6F7FB;
 }
-.v00-doccat-full .v00-clean-nav {
+.v00-doccat-page .v00-clean-nav,
+.v00-doccat-manage-page .v00-clean-nav {
   border-bottom: 1px solid #F1F5F9;
 }
 .v00-doccat-list {
@@ -6146,16 +6142,4 @@
   align-items: center;
   gap: 10px;
   box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
-}
-.v00-doccat-subscrim {
-  position: absolute;
-  inset: 0;
-  z-index: 70;
-  background: rgba(15, 23, 42, 0.48);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-.v00-doccat-subscrim .v00-cat-sheet {
-  width: 100%;
 }
