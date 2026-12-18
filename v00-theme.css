@@ -6175,3 +6175,10 @@
   background: #EF4444;
   pointer-events: none;
 }
+.v00-bottom-bar .cta:disabled {
+  background: #CBD5E1 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  opacity: 1;
+  pointer-events: none;
+}
