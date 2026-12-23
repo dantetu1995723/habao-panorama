@@ -212,8 +212,8 @@
     { id: "t1", title: "起床测血压", h: 7, m: 10, cat: "monitoring", note: "依据出院记录，确诊高血压3级，晨起静坐5分钟后测量", origin: "baseline", onceDate: "2026-09-07" },
     { id: "t2", title: "晨起温水", h: 7, m: 15, cat: "diet", note: "200–300 ml 温水", onceDate: "2026-09-07" },
     { id: "t3", title: "早餐", h: 7, m: 30, cat: "diet", note: "低盐低脂，搭配粗粮", origin: "baseline", routineSkeleton: true, onceDate: "2026-09-07" },
-    { id: "t4", title: "服用阿司匹林肠溶片", h: 8, m: 0, cat: "medication", note: "依据出院记录，阿司匹林肠溶片每日用药一次", origin: "baseline", onceDate: "2026-09-07" },
-    { id: "t5", title: "服用美托洛尔缓释片", h: 8, m: 30, cat: "medication", note: "依据出院记录，美托洛尔缓释片每日用药一次", origin: "baseline", onceDate: "2026-09-07" },
+    { id: "t4", title: "服用阿司匹林肠溶片", h: 8, m: 0, cat: "medication", note: "依据出院记录，阿司匹林肠溶片每次100 mg，每日用药一次", origin: "baseline", onceDate: "2026-09-07" },
+    { id: "t5", title: "服用美托洛尔缓释片", h: 8, m: 30, cat: "medication", note: "依据出院记录，美托洛尔缓释片每次47.5 mg，每日用药一次", origin: "baseline", onceDate: "2026-09-07" },
     { id: "t6", title: "晨间散步", h: 9, m: 0, cat: "exercise", note: "匀速步行，心率 ≤ 110 bpm", onceDate: "2026-09-07" },
     { id: "t7", title: "上肢康复操", h: 10, m: 0, cat: "exercise", note: "坐姿弹力带训练 · 2 组 × 10 次", onceDate: "2026-09-07" },
     { id: "t8", title: "上午加餐", h: 10, m: 30, cat: "diet", note: "一份水果 / 坚果", cycle: false },
@@ -224,7 +224,7 @@
     { id: "t13", title: "饮水提醒", h: 16, m: 0, cat: "diet", note: "累计饮水 ≥ 800 ml（全天 1.5–2 L）", onceDate: "2026-09-07" },
     { id: "t14", title: "晚餐", h: 18, m: 0, cat: "diet", note: "七分饱 · 少油少盐", origin: "baseline", routineSkeleton: true, onceDate: "2026-09-07" },
     { id: "t15", title: "晚间散步", h: 19, m: 0, cat: "exercise", note: "饭后半小时 · 慢速", onceDate: "2026-09-07" },
-    { id: "t16", title: "服用阿托伐他汀钙片", h: 21, m: 0, cat: "medication", note: "依据出院记录，阿托伐他汀钙片每晚用药一次", origin: "baseline", onceDate: "2026-09-07" },
+    { id: "t16", title: "服用阿托伐他汀钙片", h: 21, m: 0, cat: "medication", note: "依据出院记录，阿托伐他汀钙片每次20 mg，每晚用药一次", origin: "baseline", onceDate: "2026-09-07" },
     { id: "t17", title: "放松冥想", h: 21, m: 30, cat: "rest", note: "深呼吸练习 · 478 呼吸法", onceDate: "2026-09-07" },
     { id: "t18", title: "准备入睡", h: 22, m: 0, cat: "rest", note: "关闭屏幕，调暗灯光", onceDate: "2026-09-07" },
     { id: "t18_routine", title: "上床睡觉", h: 22, m: 0, cat: "rest", note: "保持卧室安静避光，规律入睡", origin: "baseline", routineSkeleton: true, onceDate: "2026-09-07" },
@@ -324,10 +324,12 @@
     return "每日用药一次";
   }
 
-  /// 补充备注：直接写明来源依据与频次规则（与真机 PlanBasisNarrative.supplementaryNote 同句）
-  function confirmMedNote(title) {
+  /// 补充备注：直接写明来源依据、每次剂量与频次规则（与真机 PlanBasisNarrative.supplementaryNote 同句）
+  function confirmMedNote(title, doseOverride) {
     const m = liveMeds().find((x) => x.name === title);
-    return `依据出院记录，${title}${medFreqPhrase(m ? m.freq : "")}`;
+    const dose = String(doseOverride || (m && m.dose) || medDose(title) || "").trim();
+    const dosePart = dose ? `每次${dose}，` : "";
+    return `依据出院记录，${title}${dosePart}${medFreqPhrase(m ? m.freq : "")}`;
   }
 
   /// 顶部依据段：活卡片日程 + 来源（与真机 PlanBasisNarrative.scheduleBoundNote 同句）
@@ -1330,7 +1332,7 @@
       item.usage = parsed.usage || item.usage;
       item.scene = scene.meal;
       item.time = scene.time;
-      syncDraft(item.src, { title: item.name, time: item.time, note: confirmMedNote(item.name) });
+      syncDraft(item.src, { title: item.name, time: item.time, note: confirmMedNote(item.name, item.dose) });
       afterBasisEdit(`med-${med[1]}`);
       return;
     }
@@ -17925,7 +17927,7 @@
           routine: false,
           cycle: r.cycle !== false,
           idx: r.otherIdx,
-          dose: r.cat === "medication" ? (r.dose || medDose(r.title, r.note)) : "",
+          dose: "",
           note: rawNote || "可编辑备注",
           noteEmpty: !rawNote,
           origNote: null,
@@ -18474,11 +18476,11 @@
               ${g.activeItems.length ? `
                 <div class="col gap10">${g.activeItems.map((x) => {
                   const rawNote = x.cat === "medication"
-                    ? (x.note != null ? x.note : confirmMedNote(x.title))
+                    ? (x.note != null ? x.note : confirmMedNote(x.title, x.dose))
                     : (x.note || "");
                   return actionCard({
                     cat: x.cat, title: x.title, time: taskCardTimeLabel(x, x.time), dateLabel: taskDateFieldLabel(x), date: taskDateRangeLabel(x), draft: true, routine: !!x.routineSkeleton, cycle: x.cycle !== false, idx: x.i,
-                    dose: x.cat === "medication" ? (x.dose || medDose(x.title, x.note)) : "",
+                    dose: "",
                     note: rawNote || "可编辑备注",
                     noteEmpty: !rawNote,
                     statusBadge: itemBadge(x.i),
@@ -20725,7 +20727,7 @@
         title: m.name, time: m.time, cat: "medication",
         dose: m.dose || medDose(m.name),
         srcTitle: m.src,
-        note: confirmMedNote(m.name),
+        note: confirmMedNote(m.name, m.dose),
         cycle: true, rule: "daily", muteFirst: false, on: true,
       })),
       ...rest.map((x) => ({ ...x, on: true })),
